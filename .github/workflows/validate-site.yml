@@ -17,3 +17,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python validate_site.py
+      - name: Compare BL4 Tools buttons and metadata with Downloads
+        run: python scripts/check-bl4-download-parity.py

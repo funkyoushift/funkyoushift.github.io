@@ -1,0 +1,26 @@
+name: Check published BL4 download entry points
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-parity:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify public Tools, Downloads, updaters and package sizes
+        # Pages and the Downloads Worker activate separately during promotion.
+        run: |
+          for attempt in {1..16}; do
+            if python scripts/check-bl4-download-parity.py --live; then exit 0; fi
+            if [ "$attempt" -lt 16 ]; then sleep 45; fi
+          done
+          exit 1

@@ -30,3 +30,8 @@ Upload the full ZIP contents. Submit/inspect sitemap at https://www.funkyoushift
 ## v3.2.1 deploy notes
 - Deploy `gallery-manifest.js` with the site root.
 - Keep the `/slideshow/` folder included; the gallery uses that manifest and hides any missing image cards automatically.
+# BL4 download entry points
+
+When promoting desktop MSBT or its Android controller, update the BL4 section of `downloads/index.html` and run `python scripts/check-bl4-download-parity.py --sync`. Commit the generated changes to `borderlands-resources.html` in the same website commit. The static site workflow checks both pages, including all desktop buttons, the APK and the search-engine metadata.
+
+After the Pages deployment, Downloads Worker and updater feeds are live, run `python scripts/check-bl4-download-parity.py --live` to confirm the published pages agree with both stable feeds and that each package responds with the expected size. The **Check published BL4 download entry points** workflow runs this check following a successful Pages deployment and also supports manual dispatch.
