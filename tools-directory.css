@@ -194,6 +194,13 @@
   border-radius: 8px;
 }
 .resource-drawers .resource-card em { margin-top: auto; padding-top: 8px; }
+.resource-drawers .directory-credit {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.5;
+  text-align: left;
+}
 @media (max-width: 800px) {
   .tool-overview { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .tool-overview > .tool-actions { justify-content: flex-start; }
