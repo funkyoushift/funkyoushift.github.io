@@ -1,6 +1,6 @@
 ## 2026-11-29 — Borderlands Tools directory
 
-All seven tools use one responsive panel layout. Primary downloads and editor links stay visible. Setup notes, portable builds, and on-demand previews expand within their panel. Checked desktop and phone layouts, panel controls, destination preservation, and BL4 release parity.
+All seven tools use one responsive panel layout. Primary downloads and editor links stay visible. Setup notes, portable builds, and on-demand previews expand within their panel. Checked desktop and phone layouts, panel controls, download links, and BL4 release parity. Updated Azalea’s preview and direct link after the former Modding Center address returned 404.
 
 ## 2026-09-29 — Borderlands 4 Modding Tools v2.21.0
 
