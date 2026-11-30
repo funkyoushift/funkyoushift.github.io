@@ -1,3 +1,29 @@
-#payment-options .card{min-width:0;overflow-wrap:anywhere;text-align:left}#payment-options .button{margin:6px 0;display:inline-block}#payment-options h3{margin-top:0}.navbar a[href="donate.html"]{background:#f90;color:#111;border-radius:8px;font-weight:bold}
-
-.native-payment-qr{margin-top:16px}.native-payment-qr summary{cursor:pointer;text-decoration:underline;padding:8px 0}.native-payment-qr img{display:block;width:100%;height:auto;max-width:320px;margin:12px auto;border-radius:12px}.native-payment-qr p{font-size:.85rem}
+/* The white margin around the printed code is part of its scan area. */
+.coffee-qr {
+  display: block;
+  box-sizing: border-box;
+  width: 132px;
+  height: auto;
+  padding: 14px;
+  background: white;
+  border-radius: 7px;
+}
+.support-page .support-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(22px, 5vw, 60px);
+  text-align: left;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.support-intro h1 { margin: 0; }
+.support-intro p { max-width: 52ch; margin: 16px 0 24px; }
+.support-scan { display: inline-block; justify-self: start; }
+.support-scan .coffee-qr { width: 200px; padding: 22px; }
+.support-scan:focus-visible, .tool-support:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .support-page .support-intro { grid-template-columns: minmax(0, 1fr); }
+  .support-scan .coffee-qr { width: 168px; padding: 18px; }
+}

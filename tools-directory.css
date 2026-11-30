@@ -121,6 +121,21 @@
 .tool-meta span { white-space: nowrap; }
 .tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tool-overview > .tool-actions { justify-content: flex-end; }
+.tool-overview:has(> .tool-support) {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) auto;
+  column-gap: clamp(16px, 2.5vw, 30px);
+}
+.tool-support {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tool-support:hover span, .tool-support:focus-visible span { text-decoration: underline; }
 .resources-page .tool-actions .button {
   min-height: 44px;
   max-width: 100%;
@@ -204,6 +219,12 @@
 @media (max-width: 800px) {
   .tool-overview { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .tool-overview > .tool-actions { justify-content: flex-start; }
+  .tool-overview:has(> .tool-support) { grid-template-columns: minmax(0, 1fr) auto; }
+  .tool-overview > .tool-support { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 540px) {
+  .tool-overview:has(> .tool-support) { grid-template-columns: minmax(0, 1fr); }
+  .tool-overview > .tool-support { grid-column: 1; grid-row: auto; flex-direction: row; gap: 12px; }
 }
 @media (max-width: 640px) {
   .tools-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
