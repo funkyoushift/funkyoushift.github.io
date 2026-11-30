@@ -1,3 +1,7 @@
+## 2026-11-29 — Borderlands Tools directory
+
+All seven tools use one responsive panel layout. Primary downloads and editor links stay visible. Setup notes, portable builds, and on-demand previews expand within their panel. Checked desktop and phone layouts, panel controls, destination preservation, and BL4 release parity.
+
 ## 2026-09-29 — Borderlands 4 Modding Tools v2.21.0
 
 Published the new product identity with Mattmab attribution, current Windows/Android download guidance, persistent Remote AFK instructions, and stable legacy download paths.

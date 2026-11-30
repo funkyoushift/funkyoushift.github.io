@@ -1,0 +1,207 @@
+/* Borderlands Tools directory */
+.resources-page {
+  --directory-width: 1120px;
+  --directory-edge: clamp(16px, 4vw, 46px);
+  --directory-pad: clamp(18px, 3vw, 32px);
+}
+
+.resources-page .tools-hero {
+  background: #151a1e;
+  border-bottom: 1px solid var(--border);
+  padding: clamp(26px, 4vw, 56px) var(--directory-edge);
+}
+.tools-hero-inner {
+  max-width: var(--directory-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 32%);
+  gap: clamp(32px, 7vw, 100px);
+  align-items: center;
+  text-align: left;
+}
+.tools-hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5.7vw, 4.8rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+.tools-hero p {
+  max-width: 47ch;
+  margin: 14px 0 22px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.5;
+}
+.tools-hero-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #495058;
+  background: var(--bg);
+  text-decoration: none;
+}
+.tools-hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.tools-hero-image > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.tools-hero-image span[aria-hidden] { color: var(--primary); font-size: 1.15rem; }
+.resources-page #main-content {
+  width: 100%;
+  max-width: calc(var(--directory-width) + 2 * var(--directory-edge));
+  padding: 0 var(--directory-edge) 60px;
+}
+.directory-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.directory-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .87rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.directory-nav a:hover, .directory-nav a:focus-visible { text-decoration: underline; }
+.tools-backup { margin: 16px 0; color: var(--muted); text-align: left; font-size: .88rem; }
+.tools-backup strong { color: var(--text); }
+.resources-page .tool-group, .resources-page .resource-drawers {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: clamp(28px, 4vw, 52px) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.tool-group > h2, .resource-drawers > h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 2.7vw, 2.05rem);
+  letter-spacing: -.035em;
+  text-align: left;
+}
+.tool-card {
+  min-width: 0;
+  scroll-margin-top: 88px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.tool-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 36px;
+  padding: 22px var(--directory-pad);
+}
+.tool-copy { min-width: 0; }
+.tool-copy h3 {
+  margin: 5px 0 6px;
+  font-size: clamp(1.28rem, 2.2vw, 1.75rem);
+  line-height: 1.17;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.tool-copy p { max-width: 65ch; margin: 0; line-height: 1.5; }
+.tool-copy .tool-meta {
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.tool-meta span { white-space: nowrap; }
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tool-overview > .tool-actions { justify-content: flex-end; }
+.resources-page .tool-actions .button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 14px;
+  text-align: center;
+  line-height: 1.35;
+}
+.tool-card details { padding: 0; border-top: 1px solid var(--border); }
+.tool-card summary, .resources-page .link-drawer > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 10px var(--directory-pad);
+  color: var(--text);
+  font-size: .91rem;
+  font-weight: 650;
+  line-height: 1.45;
+  text-align: left;
+  list-style: none;
+  cursor: pointer;
+}
+.tool-card summary::-webkit-details-marker { display: none; }
+.tool-card summary::after, .resources-page .link-drawer > summary::after {
+  content: '';
+  display: block;
+  flex: 0 0 7px;
+  height: 7px;
+  margin: -3px 3px 0 0;
+  border: solid var(--primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.tool-card details[open] > summary::after, .resources-page .link-drawer[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 3px;
+}
+.tool-card summary:hover, .resources-page .link-drawer > summary:hover { color: var(--primary); }
+.resources-page :is(.tool-card,.tools-hero,.directory-nav,.resource-drawers) :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+.tool-detail-body { display: grid; gap: 16px; padding: 6px var(--directory-pad) 22px; }
+.tool-detail-body > p { max-width: 90ch; margin: 0; font-size: .95rem; }
+.tool-detail-body .msbt-shot-grid { margin: 0; }
+.tool-detail-body .owned-tool-summary { text-align: left; }
+.resources-page .tool-preview .external-embed-frame {
+  height: auto;
+  min-height: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.resources-page .tool-preview .external-embed-frame iframe {
+  height: clamp(450px, 74vh, 920px);
+  min-height: 0;
+}
+.resources-page .resource-drawers .link-drawer {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.resources-page .resource-drawers .link-drawer > summary { min-height: 58px; background: transparent; font-size: 1.05rem; }
+.resource-drawers .resource-grid { padding: 4px var(--directory-pad) 20px; }
+.resource-drawers .resource-card {
+  min-width: 0;
+  min-height: 0;
+  padding: 15px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.resource-drawers .resource-card em { margin-top: auto; padding-top: 8px; }
+@media (max-width: 800px) {
+  .tool-overview { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .tool-overview > .tool-actions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .tools-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tools-hero-image { display: none; }
+  .directory-nav { column-gap: 16px; }
+  .tool-overview { padding-block: 18px; }
+  .resources-page .resource-drawers .resource-grid { grid-template-columns: minmax(0, 1fr); }
+}
