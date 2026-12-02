@@ -47,21 +47,18 @@
 
     <section id="bl3" aria-labelledby="bl3-title">
       <h2 id="bl3-title">Borderlands 3 · FunkYouBoostingTools</h2>
-      <p>If your Windows app reports <strong>Install failed</strong> in Updates or cannot find updates, close the app and run the 0.5.7 Windows installer below once. Future releases can be installed from the Updates tab.</p>
+      <p>If your Windows app reports <strong>Install failed</strong> in Updates or cannot find updates, close the app and run the 0.5.8 Windows installer below once. Future releases can be installed from the Updates tab.</p>
       <ul>
-        <li><a href="https://downloads.funkyoushift.com/bl3-v0.5.7/FunkYouBoostingTools-Setup-0.5.7.exe">Windows installer</a> <small>0.5.7</small></li>
-        <li><a href="https://downloads.funkyoushift.com/bl3-v0.5.7/FunkBoostingTools-sdk-0.5.5.zip">Standalone SDK mod ZIP</a> <small>0.5.5</small></li>
+        <li><a href="https://downloads.funkyoushift.com/bl3-v0.5.8/FunkYouBoostingTools-Setup-0.5.8.exe">Windows installer</a> <small>0.5.8</small></li>
+        <li><a href="https://downloads.funkyoushift.com/bl3-v0.5.8/FunkBoostingTools-sdk-0.5.6.zip">Standalone SDK mod ZIP</a> <small>0.5.6</small></li>
       </ul>
-      <a href="https://downloads.funkyoushift.com/bl3-v0.5.7/bl3-SHA256SUMS.txt">SHA-256 checksums for BL3 downloads</a>
-      <h3 id="bl3-release-notes">What's new in 0.5.7</h3>
-      <ul>
-        <li>Restores one-click Max All in selected-player Boost: level 72, an unspent skill point target of 100 (or your explicit target), SDUs, equipment slots, money/Eridium/key targets of 1,000,000,000, Guardian stats, and guest cosmetics and vehicle unlocks.</li>
-        <li>Shared selected-player presets retain their cosmetic checkbox setting.</li>
-        <li>The game Python SDK is bundled; no separate Python installation is needed. Windows game setup also includes the Microsoft x64 Visual C++ runtime. Close Borderlands 3 so game setup can continue.</li>
-        <li>Hides the PowerShell update helper and starts the app EXE directly after installation.</li>
+      <a href="https://downloads.funkyoushift.com/bl3-v0.5.8/bl3-SHA256SUMS.txt">SHA-256 checksums for BL3 downloads</a>
+      <h3 id="bl3-release-notes">What's new in 0.5.8</h3>
+      <ul class="notes">
+        <li>Removes a once-per-second game-thread object scan that caused a recurring in-game hitch.</li>
+        <li>Vehicle discovery and detailed reads run on demand.</li>
+        <li>Includes Funk SDK 0.5.6. Restart Borderlands 3 after updating the SDK.</li>
       </ul>
-      <p>This release includes Funk SDK 0.5.5, also available as a standalone ZIP.</p>
-      <p>These desktop changes reuse previously accepted native routes. No new live gameplay run was performed for 0.5.7. Other game builds and Proton remain unverified.</p>
     </section>
   </main>
 </body>
