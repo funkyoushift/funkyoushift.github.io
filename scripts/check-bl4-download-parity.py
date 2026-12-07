@@ -1,6 +1,7 @@
 """Check the BL4 links and version labels on both public download entry points."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -30,7 +31,10 @@ def require(condition, message):
 
 def release_rows(html):
     section, = re.findall(r'<section\b[^>]*\bid="bl4"[^>]*>(.*?)</section>', html, re.S)
-    desktop, = re.findall(fr'<h3>({VERSION}) stable</h3>', section)
+    unified = re.search(fr'<h3>({VERSION}) stable</h3>', section)
+    separate = re.search(fr'<h3>Windows ({VERSION}) · Linux ({VERSION})</h3>', section)
+    require(bool(unified) != bool(separate), 'Expected one desktop release heading')
+    windows, linux = separate.groups() if separate else (unified[1], unified[1])
     rows = {}
     for fragment in re.findall(r'<li\b[^>]*>.*?</li>', section, re.S):
         row = ElementTree.fromstring(fragment)
@@ -46,6 +50,7 @@ def release_rows(html):
             require(re.fullmatch(re.escape(CDN) + '/msbt-v' + VERSION + '/' + re.escape(template), url),
                     f'Unexpected Android download URL: {url}')
         else:
+            desktop = windows if key in ('win', 'zip') else linux
             expected = f'{CDN}/msbt-v{desktop}/' + template.format(desktop)
             require(version == desktop and url == expected, f'Downloads row differs from {desktop}: {label}')
         rows[key] = (url, version)
@@ -64,7 +69,9 @@ def render_tools(html, rows):
     html = re.sub(r'(?P<prefix><a\s+data-bl4-download="(?P<key>[^"]+)"[^>]*?\shref=")[^"]+"', button, html)
     require(counts == {'win': 2, 'zip': 1, 'linux': 1, 'tar': 1, 'apk': 1},
             f'Missing or duplicate BL4 Tools buttons: {dict(counts)}')
-    for platform, key in [('desktop', 'win'), ('android', 'apk')]:
+    split = rows['win'][1] != rows['linux'][1]
+    labels = [('windows', 'win'), ('linux', 'linux')] if split else [('desktop', 'win')]
+    for platform, key in [*labels, ('android', 'apk')]:
         html, n = re.subn(fr'(<span data-bl4-version="{platform}">)[^<]*(</span>)',
                           lambda m: m[1] + 'v' + rows[key][1] + m[2], html)
         require(n == 1, f'Missing or duplicate {platform} Tools version')
@@ -77,6 +84,16 @@ def render_tools(html, rows):
             app = graph[f'{SITE}/{TOOLS}#{fragment}']
             require(app['@type'] == 'SoftwareApplication', f'Invalid {fragment} metadata')
             app['downloadUrl'], app['softwareVersion'] = rows[key]
+        if split:
+            windows = graph[f'{SITE}/{TOOLS}#msbt']
+            windows['operatingSystem'] = 'Windows'
+            linux = dict(windows, **{'@id': f'{SITE}/{TOOLS}#msbt-linux', 'operatingSystem': 'Linux',
+                         'softwareVersion': rows['linux'][1], 'downloadUrl': rows['linux'][0]})
+            prior = graph.get(linux['@id'])
+            if prior is None:
+                data['@graph'].insert(data['@graph'].index(windows) + 1, linux)
+            else:
+                prior.update(linux)
         entries = graph[f'{SITE}/{TOOLS}#tools']['itemListElement']
         android, = [entry for entry in entries if entry.get('name') == 'Borderlands 4 Modding Tools Mobile Controller APK']
         android['url'] = rows['apk'][0]
@@ -102,15 +119,42 @@ def get(url):
         return r.read().decode('utf-8')
 
 
-def check_live_feeds(rows):
-    desktop = json.loads(get(f'{CDN}/updates/bl4/latest.json'))
+def manual_windows(source, rows):
+    if rows['win'][1] == rows['linux'][1]:
+        return {}
+    pins = json.loads((ROOT / 'scripts/bl4-manual-windows.json').read_text(encoding='utf-8'))
+    require(pins['version'] == rows['win'][1] and pins['scope'] == 'windows', 'Manual Windows pin mismatch')
+    names = [rows[key][0].rsplit('/', 1)[1] for key in ('win', 'zip')]
+    require(set(pins['assets']) == set(names), 'Expected two pinned Windows artifacts')
+    for row in pins['assets'].values():
+        require(type(row['size']) is int and row['size'] > 0 and re.fullmatch('[0-9a-f]{64}', row['sha256']), 'Invalid pinned Windows artifact')
+    for version, filename in [(rows['win'][1], 'bl4-windows-SHA256SUMS.txt'), (rows['linux'][1], 'bl4-SHA256SUMS.txt')]:
+        require(source.count(f'href="{CDN}/msbt-v{version}/{filename}"') == 1, 'Missing platform checksum link')
+    return pins
+
+
+def check_live_feeds(rows, pins):
+    feed = get(f'{CDN}/updates/bl4/latest.json')
+    desktop = json.loads(feed)
     android = json.loads(get(f'{CDN}/updates/bl4/mobile-version.json'))
-    require(desktop['version'] == rows['win'][1], 'Desktop updater and Downloads version differ')
+    require(desktop['version'] == rows['linux'][1], 'Shared updater and Linux version differ')
+    if pins:
+        digest = hashlib.sha256(feed.encode()).hexdigest()
+        require(digest == pins['shared_feed_sha256'], 'Shared desktop updater changed')
+        url = f"{CDN}/msbt-v{pins['version']}/bl4-windows-SHA256SUMS.txt"
+        checksum = get(url)
+        require(hashlib.sha256(checksum.encode()).hexdigest() == pins['checksum_sha256'], 'Windows checksum changed')
+        published = dict((name, sha) for sha, name in (line.split() for line in checksum.splitlines()))
+        require(len(checksum.splitlines()) == 2 and published == {n:r['sha256'] for n,r in pins['assets'].items()}, 'Windows checksum entries disagree')
     require((android['apkUrl'], android['versionName']) == rows['apk'], 'Android feed and Downloads differ')
     assets = {a['name']: a for a in desktop['assets']}
     require(len(assets) == len(desktop['assets']) == 4, 'Expected four distinct desktop feed assets')
     for key, (url, _) in rows.items():
-        asset = android if key == 'apk' else assets[url.rsplit('/', 1)[1]]
+        name = url.rsplit('/', 1)[1]
+        if pins and key in ('win', 'zip'):
+            asset = pins['assets'][name]
+        else:
+            asset = android if key == 'apk' else assets[name]
         with fetch(url, 'HEAD') as response:
             require(response.status == 200 and int(response.headers['Content-Length']) == asset['size'] > 0,
                     f'Download size disagrees with the feed: {url}')
@@ -124,6 +168,7 @@ def main():
     args = cli.parse_args()
     source = get(SITE + '/downloads/') if args.live else (ROOT / DOWNLOADS).read_text(encoding='utf-8')
     rows = release_rows(source)
+    pins = manual_windows(source, rows)
     path = ROOT / TOOLS
     tools = get(f'{SITE}/{TOOLS}') if args.live else path.read_text(encoding='utf-8')
     expected = render_tools(tools, rows)
@@ -132,8 +177,8 @@ def main():
     else:
         require(tools == expected, 'Stale Tools links, versions or structured data. Run this script with --sync.')
     if args.live:
-        check_live_feeds(rows)
-    print(f'BL4 desktop {rows["win"][1]} and Android {rows["apk"][1]} agree across download entry points.')
+        check_live_feeds(rows, pins)
+    print(f'BL4 Windows {rows["win"][1]}, Linux {rows["linux"][1]} and Android {rows["apk"][1]} agree across download entry points.')
 
 
 if __name__ == '__main__':

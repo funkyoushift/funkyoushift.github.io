@@ -1,0 +1,17 @@
+{
+  "scope": "windows",
+  "version": "2.44.0",
+  "source_commit": "4f12652f2cb3ca515fa18fe20abf803d16285702",
+  "assets": {
+    "MSBT-Installer-v2.44.0.exe": {
+      "size": 319440100,
+      "sha256": "146d9d29dea5913112761c879eee48eeaffd2b388fc5993c39e76a64a4d53096"
+    },
+    "MSBT-Portable-v2.44.0-win-x64.zip": {
+      "size": 381301543,
+      "sha256": "8f7de8587b5fd30fc4a8a62d7890920dc56ae11f1dca7b27fb3c2b34b403741c"
+    }
+  },
+  "checksum_sha256": "a1d94c3062c4f9447070347d5b95d4dfe9d587ac49b20e210541c4e4a1069425",
+  "shared_feed_sha256": "f8f36f23eddae1d0ac3543ba43d0193443c8b9ef502bae43ba04bb106d00888d"
+}
