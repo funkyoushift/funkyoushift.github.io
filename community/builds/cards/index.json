@@ -59,7 +59,7 @@
   ]
  },
  "grandmaster-rafa": {
-  "digest": "50117313d4418feb2b40df75fa46660848df96584336db90a1718b50c4cbea0c",
+  "digest": "61fd106fbaad5e5447719eabb1aafef937d0824855ebe8eba61498ffcb54bc25",
   "cards": [
    [
     "67a566bd3f45d5c98adff481",
@@ -90,6 +90,30 @@
     "repair_kit",
     "Large Triple Bypass",
     "Lvl 70"
+   ],
+   [
+    "5bf61b4e520d3066915c5bb0",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 60"
+   ],
+   [
+    "371ae86b1376bd855cded184",
+    "gadget",
+    "Rapid Vivisecting Throwing Knife",
+    "Lvl 60"
+   ],
+   [
+    "a19b46d0b8fba1a820bea266",
+    "enhancement",
+    "Hotshot Hefty Sampler",
+    "Lvl 60"
+   ],
+   [
+    "28fb47cae65e0133eab6cd9c",
+    "classmod",
+    "Devastating Dancer",
+    "Lvl 60"
    ]
   ]
  },
