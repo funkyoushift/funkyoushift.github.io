@@ -332,6 +332,9 @@
       ]
     }
   },
+  "minion-vex": {
+    "seconds": 413
+  },
   "card-c4sh": {
     "seconds": 63
   },
