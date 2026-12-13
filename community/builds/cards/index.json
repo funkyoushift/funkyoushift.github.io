@@ -2767,18 +2767,36 @@
   ]
  },
  "alcherafa": {
-  "digest": "5010b374d588f757ef9c48416e9c94bcc08f2d77a4449c404454395399bc2bbf",
+  "digest": "b4dabe32bb9dda23615850d1190b72c59ec584fc2dc9ba9715a5fe891fd7bc7b",
   "cards": [
+   [
+    "0dfedf44179e1e99c1474154",
+    "weapon",
+    "Churned Seeping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "e16e7d6e4b93159325155667",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "555704a32a91d1dc9c93ea36",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "fc0298f454bc314de44fff18",
+    "weapon",
+    "Flared Benefix Honeymooner",
+    "Lvl 70"
+   ],
    [
     "87af1906651acb8043b79279",
     "gadget",
     "Atomic Anti-Infantry Waterfall",
-    "Lvl 70"
-   ],
-   [
-    "47c2777035ee7314ccdd1ecc",
-    "repair_kit",
-    "Shiny War Paint",
     "Lvl 70"
    ],
    [
@@ -2788,33 +2806,27 @@
     "Lvl 70"
    ],
    [
-    "59a5e3ee4707130101682cec",
-    "weapon",
-    "Churned Dripping Devourer",
+    "1e5934e7b330155a40b0efe2",
+    "repair_kit",
+    "Shiny War Paint",
     "Lvl 70"
    ],
    [
-    "491706defbf686da8703c349",
-    "enhancement",
-    "Retributive Toile",
-    "Lvl 70"
-   ],
-   [
-    "0cc16e2b5ae3d34ec96e3bd4",
-    "weapon",
-    "Charged Sublunar Discy Business",
-    "Lvl 70"
-   ],
-   [
-    "b889a0fae0d78543a68e785b",
+    "460abb2f90ddb66592f1f69b",
     "classmod",
     "Precise Instigator",
     "Lvl 70"
    ],
    [
-    "90a45a667f07f4cd26d34efb",
+    "0295cd4ad50bc8af4a20cccc",
+    "enhancement",
+    "Retributive Toile",
+    "Lvl 70"
+   ],
+   [
+    "9cf724c1756733d118f79c4c",
     "weapon",
-    "Flared Quincunx Stellium",
+    "Thermodynamic Vestigial Stealth & Seek",
     "Lvl 70"
    ]
   ]
@@ -3163,6 +3175,53 @@
     "a3885f487073f7e60d33cb85",
     "gadget",
     "Fully Loaded Slippy",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "mixocannon-rafa": {
+  "digest": "770ddc043b074fcbed0e7cf2bd9162abfaa4e52e6c355f486455b36aefa35dae",
+  "cards": [
+   [
+    "afffedd3833d791d7ccbc3c3",
+    "weapon",
+    "Flared Quincunx Stellium",
+    "Lvl 70"
+   ],
+   [
+    "0060edfe448a88ab8dc0353b",
+    "weapon",
+    "Churned Seeping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "09ad8eb0116e729b0a5f7768",
+    "classmod",
+    "Pin-Point Instigator",
+    "Lvl 70"
+   ],
+   [
+    "e16ceba2ca6e8b1bb2218bfa",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "58642bb4e4993d099902d83b",
+    "enhancement",
+    "Flurrying Toile",
+    "Lvl 70"
+   ],
+   [
+    "87dcc398f0adcb8b3821cfba",
+    "repair_kit",
+    "Standard Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "a1f8566372a8360a52af65e9",
+    "gadget",
+    "Rapid Bombing Run Countermeasure",
     "Lvl 70"
    ]
   ]

@@ -56,20 +56,5 @@
     "summary": "Ratore and Zee use Tediore reloads as a primary source of damage on Vex. The written guide includes two approaches to the same boss encounter.",
     "tip": "Choose Yeet Witch or Raging Chica before copying the skill tree. Compare the linked demonstration for that variant with its matching gear list.",
     "type": "Reloads"
-  },
-  {
-    "slug": "mixocannon-rafa",
-    "name": "Mixocannon Rafa",
-    "hunter": "Rafa",
-    "authors": [
-      "LazyData"
-    ],
-    "guides": [
-      "https://mobalytics.gg/borderlands-4/profile/lazydata/builds/mixocannon-rafa",
-      "https://www.youtube.com/watch?v=oc9Ml-ALwAI"
-    ],
-    "summary": "Mixocannon Rafa centers on Peacebreaker Cannons. The guide covers action skill damage against groups and an elemental swap for bosses.",
-    "tip": "Look for the Beam Tosser option in the gear section. Check the recommended element for the boss before switching to Devourer. The guide also explains the role of artillery ricochets.",
-    "type": "Skills"
   }
 ]
