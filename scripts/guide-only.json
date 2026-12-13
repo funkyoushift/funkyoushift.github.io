@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "fisticuffs-amon",
+    "name": "Fisticuffs 2.0 Amon",
+    "hunter": "Amon",
+    "authors": [
+      "AncientRune"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/fisticuffs-amon-ancientrune"
+    ],
+    "summary": "AncientRune’s melee Amon uses Onslaughter as the main source of damage. Pick an augment for groups, then switch to Thermal Diffusion for bosses.",
+    "tip": "Check shield capacity before trying the boss setup. The guide explains how capacity contributes to Thermal Diffusion and where Slippy and Hopscotch fit."
+  },
+  {
+    "slug": "gun-study-harlowe",
+    "name": "Gun Study Harlowe",
+    "hunter": "Harlowe",
+    "authors": [
+      "LazyData"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/gun-study-harlowe"
+    ],
+    "summary": "LazyData builds around Group Study to sustain ammo and land automatic critical hits. Flux Generator and Phlebotomist support the gun setup.",
+    "tip": "Start with Convergence and compare the Jakobs ricochet option for groups. Check the separate Draupner and Bio-Robot choices before changing gear."
+  },
+  {
+    "slug": "c4sh-dot-com",
+    "name": "C4sh.com",
+    "hunter": "C4SH",
+    "authors": [
+      "GIRTHQUAKE"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/c4sh-dot-com-girthquake"
+    ],
+    "summary": "GIRTHQUAKE’s damage-over-time setup uses Bloodstained Moon to improve status chances for bosses and totems.",
+    "tip": "Check the class mod for Bloodstained Moon. The guide explains why Beam Tosser needs a different approach to Primed Potency and separates boss and Takedown firmware."
+  },
+  {
+    "slug": "yeet-witch-vex",
+    "name": "Yeet Witch Vex",
+    "hunter": "Vex",
+    "authors": [
+      "Ratore",
+      "Zee"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/witch-tediore-vex-uvh5-ratore"
+    ],
+    "summary": "Ratore and Zee use Tediore reloads as a primary source of damage on Vex. The written guide includes two approaches to the same boss encounter.",
+    "tip": "Choose Yeet Witch or Raging Chica before copying the skill tree. Compare the linked demonstration for that variant with its matching gear list."
+  },
+  {
+    "slug": "gunboy-c4sh",
+    "name": "GUNBOY C4SH",
+    "hunter": "C4SH",
+    "authors": [
+      "Ratore"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/cleromancy-gunslinger-c4sh-ratore"
+    ],
+    "summary": "GUNBOY combines gun and skill damage on C4SH. Ratore covers both card and totem variants and links a Bloomreaper demonstration.",
+    "tip": "Choose a variant before copying the gear and skills. The guide describes level 70 play, but all nine equipped slots in the linked PC save were level 60 when checked.",
+    "credit": "Ratore credits wrw713 for the damage formula."
+  },
+  {
+    "slug": "kill-skill-vex",
+    "name": "Kill Skill Vex",
+    "hunter": "Vex",
+    "authors": [
+      "LazyData"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/builds/kill-skill-vex-build",
+      "https://www.youtube.com/watch?v=jBCjXyZi3_Q"
+    ],
+    "summary": "This gun-focused Vex setup combines steady damage with health regeneration. LazyData explains how to adapt the skill choices to different weapons.",
+    "tip": "Compare high-pellet options such as Crow-Sourced with the Active Fire setup. Check Bloodletter when changing guns because the guide varies those points by projectile behavior."
+  },
+  {
+    "slug": "mixocannon-rafa",
+    "name": "Mixocannon Rafa",
+    "hunter": "Rafa",
+    "authors": [
+      "LazyData"
+    ],
+    "guides": [
+      "https://mobalytics.gg/borderlands-4/profile/lazydata/builds/mixocannon-rafa",
+      "https://www.youtube.com/watch?v=oc9Ml-ALwAI"
+    ],
+    "summary": "Mixocannon Rafa centers on Peacebreaker Cannons. The guide covers action skill damage against groups and an elemental swap for bosses.",
+    "tip": "Look for the Beam Tosser option in the gear section. Check the recommended element for the boss before switching to Devourer. The guide also explains the role of artillery ricochets."
+  },
+  {
+    "slug": "slip-n-dip-amon",
+    "name": "Slip N’ Dip Amon",
+    "hunter": "Amon",
+    "authors": [
+      "GIRTHQUAKE"
+    ],
+    "guides": [
+      "https://www.youtube.com/watch?v=S2Lewuu7hFA"
+    ],
+    "summary": "GIRTHQUAKE’s level 70 Amon guide covers separate shields for general play and boss encounters. Compare the Protean Cell and Watts 4 Dinner choices.",
+    "tip": "Start at 2:53 for the mechanics and 3:38 for the class mod. The shield discussion starts at 4:03, the boss option at 4:33 and enhancements at 5:30."
+  }
+]

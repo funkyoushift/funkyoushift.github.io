@@ -67,6 +67,8 @@ def detail(b, related):
         links.append(f'<a href="{e(guide)}">{label}</a>')
     credit = f'<p>{e(b["credit"])}</p>' if b.get('credit') else ''
     others = ' · '.join(f'<a href="{BASE}{r["slug"]}/">{e(r["name"])}</a>' for r in related if r != b)
+    gear = (f'<p hidden id="approved-folder" data-build="{b["slug"]}"></p>\n<script defer src="{BASE}approved.js"></script>'
+            if b.get('addedBy') else '<p><strong>Guide only.</strong> This entry has no verified level 70 gear folder.</p>')
     body = f"""<nav><a href="{BASE}">Level 70 builds</a> / <a href="{BASE}#{hunter}">{hunter}</a></nav>
 <article>
 <p class="eyebrow">BORDERLANDS 4 · LEVEL 70 · {hunter.upper()}</p>
@@ -78,8 +80,7 @@ def detail(b, related):
 <h2>Gear and setup</h2>
 <p>{e(b['tip'])}</p>
 <p>Use the creator’s guide for the skill tree and full loadout. A library folder may cover only some gear slots.</p>
-<p hidden id="approved-folder" data-build="{b['slug']}"></p>
-<script defer src="{BASE}approved.js"></script>
+{gear}
 </article>
 <section><h2>More {hunter} builds</h2><p>{others}</p>
 <a href="/community/?q={quote(hunter)}">Browse approved {hunter} gear in the Community Library</a></section>"""
@@ -134,6 +135,7 @@ def main():
     cli.add_argument('--check', action='store_true')
     args = cli.parse_args()
     records = list(json.loads(args.catalog.read_text(encoding='utf8')).values())
+    records.extend(json.loads((ROOT / 'scripts/guide-only.json').read_text(encoding='utf8')))
     files = render(records)
     outputs = {ROOT / 'community/builds' / p: data for p, data in files.items()}
     sitemap = ROOT / 'sitemap.xml'
