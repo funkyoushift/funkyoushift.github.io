@@ -1,0 +1,18 @@
+.gear-filters { display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:end }
+.gear-filters label { min-width:0; margin:0; font-size:0.95rem }
+.gear-filters select, .gear-filters button { box-sizing:border-box; width:100%; font:inherit; line-height:1.4; height:46px; padding:8px 12px; border:1px solid #77698a; border-radius:10px; background:#211d2f; color:#fff }
+.gear-filters select { display:block; margin-top:6px }
+.gear-filters button { color:#dcd0ff; font-weight:700; border-color:#a698bc }
+#gear-options summary { margin:16px 0; cursor:pointer; color:#d5c5ff; font-weight:650 }
+#guide-filters { margin-top:32px }
+#guide-count { font-weight:700; color:#d5c5ff }
+.gear-key { max-width:84ch; font-size:0.95rem; color:#cdc5dc }
+.gear-badge { display:inline-block; background:#383146; color:#e8ddfe; border:1px solid #615373; padding:3px 10px; border-radius:8px; font-size:0.85rem; line-height:1.65; font-weight:700 }
+.gear-badge.complete { color:#c7ffac; border-color:#547443; background:#213522 }
+.gear-badge.partial { color:#ffdfa8; border-color:#735c3d; background:#342a23 }
+.gear-type { color:#d5c5ff; font-weight:600; font-size:0.9rem; margin-left:5px }
+.collection .gear-badge { margin-top:16px }
+.gear-slots, .collection .gear-slots { display:block; color:#d8d1e6; font-size:.93rem; line-height:1.6; margin:10px 0 }
+.gear-slots b { color:white }
+@media(max-width:880px){.gear-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gear-filters{grid-template-columns:1fr}}

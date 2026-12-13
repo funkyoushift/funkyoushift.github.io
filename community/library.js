@@ -8,6 +8,20 @@ function folderHeading(title, credit, folder, build, count) {
     return;
   }
   credit.append(node('strong','Build by '+build.authors.join(', ')),node('br',''));
+  if(build.coverage && build.gear){
+    const g=build.gear, badge=node('span',build.coverage);
+    badge.className='gear-badge '+build.coverage.split(' ')[0].toLowerCase();
+    const type=node('span',build.type);type.className='gear-type';
+    const present=[g.weapons+'/4 weapon slots'],missing=[];
+    if(g.weapons<4)missing.push((4-g.weapons)+' weapon slot'+(g.weapons===3?'':'s'));
+    for(const [key,label] of Object.entries({shield:'shield',ordnance:'ordnance',repkit:'repkit',classMod:'class mod',enhancement:'enhancement'})){
+      (g[key]?present:missing).push(label);
+    }
+    const slots=node('span','');slots.className='gear-slots';
+    slots.append(node('b','Included'),' · '+present.join(', '));
+    if(missing.length)slots.append(node('br',''),node('b','Missing'),' · '+missing.join(', '));
+    credit.append(badge,' ',type,slots);
+  }
   if(build.scope)credit.append(build.scope,node('br',''));
   if(build.credit)credit.append(build.credit,node('br',''));
   const link=(url,label)=>{
@@ -15,7 +29,11 @@ function folderHeading(title, credit, folder, build, count) {
   };
   if(/^[a-z0-9-]+$/.test(build.slug))link('/community/builds/'+build.slug+'/','Build overview');
   for(const url of build.guides){
-    if(/^https:\/\/www\.youtube\.com\/watch\?v=/.test(url))link(url,'Watch video');
+    if(/^https:\/\/www\.youtube\.com\/watch\?v=/.test(url)){
+      const stamp=/&t=(\d+)s$/.exec(url);
+      const seconds=stamp && Number(stamp[1]);
+      link(url,stamp?'Watch at '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Watch video');
+    }
     if(/^https:\/\/mobalytics\.gg\/borderlands-4\//.test(url))link(url,'Read guide');
   }
   credit.append(node('small','Gear added by '+build.addedBy+' · '+count+' items'));
@@ -30,10 +48,19 @@ async function request(route){
   try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>communityFolderContract.MAX_BYTES+2*1024*1024){await reader.cancel();throw Error('This folder exceeds the download limit.');}parts.push(value);}}finally{reader.releaseLock();}
   const data=JSON.parse(await new Blob(parts).text());if(!data.ok)throw Error(data.message||'Library request failed.');return data;
 }
+const buildSelects=[...document.querySelectorAll('#gear-options select')];
+const filters=()=>Object.fromEntries(buildSelects.filter(s=>s.value).map(s=>[s.name,s.value]));
+for(const select of buildSelects){
+  const initial=new URLSearchParams(location.search).get(select.name);
+  if([...select.options].some(o=>o.value===initial))select.value=initial;
+  if(select.value)$('gear-options').open=true;
+  select.onchange=()=>$('search').requestSubmit();
+}
+$('search').onreset=()=>queueMicrotask(()=>$('search').requestSubmit());
 async function browse(append=false){
   const run=++listRun;$('status').textContent='Loading community folders…';$('more').disabled=true;
   if(!append){$('collections').replaceChildren();next=null;$('more').hidden=true;}
-  try{const data=await request('/folders?'+new URLSearchParams({q:query,offset:append?next||0:0,limit:$('page-size').value}));if(run!==listRun)return;
+  try{const data=await request('/folders?'+new URLSearchParams({...filters(),q:query,offset:append?next||0:0,limit:$('page-size').value}));if(run!==listRun)return;
     for(const folder of data.folders){
       const card=node('article',''),title=node('h2',''),credit=node('p','');
       card.className='collection';
@@ -65,6 +92,9 @@ $('search').onsubmit=event=>{
   // A new search invalidates the old preview, including an in-flight download.
   ++detailRun;window.CommunityBuildVideos?.clear();current=null;$('preview').hidden=true;
   const url=new URL(location.href);url.hash='';
+  for(const {name,value} of buildSelects){
+    if(value)url.searchParams.set(name,value);else url.searchParams.delete(name);
+  }
   if(query)url.searchParams.set('q',query);else url.searchParams.delete('q');
   history.replaceState(null,'',url.pathname+url.search);
   browse();

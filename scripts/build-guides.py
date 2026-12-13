@@ -34,7 +34,7 @@ def page(path, title, description, body, metadata):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="/community/library.css">
-<link rel="stylesheet" href="{BASE}guides.css">
+<link rel="stylesheet" href="{BASE}guides.css">\n<link rel="stylesheet" href="{BASE}gear.css">
 <script type="application/ld+json">{data}</script>
 </head>
 <body>
@@ -45,6 +45,40 @@ def page(path, title, description, body, metadata):
 </body>
 </html>
 """
+
+
+def controls(records):
+    fields = [
+        ('hunter', 'Vault Hunter', {b['hunter'] for b in records}),
+        ('author', 'Creator', {name for b in records for name in b['authors']}),
+        ('type', 'Build type', {b['type'] for b in records}),
+        ('coverage', 'Gear coverage', {b.get('coverage', 'Guide only') for b in records}),
+    ]
+    result = []
+    for key, title, options in fields:
+        choices = ''.join(f'<option>{e(item)}</option>' for item in sorted(options, key=str.casefold))
+        result.append(f'<label>{title}<select name="{key}"><option value="">All</option>{choices}</select></label>')
+    return '<div class="gear-filters">' + ''.join(result) + '<button type="reset">Reset</button></div>'
+
+
+def coverage(b):
+    label = b.get('coverage', 'Guide only')
+    kind = label.split()[0].lower()
+    badge = f'<span class="gear-badge {kind}">{e(label)}</span> <span class="gear-type">{e(b["type"])}</span>'
+    if 'gear' not in b:
+        return badge
+    g = b['gear']
+    fields = [('shield', 'shield'), ('ordnance', 'ordnance'), ('repkit', 'repkit'),
+              ('classMod', 'class mod'), ('enhancement', 'enhancement')]
+    included = [f'{g["weapons"]}/4 weapon slots'] + [s for k,s in fields if g[k]]
+    missing = [s for k,s in fields if not g[k]]
+    if g['weapons'] < 4:
+        count = 4-g['weapons']
+        missing.insert(0, f'{count} weapon slot' + ('s' if count > 1 else ''))
+    lines = f'<p class="gear-slots"><b>Included</b> · {", ".join(included)}'
+    if missing:
+        lines += f'<br><b>Missing</b> · {", ".join(missing)}'
+    return badge + lines + '</p>'
 
 
 def detail(b, related):
@@ -79,7 +113,9 @@ def detail(b, related):
 <div class="sources">{' '.join(links)}</div>
 <h2>Gear and setup</h2>
 <p>{e(b['tip'])}</p>
-<p>Use the creator’s guide for the skill tree and full loadout. A library folder may cover only some gear slots.</p>
+<h2>Library gear</h2>
+{coverage(b)}
+<p>Use the creator’s guide for the skill tree and how to play. Coverage counts four weapon slots and five support slots. Alternatives can share a slot.</p>
 {gear}
 </article>
 <section><h2>More {hunter} builds</h2><p>{others}</p>
@@ -110,8 +146,11 @@ def render(records):
                 raise ValueError(path)
             files[path] = detail(b, group)
             authors = e(', '.join(b['authors']))
-            label = '' if b.get('addedBy') else '<small>Guide only · No verified gear folder</small>'
-            cards.append(f"""<article class="collection"><h3><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h3>
+            label = coverage(b)
+            attrs = ' '.join(f'data-{key}="{e(value)}"' for key,value in [
+                ('hunter', hunter), ('author', json.dumps(b['authors'])), ('type', b['type']),
+                ('coverage', b.get('coverage', 'Guide only'))])
+            cards.append(f"""<article class="collection" {attrs}><h3><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h3>
 <strong>Build by {authors}</strong><p>{e(b['summary'])}</p>{label}</article>""")
             items.append({'@type': 'ListItem', 'position': len(items)+1,
                           'url': HOME+b['slug']+'/', 'name': b['name']})
@@ -123,6 +162,10 @@ def render(records):
 <h1>Borderlands 4 level 70 builds</h1>
 <p class="intro">Pick a Vault Hunter to compare gear and playstyles. Each build links to its original guide. Browse <a href="/community/">approved item folders</a> separately.</p>
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
+<form hidden id="guide-filters">{controls(records)}</form>
+<p id="guide-count" role="status"></p>
+<p class="gear-key">Complete builds cover four weapon slots and five support slots. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
+<script defer src="{BASE}filters.js"></script>
 {chr(10).join(sections)}"""
     files['index.html'] = page('', title, desc, body, {
         '@type': 'CollectionPage', 'name': title, 'description': desc,
@@ -144,6 +187,11 @@ def main():
                   if '<loc>'+HOME not in line)
     urls = ''.join(f'  <url><loc>{HOME}{p[:-10]}</loc></url>\n' for p in sorted(files))
     outputs[sitemap] = xml.replace('</urlset>', urls+'</urlset>')
+    main_page = ROOT / 'community/index.html'
+    start, end = '<!-- build filters -->', '<!-- end filters -->'
+    original = main_page.read_text(encoding='utf8')
+    before, after = original.split(start)
+    outputs[main_page] = before + start + controls([b for b in records if b.get('addedBy')]) + end + after.split(end)[1]
     for path, data in outputs.items():
         if args.check:
             if not path.exists() or path.read_text(encoding='utf8') != data:
