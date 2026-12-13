@@ -1,100 +1,336 @@
 {
   "task-manager-loveless": {
-    "ranks": [
-      [
-        "Ratio Technique",
-        5,
-        5
+    "branches": {
+      "Hack / Slash": [
+        [
+          "Ratio Technique",
+          5,
+          5
+        ]
+      ],
+      "Manifestation": [
+        [
+          "Drift Compatible",
+          1,
+          5
+        ],
+        [
+          "Corrupted Path",
+          3,
+          5
+        ],
+        [
+          "Antivirus",
+          1,
+          5
+        ],
+        [
+          "IDDQD",
+          1,
+          5
+        ],
+        [
+          "Overclock",
+          4,
+          5
+        ],
+        [
+          "Optimization",
+          1,
+          5
+        ],
+        [
+          "Critically Acclaimed",
+          4,
+          5
+        ],
+        [
+          "Fusion Friends-y",
+          5,
+          5
+        ],
+        [
+          "Status Update",
+          1,
+          5
+        ],
+        [
+          "Explosive Mindset",
+          1,
+          5
+        ]
+      ],
+      "Virology": [
+        [
+          "High Data Rate",
+          4,
+          5
+        ],
+        [
+          "Toxic Chat",
+          1,
+          5
+        ],
+        [
+          "Central Procing Unit",
+          5,
+          5
+        ],
+        [
+          "Cat 5",
+          5,
+          5
+        ],
+        [
+          "Immunoppressant",
+          3,
+          3
+        ],
+        [
+          "Depletion Load",
+          2,
+          5
+        ],
+        [
+          "Turbo Button",
+          5,
+          5
+        ],
+        [
+          "Unsupported Peripheral",
+          1,
+          1
+        ],
+        [
+          "System Restore",
+          1,
+          5
+        ],
+        [
+          "Wide Net",
+          5,
+          5
+        ],
+        [
+          "Viral Payload",
+          1,
+          5
+        ],
+        [
+          "Malware",
+          1,
+          5
+        ],
+        [
+          "It’s Super Effective",
+          5,
+          5
+        ],
+        [
+          "When It Rains",
+          3,
+          3
+        ]
       ]
-    ]
+    }
   },
   "grandmaster-rafa": {
-    "ranks": [
-      [
-        "Sitiar",
-        2,
-        5
+    "branches": {
+      "Remote Agent": [
+        [
+          "Sitiar",
+          2,
+          5
+        ],
+        [
+          "Deft Hands",
+          5,
+          5
+        ],
+        [
+          "Juerga",
+          5,
+          5
+        ],
+        [
+          "El Valiente",
+          3,
+          3
+        ],
+        [
+          "Vitriol",
+          5,
+          5
+        ],
+        [
+          "Barrage",
+          5,
+          5
+        ],
+        [
+          "Temerario",
+          5,
+          5
+        ],
+        [
+          "Soltado",
+          1,
+          1
+        ]
       ],
-      [
-        "Deft Hands",
-        5,
-        5
-      ],
-      [
-        "Juerga",
-        5,
-        5
-      ],
-      [
-        "El Valiente",
-        3,
-        3
-      ],
-      [
-        "Vitriol",
-        5,
-        5
-      ],
-      [
-        "Barrage",
-        5,
-        5
-      ],
-      [
-        "Temerario",
-        5,
-        5
-      ],
-      [
-        "Soltado",
-        1,
-        1
+      "People Person": [
+        [
+          "Las Jaras",
+          5,
+          5
+        ],
+        [
+          "The Thrill",
+          5,
+          5
+        ],
+        [
+          "First Impression",
+          5,
+          5
+        ],
+        [
+          "Al Centro",
+          4,
+          5
+        ],
+        [
+          "Metal Management",
+          1,
+          1
+        ],
+        [
+          "Brain Dump",
+          5,
+          5
+        ],
+        [
+          "El Soldado",
+          3,
+          5
+        ],
+        [
+          "Jaque",
+          5,
+          5
+        ],
+        [
+          "Deadline",
+          5,
+          5
+        ]
       ]
-    ]
+    }
   },
   "sloppenheimer-amon": {
-    "ranks": [
-      [
-        "Impetus",
-        3,
-        3
+    "branches": {
+      "Calamity": [
+        [
+          "Impetus",
+          3,
+          3
+        ],
+        [
+          "Discombobulate",
+          2,
+          5
+        ],
+        [
+          "Gut Punch",
+          1,
+          3
+        ],
+        [
+          "Tritanium Knuckles",
+          5,
+          5
+        ],
+        [
+          "Bullet Storm",
+          4,
+          5
+        ],
+        [
+          "Catastrophe",
+          5,
+          5
+        ],
+        [
+          "Fists of Stone",
+          2,
+          5
+        ],
+        [
+          "Crackling Aegis",
+          3,
+          3
+        ]
       ],
-      [
-        "Discombobulate",
-        2,
-        5
+      "Cybernetics": [
+        [
+          "Gathering Storm",
+          5,
+          5
+        ],
+        [
+          "Executioner",
+          5,
+          5
+        ],
+        [
+          "Vital Organs",
+          5,
+          5
+        ],
+        [
+          "Raging Inferno",
+          3,
+          5
+        ]
       ],
-      [
-        "Gut Punch",
-        1,
-        3
-      ],
-      [
-        "Tritanium Knuckles",
-        5,
-        5
-      ],
-      [
-        "Bullet Storm",
-        4,
-        5
-      ],
-      [
-        "Catastrophe",
-        5,
-        5
-      ],
-      [
-        "Fists Of Stone",
-        2,
-        5
-      ],
-      [
-        "Crackling Aegis",
-        3,
-        3
+      "Vengeance": [
+        [
+          "Wrath of Nature",
+          5,
+          5
+        ],
+        [
+          "Eternal",
+          2,
+          5
+        ],
+        [
+          "Tail of the Comet",
+          5,
+          5
+        ],
+        [
+          "Machinist",
+          3,
+          3
+        ],
+        [
+          "Icy Rage",
+          5,
+          5
+        ],
+        [
+          "Primal Surge",
+          1,
+          5
+        ],
+        [
+          "Blackout",
+          5,
+          5
+        ]
       ]
-    ]
+    }
   },
   "card-c4sh": {
     "seconds": 63
@@ -127,117 +363,254 @@
     "seconds": 227
   },
   "aim-on-amon": {
-    "ranks": [
-      [
-        "Impetus",
-        3,
-        3
+    "branches": {
+      "Calamity": [
+        [
+          "Impetus",
+          3,
+          3
+        ],
+        [
+          "What Burns Within",
+          5,
+          5
+        ],
+        [
+          "Gut Punch",
+          1,
+          3
+        ],
+        [
+          "Tritanium Knuckles",
+          1,
+          5
+        ],
+        [
+          "Forged In Steel",
+          1,
+          1
+        ],
+        [
+          "Bullet Storm",
+          3,
+          5
+        ],
+        [
+          "The Best Defense",
+          1,
+          5
+        ],
+        [
+          "Berserk",
+          5,
+          5
+        ],
+        [
+          "Bloodlust",
+          2,
+          5
+        ],
+        [
+          "There Is Only Red",
+          3,
+          3
+        ],
+        [
+          "My Touch Is Death",
+          2,
+          3
+        ],
+        [
+          "Catastrophe",
+          4,
+          5
+        ],
+        [
+          "Dragon's Breath",
+          1,
+          5
+        ],
+        [
+          "Fists of Stone",
+          5,
+          5
+        ]
       ],
-      [
-        "What Burns Within",
-        5,
-        5
+      "Cybernetics": [
+        [
+          "Gathering Storm",
+          4,
+          5
+        ],
+        [
+          "Executioner",
+          5,
+          5
+        ],
+        [
+          "Tempered Pyre",
+          1,
+          5
+        ],
+        [
+          "Twin Tempers",
+          1,
+          1
+        ],
+        [
+          "Vital Organs",
+          4,
+          5
+        ],
+        [
+          "Tempered Ice",
+          1,
+          5
+        ],
+        [
+          "Blast Furnace",
+          4,
+          5
+        ],
+        [
+          "Tempered Lightning",
+          1,
+          5
+        ],
+        [
+          "Armor of Contempt",
+          1,
+          5
+        ],
+        [
+          "Raging Inferno",
+          5,
+          5
+        ],
+        [
+          "Reactive Armor",
+          3,
+          5
+        ]
       ],
-      [
-        "Gut Punch",
-        1,
-        3
-      ],
-      [
-        "Tritanium Knuckles",
-        1,
-        5
-      ],
-      [
-        "Forged In Steel",
-        1,
-        1
-      ],
-      [
-        "Bullet Storm",
-        3,
-        5
-      ],
-      [
-        "The Best Defense",
-        1,
-        5
-      ],
-      [
-        "Berserk",
-        5,
-        5
-      ],
-      [
-        "Bloodlust",
-        2,
-        5
-      ],
-      [
-        "There Is Only Red",
-        3,
-        3
-      ],
-      [
-        "My Touch Is Death",
-        2,
-        3
-      ],
-      [
-        "Catastrophe",
-        4,
-        5
-      ],
-      [
-        "Dragon’s Breath",
-        1,
-        5
-      ],
-      [
-        "Fists Of Stone",
-        5,
-        5
+      "Vengeance": [
+        [
+          "The Thrill",
+          2,
+          3
+        ]
       ]
-    ]
+    }
   },
   "gamebreak-c4sh": {
-    "ranks": [
-      [
-        "Charm Bracelet",
-        5,
-        5
+    "branches": {
+      "Roll the Bones": [
+        [
+          "Charm Bracelet",
+          5,
+          5
+        ],
+        [
+          "O Fortuna",
+          5,
+          5
+        ],
+        [
+          "Bonemeal Ticket",
+          5,
+          5
+        ],
+        [
+          "Devil’s Tines",
+          1,
+          1
+        ],
+        [
+          "Can’t Stop Winning",
+          1,
+          5
+        ],
+        [
+          "Turn Of Fate",
+          4,
+          5
+        ],
+        [
+          "High Stakes",
+          5,
+          5
+        ]
       ],
-      [
-        "O Fortuna",
-        5,
-        5
+      "Chaos Walking": [
+        [
+          "Unleashed",
+          5,
+          5
+        ],
+        [
+          "Stand And Bleed",
+          5,
+          5
+        ],
+        [
+          "A Blur Of Fingers And Brass",
+          5,
+          5
+        ],
+        [
+          "Brimstone",
+          5,
+          5
+        ],
+        [
+          "Lawless",
+          5,
+          5
+        ],
+        [
+          "Truck Full Of Nitro",
+          1,
+          5
+        ],
+        [
+          "War Wagon",
+          3,
+          3
+        ],
+        [
+          "Pale Rider",
+          1,
+          3
+        ],
+        [
+          "Nothing Beats Lead",
+          1,
+          5
+        ],
+        [
+          "Unshaken",
+          5,
+          5
+        ],
+        [
+          "From Gloam Till Glow",
+          5,
+          5
+        ],
+        [
+          "Dusty Trail",
+          1,
+          5
+        ]
       ],
-      [
-        "Bonemeal Ticket",
-        5,
-        5
-      ],
-      [
-        "Devil’s Tines",
-        1,
-        1
-      ],
-      [
-        "Can’t Stop Winning",
-        1,
-        5
-      ],
-      [
-        "Turn Of Fate",
-        4,
-        5
-      ],
-      [
-        "High Stakes",
-        5,
-        5
+      "Luck of the Draw": [
+        [
+          "Alchemy",
+          1,
+          5
+        ]
       ]
-    ]
+    }
   },
   "crossfire-c4sh": {
     "seconds": 126
@@ -249,495 +622,986 @@
     "seconds": 1158
   },
   "fisticuffs-amon": {
-    "ranks": [
-      [
-        "Discombobulate",
-        5,
-        5
+    "branches": {
+      "Calamity": [
+        [
+          "Discombobulate",
+          5,
+          5
+        ],
+        [
+          "Heavy Plate",
+          5,
+          5
+        ],
+        [
+          "Gut Punch",
+          1,
+          3
+        ],
+        [
+          "Tritanium Knuckles",
+          2,
+          5
+        ],
+        [
+          "Forged In Steel",
+          1,
+          1
+        ],
+        [
+          "The Best Defense",
+          1,
+          5
+        ],
+        [
+          "Berserk",
+          5,
+          5
+        ],
+        [
+          "There Is Only Red",
+          3,
+          3
+        ],
+        [
+          "Brimming Vigor",
+          2,
+          5
+        ],
+        [
+          "My Touch Is Death",
+          1,
+          3
+        ],
+        [
+          "Into the Fray",
+          5,
+          5
+        ],
+        [
+          "Harbinger",
+          5,
+          5
+        ],
+        [
+          "Catastrophe",
+          5,
+          5
+        ],
+        [
+          "Fists of Stone",
+          5,
+          5
+        ]
       ],
-      [
-        "Heavy Plate",
-        5,
-        5
+      "Cybernetics": [
+        [
+          "Gathering Storm",
+          5,
+          5
+        ],
+        [
+          "Executioner",
+          5,
+          5
+        ],
+        [
+          "Destruction Engine",
+          3,
+          5
+        ],
+        [
+          "Tempered Pyre",
+          1,
+          5
+        ],
+        [
+          "Twin Tempers",
+          1,
+          1
+        ],
+        [
+          "Tempered Ice",
+          1,
+          5
+        ],
+        [
+          "Tempered Lightning",
+          1,
+          5
+        ],
+        [
+          "Raging Inferno",
+          5,
+          5
+        ]
       ],
-      [
-        "Gut Punch",
-        1,
-        3
-      ],
-      [
-        "Tritanium Knuckles",
-        2,
-        5
-      ],
-      [
-        "Forged In Steel",
-        1,
-        1
-      ],
-      [
-        "The Best Defense",
-        1,
-        5
-      ],
-      [
-        "Berserk",
-        5,
-        5
-      ],
-      [
-        "There Is Only Red",
-        3,
-        3
-      ],
-      [
-        "Brimming Vigor",
-        2,
-        5
-      ],
-      [
-        "My Touch Is Death",
-        1,
-        3
-      ],
-      [
-        "Into The Fray",
-        5,
-        5
-      ],
-      [
-        "Harbinger",
-        5,
-        5
-      ],
-      [
-        "Catastrophe",
-        5,
-        5
-      ],
-      [
-        "Fists Of Stone",
-        5,
-        5
+      "Vengeance": [
+        [
+          "The Thrill",
+          1,
+          3
+        ]
       ]
-    ]
+    }
   },
   "gun-study-harlowe": {
-    "ranks": [
-      [
-        "Momentum",
-        5,
-        5
+    "branches": {
+      "Cosmic Brilliance": [
+        [
+          "Momentum",
+          5,
+          5
+        ],
+        [
+          "Neutron Decay",
+          5,
+          5
+        ],
+        [
+          "Creative Overflow",
+          3,
+          3
+        ],
+        [
+          "Confirmative Reality",
+          2,
+          3
+        ],
+        [
+          "Decoherence",
+          5,
+          5
+        ],
+        [
+          "Latent Charge",
+          5,
+          5
+        ],
+        [
+          "Runaway Reaction",
+          1,
+          1
+        ],
+        [
+          "Harlowe's Certainty Principle",
+          5,
+          5
+        ],
+        [
+          "Critical Funding",
+          5,
+          5
+        ],
+        [
+          "MeltDown",
+          5,
+          5
+        ],
+        [
+          "Refraction",
+          4,
+          5
+        ],
+        [
+          "Excited State",
+          5,
+          5
+        ],
+        [
+          "Accretion",
+          1,
+          5
+        ],
+        [
+          "Distribution Function",
+          4,
+          5
+        ]
       ],
-      [
-        "Neutron Decay",
-        5,
-        5
-      ],
-      [
-        "Creative Overflow",
-        3,
-        3
-      ],
-      [
-        "Confirmative Reality",
-        2,
-        3
-      ],
-      [
-        "Decoherence",
-        5,
-        5
-      ],
-      [
-        "Latent Charge",
-        5,
-        5
-      ],
-      [
-        "Runaway Reaction",
-        1,
-        1
-      ],
-      [
-        "Harlowe’s Certainty Principle",
-        5,
-        5
-      ],
-      [
-        "Critical Funding",
-        5,
-        5
-      ],
-      [
-        "Meltdown",
-        5,
-        5
-      ],
-      [
-        "Refraction",
-        4,
-        5
-      ],
-      [
-        "Excited State",
-        5,
-        5
-      ],
-      [
-        "Accretion",
-        1,
-        5
-      ],
-      [
-        "Distribution Function",
-        4,
-        5
+      "Seize the Day": [
+        [
+          "Make Extraordinary",
+          5,
+          5
+        ],
+        [
+          "Bright Future",
+          4,
+          5
+        ],
+        [
+          "Negative Entropy",
+          1,
+          5
+        ],
+        [
+          "Ripple Effect",
+          1,
+          1
+        ],
+        [
+          "Precision Engineering",
+          3,
+          3
+        ]
       ]
-    ]
+    }
   },
   "c4sh-dot-com": {
-    "ranks": [
-      [
-        "Charm Bracelet",
-        5,
-        5
+    "branches": {
+      "Roll the Bones": [
+        [
+          "Charm Bracelet",
+          5,
+          5
+        ],
+        [
+          "O Fortuna",
+          4,
+          5
+        ],
+        [
+          "Red Moon Rising",
+          5,
+          5
+        ],
+        [
+          "Devil’s Tines",
+          1,
+          1
+        ],
+        [
+          "Luckless",
+          1,
+          1
+        ],
+        [
+          "Can’t Stop Winning",
+          5,
+          5
+        ],
+        [
+          "Turn Of Fate",
+          1,
+          5
+        ],
+        [
+          "High Stakes",
+          4,
+          5
+        ],
+        [
+          "Let It Ride",
+          1,
+          1
+        ],
+        [
+          "The Wilds",
+          5,
+          5
+        ],
+        [
+          "Accursed Bones",
+          1,
+          5
+        ],
+        [
+          "Tormented",
+          4,
+          5
+        ],
+        [
+          "Graveyard Shift",
+          5,
+          5
+        ],
+        [
+          "Call",
+          1,
+          1
+        ]
       ],
-      [
-        "O Fortuna",
-        4,
-        5
-      ],
-      [
-        "Red Moon Rising",
-        5,
-        5
-      ],
-      [
-        "Devil’s Tines",
-        1,
-        1
-      ],
-      [
-        "Luckless",
-        1,
-        1
-      ],
-      [
-        "Can’t Stop Winning",
-        5,
-        5
-      ],
-      [
-        "Turn Of Fate",
-        1,
-        5
-      ],
-      [
-        "High Stakes",
-        4,
-        5
-      ],
-      [
-        "Let It Ride",
-        1,
-        1
-      ],
-      [
-        "The Wilds",
-        5,
-        5
-      ],
-      [
-        "Accursed Bones",
-        1,
-        5
-      ],
-      [
-        "Tormented",
-        4,
-        5
-      ],
-      [
-        "Graveyard Shift",
-        5,
-        5
-      ],
-      [
-        "Call",
-        1,
-        1
+      "Luck of the Draw": [
+        [
+          "Fast Hands",
+          4,
+          5
+        ],
+        [
+          "Alchemy",
+          1,
+          5
+        ],
+        [
+          "Go For Broke",
+          5,
+          5
+        ],
+        [
+          "Sounds Of Rain",
+          3,
+          5
+        ],
+        [
+          "Late Scratch",
+          1,
+          1
+        ],
+        [
+          "Wretched Shadows",
+          1,
+          1
+        ],
+        [
+          "Take The Pot",
+          5,
+          5
+        ],
+        [
+          "Vigorish",
+          5,
+          5
+        ],
+        [
+          "Dealer’s Bluff",
+          1,
+          3
+        ]
       ]
-    ]
+    }
   },
   "yeet-witch-vex": {
-    "ranks": [
-      [
-        "Sanguine Fiends",
-        5,
-        5
+    "branches": {
+      "The Fourth Seal": [
+        [
+          "Sanguine Fiends",
+          5,
+          5
+        ],
+        [
+          "Idle Hands",
+          3,
+          3
+        ],
+        [
+          "Grave Assault",
+          3,
+          5
+        ],
+        [
+          "Grave Fiends",
+          5,
+          5
+        ],
+        [
+          "Recurrence",
+          5,
+          5
+        ],
+        [
+          "Prismatic Weaponry",
+          5,
+          5
+        ]
       ],
-      [
-        "Idle Hands",
-        3,
-        3
-      ],
-      [
-        "Grave Assault",
-        3,
-        5
-      ],
-      [
-        "Grave Fiends",
-        5,
-        5
-      ],
-      [
-        "Recurrence",
-        5,
-        5
-      ],
-      [
-        "Prismatic Weaponry",
-        5,
-        5
+      "Vexcalation": [
+        [
+          "Guns and Needles",
+          1,
+          3
+        ],
+        [
+          "Leeching Attunement",
+          5,
+          5
+        ],
+        [
+          "Grave Sights",
+          5,
+          5
+        ],
+        [
+          "Bloodletter",
+          5,
+          5
+        ],
+        [
+          "Grave Implements",
+          5,
+          5
+        ],
+        [
+          "Grave Power",
+          3,
+          3
+        ],
+        [
+          "Target Prescience",
+          5,
+          5
+        ],
+        [
+          "Keen Mind",
+          5,
+          5
+        ],
+        [
+          "Phase Pocket",
+          3,
+          3
+        ],
+        [
+          "Mortal Terror",
+          5,
+          5
+        ],
+        [
+          "Strike Me Down",
+          1,
+          1
+        ]
       ]
-    ]
+    }
   },
   "gunboy-c4sh": {
-    "ranks": [
-      [
-        "Fast Hands",
-        5,
-        5
-      ],
-      [
-        "Insurance",
-        5,
-        5
-      ],
-      [
-        "Alchemy",
-        1,
-        5
-      ],
-      [
-        "Sounds Of Rain",
-        5,
-        5
-      ],
-      [
-        "Late Scratch",
-        1,
-        1
-      ],
-      [
-        "Devil’s Tines",
-        1,
-        1
-      ],
-      [
-        "Wretched Shadows",
-        1,
-        1
-      ],
-      [
-        "Take The Pot",
-        5,
-        5
-      ],
-      [
-        "Stack The Deck",
-        5,
-        5
-      ],
-      [
-        "Legerdemain",
-        3,
-        3
-      ],
-      [
-        "Vigorish",
-        5,
-        5
-      ],
-      [
-        "Dealer’s Bluff",
-        1,
-        3
-      ],
-      [
-        "Ace In The Hole",
-        5,
-        5
-      ],
-      [
-        "Around The Corner",
-        5,
-        5
-      ],
-      [
-        "No Limit",
-        5,
-        5
-      ],
-      [
-        "Ante Up",
-        5,
-        5
-      ],
-      [
-        "Payout",
-        5,
-        5
-      ],
-      [
-        "Tender Hearts",
-        5,
-        5
-      ],
-      [
-        "Hot Streak",
-        1,
-        1
+    "branches": {
+      "Luck of the Draw": [
+        [
+          "Fast Hands",
+          5,
+          5
+        ],
+        [
+          "Insurance",
+          5,
+          5
+        ],
+        [
+          "Alchemy",
+          1,
+          5
+        ],
+        [
+          "Sounds Of Rain",
+          5,
+          5
+        ],
+        [
+          "Late Scratch",
+          1,
+          1
+        ],
+        [
+          "Devil’s Tines",
+          1,
+          1
+        ],
+        [
+          "Wretched Shadows",
+          1,
+          1
+        ],
+        [
+          "Take The Pot",
+          5,
+          5
+        ],
+        [
+          "Stack The Deck",
+          5,
+          5
+        ],
+        [
+          "Legerdemain",
+          3,
+          3
+        ],
+        [
+          "Vigorish",
+          5,
+          5
+        ],
+        [
+          "Dealer’s Bluff",
+          1,
+          3
+        ],
+        [
+          "Ace In The Hole",
+          5,
+          5
+        ],
+        [
+          "Around The Corner",
+          5,
+          5
+        ],
+        [
+          "No Limit",
+          5,
+          5
+        ],
+        [
+          "Ante Up",
+          5,
+          5
+        ],
+        [
+          "Payout",
+          5,
+          5
+        ],
+        [
+          "Tender Hearts",
+          5,
+          5
+        ],
+        [
+          "Hot Streak",
+          1,
+          1
+        ]
       ]
-    ]
+    }
   },
   "kill-skill-vex": {
     "seconds": 49,
-    "ranks": [
-      [
-        "Guns And Needles",
-        2,
-        3
+    "branches": {
+      "Vexcalation": [
+        [
+          "Guns and Needles",
+          2,
+          3
+        ],
+        [
+          "Grave Sights",
+          5,
+          5
+        ],
+        [
+          "Bloodletter",
+          5,
+          5
+        ],
+        [
+          "Grave Implements",
+          5,
+          5
+        ],
+        [
+          "Grave Power",
+          3,
+          3
+        ],
+        [
+          "Drink Full",
+          5,
+          5
+        ],
+        [
+          "Mortal Terror",
+          5,
+          5
+        ],
+        [
+          "Ars Arcana",
+          5,
+          5
+        ],
+        [
+          "Essence Leech",
+          5,
+          5
+        ],
+        [
+          "Blood Is Power",
+          3,
+          3
+        ]
       ],
-      [
-        "Grave Sights",
-        5,
-        5
+      "Here Comes The Trouble": [
+        [
+          "Grave Sustenance",
+          2,
+          5
+        ],
+        [
+          "Blood is Magic",
+          5,
+          5
+        ],
+        [
+          "Hasty Fiends",
+          3,
+          3
+        ],
+        [
+          "Mourning",
+          5,
+          5
+        ],
+        [
+          "Shocking Attunement",
+          5,
+          5
+        ],
+        [
+          "Grave Thirst",
+          5,
+          5
+        ]
       ],
-      [
-        "Bloodletter",
-        5,
-        5
-      ],
-      [
-        "Grave Implements",
-        5,
-        5
-      ],
-      [
-        "Grave Power",
-        3,
-        3
-      ],
-      [
-        "Drink Full",
-        5,
-        5
-      ],
-      [
-        "Mortal Terror",
-        5,
-        5
-      ],
-      [
-        "Ars Arcana",
-        5,
-        5
-      ],
-      [
-        "Essence Leech",
-        5,
-        5
-      ],
-      [
-        "Blood Is Power",
-        3,
-        3
+      "The Fourth Seal": [
+        [
+          "Idle Hands",
+          1,
+          3
+        ]
       ]
-    ]
+    }
   },
   "mixocannon-rafa": {
-    "ranks": [
-      [
-        "Deft Hands",
-        5,
-        5
+    "branches": {
+      "Remote Agent": [
+        [
+          "Deft Hands",
+          5,
+          5
+        ],
+        [
+          "Juerga",
+          5,
+          5
+        ],
+        [
+          "CYA",
+          2,
+          5
+        ],
+        [
+          "El Valiente",
+          3,
+          3
+        ],
+        [
+          "Asymmetric Warfare",
+          5,
+          5
+        ],
+        [
+          "Errant Spark",
+          1,
+          5
+        ],
+        [
+          "Ardid",
+          1,
+          5
+        ],
+        [
+          "Rolling Stone",
+          3,
+          5
+        ],
+        [
+          "Confeti",
+          1,
+          5
+        ],
+        [
+          "Vitriol",
+          4,
+          5
+        ],
+        [
+          "Concentrated Build Up",
+          5,
+          5
+        ],
+        [
+          "Inspirado",
+          2,
+          3
+        ],
+        [
+          "Barrage",
+          5,
+          5
+        ],
+        [
+          "Devil-May-Care",
+          5,
+          5
+        ],
+        [
+          "Soltado",
+          1,
+          1
+        ]
       ],
-      [
-        "Juerga",
-        5,
-        5
-      ],
-      [
-        "CYA",
-        2,
-        5
-      ],
-      [
-        "El Valiente",
-        3,
-        3
-      ],
-      [
-        "Asymmetric Warfare",
-        5,
-        5
-      ],
-      [
-        "Errant Spark",
-        1,
-        5
-      ],
-      [
-        "Ardid",
-        1,
-        5
-      ],
-      [
-        "Rolling Stone",
-        3,
-        5
-      ],
-      [
-        "Confeti",
-        1,
-        5
-      ],
-      [
-        "Vitriol",
-        4,
-        5
-      ],
-      [
-        "Concentrated Build Up",
-        5,
-        5
-      ],
-      [
-        "Inspirado",
-        2,
-        3
-      ],
-      [
-        "Barrage",
-        5,
-        5
-      ],
-      [
-        "Devil May Care",
-        5,
-        5
-      ],
-      [
-        "Soltado",
-        1,
-        1
+      "People Person": [
+        [
+          "The Thrill",
+          5,
+          5
+        ],
+        [
+          "Arriba",
+          5,
+          5
+        ],
+        [
+          "First Impression",
+          4,
+          5
+        ],
+        [
+          "Metal Management",
+          1,
+          1
+        ],
+        [
+          "Conductivo",
+          5,
+          5
+        ],
+        [
+          "El Catrin",
+          1,
+          5
+        ]
       ]
-    ]
+    }
   },
   "slip-n-dip-amon": {
     "seconds": 695
+  },
+  "alcherafa": {
+    "branches": {
+      "Remote Agent": [
+        [
+          "Deft Hands",
+          5,
+          5
+        ],
+        [
+          "Juerga",
+          5,
+          5
+        ],
+        [
+          "CYA",
+          2,
+          5
+        ],
+        [
+          "El Valiente",
+          3,
+          3
+        ],
+        [
+          "Asymmetric Warfare",
+          5,
+          5
+        ],
+        [
+          "Errant Spark",
+          4,
+          5
+        ],
+        [
+          "Ardid",
+          1,
+          5
+        ],
+        [
+          "Lateral Plinking",
+          1,
+          1
+        ],
+        [
+          "Confeti",
+          1,
+          5
+        ],
+        [
+          "Vitriol",
+          4,
+          5
+        ],
+        [
+          "Pain Reaction",
+          5,
+          5
+        ],
+        [
+          "Concentrated Build Up",
+          5,
+          5
+        ],
+        [
+          "El Alacran",
+          1,
+          1
+        ],
+        [
+          "Inspirado",
+          2,
+          3
+        ],
+        [
+          "Barrage",
+          5,
+          5
+        ],
+        [
+          "Devil-May-Care",
+          2,
+          5
+        ],
+        [
+          "Temerario",
+          5,
+          5
+        ],
+        [
+          "Soltado",
+          1,
+          1
+        ]
+      ],
+      "People Person": [
+        [
+          "The Thrill",
+          5,
+          5
+        ],
+        [
+          "Arriba",
+          5,
+          5
+        ],
+        [
+          "Al Centro",
+          1,
+          5
+        ],
+        [
+          "Metal Management",
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "horba-amon": {
+    "branches": {
+      "Vengeance": [
+        [
+          "Wrath of Nature",
+          5,
+          5
+        ],
+        [
+          "Scorched Kairos",
+          5,
+          5
+        ],
+        [
+          "The Thrill",
+          3,
+          3
+        ],
+        [
+          "Tail of the Comet",
+          5,
+          5
+        ],
+        [
+          "Wildfire",
+          5,
+          5
+        ],
+        [
+          "Ballistic Bulwark",
+          1,
+          5
+        ],
+        [
+          "Disco Infernus",
+          5,
+          5
+        ],
+        [
+          "Icy Rage",
+          5,
+          5
+        ],
+        [
+          "Primal Surge",
+          4,
+          5
+        ],
+        [
+          "Blackout",
+          5,
+          5
+        ]
+      ],
+      "Calamity": [
+        [
+          "Impetus",
+          3,
+          3
+        ],
+        [
+          "What Burns Within",
+          2,
+          5
+        ],
+        [
+          "Wield the Storm",
+          4,
+          5
+        ],
+        [
+          "Gut Punch",
+          1,
+          3
+        ],
+        [
+          "Forged In Steel",
+          1,
+          1
+        ],
+        [
+          "Bullet Storm",
+          4,
+          5
+        ],
+        [
+          "Catastrophe",
+          5,
+          5
+        ],
+        [
+          "Dragon's Breath",
+          2,
+          5
+        ],
+        [
+          "Crackling Aegis",
+          3,
+          3
+        ],
+        [
+          "Electrical Fire",
+          1,
+          1
+        ]
+      ]
+    }
   }
 }

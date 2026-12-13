@@ -94,10 +94,11 @@ def byline(b):
 
 def skill_section(b):
     info = SKILLS.get(b['slug'], {})
-    ranks = info.get('ranks', [])
-    total = sum(x[1] for x in ranks)
-    if total > 69 or any(not 0 < n <= cap for _, n, cap in ranks):
-        raise ValueError(b['slug'])
+    groups = info.get('branches', {})
+    ranks = [r for branch in groups.values() for r in branch]
+    if groups and (sum(n for _, n, _ in ranks) != 69
+                   or any(not name.strip() or not 0 < n <= cap for name, n, cap in ranks)):
+        raise ValueError('Invalid skill ranks for '+b['slug'])
     links = []
     text = ''
     for url in b['guides']:
@@ -108,11 +109,14 @@ def skill_section(b):
             video = url.split('&')[0] + f'&t={sec}s'
             links.append(f'<a href="{e(video)}">Watch the skill walkthrough at {sec//60}:{sec%60:02}</a>')
     if ranks:
-        rows = ''.join(f'<li>{e(name)} <b>{n}/{cap}</b></li>' for name, n, cap in ranks)
-        summary = '69 points' if total == 69 else f'{total} of 69 points shown · partial tree'
-        text = (f'<details class="ranks"><summary>{summary}</summary>'
-                '<p>Ranks from the visible default tree. Check the guide for variants, augments and any remaining points.</p>'
-                f'<ul>{rows}</ul></details>')
+        parts = []
+        for tree, entries in groups.items():
+            total = sum(n for _, n, _ in entries)
+            rows = ''.join(f'<li>{e(name)} <b>{n}/{cap}</b></li>' for name, n, cap in entries)
+            parts.append(f'<h3>{e(tree)} · {total}</h3><ul>{rows}</ul>')
+        text = ('<details class="ranks"><summary>69 skill points · View by tree</summary>'
+                '<p>Default setup in the linked guide. Follow the creator’s instructions for augments and alternate setups.</p>'
+                + ''.join(parts) + '</details>')
     if not links:
         links.append(f'<a href="{e(b["guides"][0])}">See the original build video for skills</a>')
     return '<h2>Skills</h2>' + text + '<p>' + ' · '.join(links) + '</p>'
