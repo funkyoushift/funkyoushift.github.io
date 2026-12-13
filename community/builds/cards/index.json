@@ -1,0 +1,3164 @@
+{
+ "task-manager-loveless": {
+  "digest": "d3240b18cd78cdf9f36767e844aff79c3b9f33b419c9fde6721a7c2be130e8cc",
+  "cards": [
+   [
+    "55879d03b2cb6171106cabab",
+    "weapon",
+    "Riddled Eviscerating Devourer",
+    "Lvl 70"
+   ],
+   [
+    "5917c7bee7b6209576060b4f",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "e28c9efae962f91866b780cd",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "5917c7bee7b6209576060b4f",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "bdb5eda83c4e044e81f9421c",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "30ce6a80120a82eb3a21ac05",
+    "gadget",
+    "Atomic Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "007bcf0eca5cc4e0665807a2",
+    "repair_kit",
+    "Standard Font of Life",
+    "Lvl 70"
+   ],
+   [
+    "b501ad81ebba3c902d0061d7",
+    "enhancement",
+    "Excruciating Toile",
+    "Lvl 70"
+   ],
+   [
+    "8962df3df8d34b85e8c7b561",
+    "classmod",
+    "Expert Puppetmaster",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "grandmaster-rafa": {
+  "digest": "50117313d4418feb2b40df75fa46660848df96584336db90a1718b50c4cbea0c",
+  "cards": [
+   [
+    "67a566bd3f45d5c98adff481",
+    "weapon",
+    "Looming Hippo Gun",
+    "Lvl 70"
+   ],
+   [
+    "11faa500c7ad94471b0e48d2",
+    "weapon",
+    "Provided Municipal Triplicate",
+    "Lvl 70"
+   ],
+   [
+    "9e8532def20bd409cdd7617f",
+    "weapon",
+    "Cooking Unseen Flash Fuel",
+    "Lvl 70"
+   ],
+   [
+    "8a5cd4534d9b9075e802b8f9",
+    "weapon",
+    "Hungry Scraping Astonisher",
+    "Lvl 70"
+   ],
+   [
+    "8a7d6a2a5e88d1d876936eb9",
+    "repair_kit",
+    "Large Triple Bypass",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "sloppenheimer-amon": {
+  "digest": "82f917e8a3f0313547658c3ab80600ada6b2352ca8ca94af1688a0153a2d9b3f",
+  "cards": [
+   [
+    "7bd5623b6ceb3adcef9bc77d",
+    "gadget",
+    "Blasting Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "83ed3b1f6da0998f718dc272",
+    "classmod",
+    "Unholy Damned",
+    "Lvl 70"
+   ],
+   [
+    "5adade18122b7f7c09bdc551",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "8870ca0a7622a6c5e9a2c53b",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "minion-vex": {
+  "digest": "2564cdcdbc1d06ea7b49ee7a5eda9d8dc283228984c3f06ff4961dbc4235a67a",
+  "cards": [
+   [
+    "aa79bc99bf438b947eaf700c",
+    "classmod",
+    "Pointy Misericorde",
+    "Lvl 70"
+   ],
+   [
+    "71313ec827a3447817a362dc",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "e9b659655d61b8c443d8a3ae",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "82edf3b439d37b83f28ec524",
+    "enhancement",
+    "Torrential Multistrike",
+    "Lvl 70"
+   ],
+   [
+    "3b66c62e81bd074420621446",
+    "weapon",
+    "Looming Balor",
+    "Lvl 70"
+   ],
+   [
+    "d89338bf8b92000e833a4748",
+    "weapon",
+    "Numb Scraping Plumb Bob",
+    "Lvl 70"
+   ],
+   [
+    "32b5b22192a05da7ea15ef6e",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "72e9e726f633d5b2b2622812",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "card-c4sh": {
+  "digest": "bcefbf2cd6b3a5f14a43f9c47d47230202d1e92f983aa2a037fe1c6fd4108d93",
+  "cards": [
+   [
+    "0c45117c651186b92bdc3940",
+    "classmod",
+    "Compulsive Ludopath",
+    "Lvl 70"
+   ],
+   [
+    "11ed00d7fcc738f951ba26b3",
+    "gadget",
+    "Collateral Potent Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "14405cdb1d4023bfcd23cc92",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "a907af12a8e3e7b1ce125488",
+    "enhancement",
+    "Vindictive Pumper",
+    "Lvl 70"
+   ],
+   [
+    "682a28ac697c094760014bb7",
+    "repair_kit",
+    "Mega Triple Bypass",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "chroma-harlowe": {
+  "digest": "428bc7985efab56700deb7d6f50073291559dc11cbf6636f735cc82ac5cd0d34",
+  "cards": [
+   [
+    "e1e03ea1616e6a065b20cd72",
+    "classmod",
+    "Vampiric Phlebotomist",
+    "Lvl 70"
+   ],
+   [
+    "90dd5ba6bc7b14ccf83363fb",
+    "gadget",
+    "Fully Loaded Bismuth-Tipped Dagger",
+    "Lvl 70"
+   ],
+   [
+    "5adade18122b7f7c09bdc551",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "488564a2eba8e8c9d0073903",
+    "enhancement",
+    "Torrential Hat Trick",
+    "Lvl 70"
+   ],
+   [
+    "bf6099284dec36b9d41ae7e5",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "ea1fce24542870ed3bf0740b",
+    "classmod",
+    "Flux Reactor",
+    "Lvl 70"
+   ],
+   [
+    "0b3dfdd198d188853fa8a82b",
+    "shield",
+    "MAD Exfoliatrix",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "rainmaker-vex": {
+  "digest": "2e1a84f12e050602f382af19eb55876efa61255760f6c68eaa7b467e924bb424",
+  "cards": [
+   [
+    "cf2a748d5186c65ee7aec5ce",
+    "weapon",
+    "Riddled Eviscerating Rainmaker",
+    "Lvl 70"
+   ],
+   [
+    "88402eeeca92dd88f9fcc8b1",
+    "classmod",
+    "One-Shot Undead Eye",
+    "Lvl 70"
+   ],
+   [
+    "1bafb0d1b54756d6e98bd20e",
+    "shield",
+    "Timekeeper's New Shield",
+    "Lvl 70"
+   ],
+   [
+    "e19765c3a9bceb28683caf1a",
+    "enhancement",
+    "Torrential Multistrike",
+    "Lvl 70"
+   ],
+   [
+    "e9b659655d61b8c443d8a3ae",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "72e9e726f633d5b2b2622812",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "golden-god-rafa": {
+  "digest": "ec54d46f9d97c91b7f2b1c95f161c162df69be6ea5c336a74f05f26a34deff4a",
+  "cards": [
+   [
+    "680ad3fdc23a474db48b3457",
+    "classmod",
+    "Devastating Dancer",
+    "Lvl 70"
+   ],
+   [
+    "b301fef14b796041ec89dbad",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "8312d1a6a43756f0486c9e4b",
+    "gadget",
+    "Atomic Crescendo Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "14d33f44d0f65e9c9557f05a",
+    "enhancement",
+    "Vindictive Quicksilver",
+    "Lvl 70"
+   ],
+   [
+    "44a6d2124c510e0752befaf0",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "40d5bbc8af3e947afaf43bbc",
+    "weapon",
+    "Churned Putrefying Golden God",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "laserbeam-rafa": {
+  "digest": "1e36fdda3621170046e3e2060b6482de704d4cc33c98686afe76eff9d6856468",
+  "cards": [
+   [
+    "df8b7b2d476e4c8bf8753ca2",
+    "classmod",
+    "Devastating Dancer",
+    "Lvl 70"
+   ],
+   [
+    "650da36487b7bf9e3b641c8e",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "cb050ff113cfc5b4e3ae61cd",
+    "gadget",
+    "Fully Loaded Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "c44e8596a2b37caa6d2db13c",
+    "enhancement",
+    "Torrential Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "29ea098176eaa1a47f69b77d",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 60"
+   ],
+   [
+    "303447e3f61585c60325db67",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 60"
+   ]
+  ]
+ },
+ "draupner-amon": {
+  "digest": "ce763da4cd9d0b730ae00572fe61fe1a3cb58593b22c2462856d4e4151f8635d",
+  "cards": [
+   [
+    "bc41dce649ea1902f29c15d7",
+    "gadget",
+    "Tainted Draupner",
+    "Lvl 70"
+   ],
+   [
+    "79acfa9455874f5efbe512ff",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "4b45baf125794969ff484fd5",
+    "repair_kit",
+    "Mega Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "a907af12a8e3e7b1ce125488",
+    "enhancement",
+    "Vindictive Pumper",
+    "Lvl 70"
+   ],
+   [
+    "3d2d4dfd92e9cfa0b5d1548c",
+    "classmod",
+    "Titanic Wastelander",
+    "Lvl 70"
+   ],
+   [
+    "28c2b59cdaf3bf8ae211fe67",
+    "gadget",
+    "Promised Draupner",
+    "Lvl 70"
+   ],
+   [
+    "80a2d931f199ed493492b44b",
+    "gadget",
+    "Turbulent Quadratus",
+    "Lvl 70"
+   ],
+   [
+    "6e8b7b8fb58616e65b927cfb",
+    "gadget",
+    "Premature Heimdahl",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "living-weapon-vex": {
+  "digest": "f4000bb908d7e35c2968344f5925521385a76ca7af0642d9ed3123c54e452d34",
+  "cards": [
+   [
+    "7463871e02f15b18838b31d6",
+    "classmod",
+    "Ascendant Living Weapon",
+    "Lvl 70"
+   ],
+   [
+    "14405cdb1d4023bfcd23cc92",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "926d57714b971d5944277d9a",
+    "enhancement",
+    "Excruciating Pumper",
+    "Lvl 70"
+   ],
+   [
+    "0c82d98b175426f6ac3b8546",
+    "gadget",
+    "Bullseye Slippy",
+    "Lvl 70"
+   ],
+   [
+    "8752e642415c16c6c5657c77",
+    "repair_kit",
+    "Standard Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "02dccfd76e29316822b472aa",
+    "classmod",
+    "Sadistic Teen Witch",
+    "Lvl 70"
+   ],
+   [
+    "cc4df9fc8f7cc3e54eaa9dcf",
+    "gadget",
+    "Promised Draupner",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "reaper-vex": {
+  "digest": "d15d20d9406d9ff561db4528602802a23640702aec55e82b31d96559079c9175",
+  "cards": [
+   [
+    "7b4138bde745da0a4c34516c",
+    "classmod",
+    "Shielded Teen Witch",
+    "Lvl 70"
+   ],
+   [
+    "74bbbdd7ee0208d2e242c7c4",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "a950873969da9a1f4b6e29ba",
+    "repair_kit",
+    "Standard Font of Life",
+    "Lvl 70"
+   ],
+   [
+    "b29a9f8894562bb18760e726",
+    "gadget",
+    "Atomic Slippy",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "sniper-loveless": {
+  "digest": "c7af567fc700088620ab626cdf26ca08a3a68dcebdbee79dfb7f4289405d3a27",
+  "cards": [
+   [
+    "5c3463a90b4fa43e1cbb0a0a",
+    "classmod",
+    "Flashy Montage Maker",
+    "Lvl 70"
+   ],
+   [
+    "9518e9aff33ed481747e73fe",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "1683559cb16330c45a9b7987",
+    "enhancement",
+    "Excruciating Pumper",
+    "Lvl 70"
+   ],
+   [
+    "1bfe1e97d26ed6d1bc6a471f",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "a6041555d3c5c9c8bafadfb7",
+    "weapon",
+    "Boomslang",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "infinite-crit-harlowe": {
+  "digest": "c2a123f6eb4b3520c661859eaf4ae26b6a3d93ddf20c5c8ac1c97e78ba3796e4",
+  "cards": [
+   [
+    "46bb75104e27e95cb0e38f9a",
+    "gadget",
+    "Summoned Draupner",
+    "Lvl 70"
+   ],
+   [
+    "3dd051d2615c7fd040adb441",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "3fefe6c9c0e32e4a436bc906",
+    "classmod",
+    "Calming Phlebotomist",
+    "Lvl 70"
+   ],
+   [
+    "07323a9036d4045e49aee029",
+    "enhancement",
+    "Torrential Pumper",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "aim-on-amon": {
+  "digest": "0027e47d2c1764abe2f36ec8de7d25a222f74d652fa907c9cb3def346337867b",
+  "cards": [
+   [
+    "2421696ddee6566da9088ed6",
+    "weapon",
+    "Memetic Extolled Fisheye",
+    "Lvl 70"
+   ],
+   [
+    "b66fd78f1611178d1a06c54b",
+    "weapon",
+    "Impactful Extolled Indiction",
+    "Lvl 70"
+   ],
+   [
+    "962ae2c9f9dbd63cccdf433b",
+    "weapon",
+    "Frangible Warlike Oscar Mike",
+    "Lvl 70"
+   ],
+   [
+    "9e75f4e9757725ce371e7aa1",
+    "weapon",
+    "Sudden Looming Truck",
+    "Lvl 70"
+   ],
+   [
+    "b1437e5d4403aaf0f9a73695",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "4f827e0f50136e80edd30394",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "5446af0b68920415aa02090d",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "770628210b0f31aa07c72e12",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "064ab4f4146702932f7cf264",
+    "enhancement",
+    "Tearing Quintain",
+    "Lvl 70"
+   ],
+   [
+    "7ee41954628fb9163583f783",
+    "enhancement",
+    "Blasting Multistrike",
+    "Lvl 70"
+   ],
+   [
+    "35d93044615e8f273fd8da4e",
+    "enhancement",
+    "Dangerous Scattershot",
+    "Lvl 70"
+   ],
+   [
+    "55bda573d8833133fc844ecf",
+    "gadget",
+    "Fully Loaded Slippy",
+    "Lvl 70"
+   ],
+   [
+    "b85f7a9de30c4bbc8b679e90",
+    "weapon",
+    "Iron Curtain Rallying Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "174f22611b8daaddd20ee690",
+    "weapon",
+    "Hot Slugger",
+    "Lvl 70"
+   ],
+   [
+    "f721c795fd47524de869e87b",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "83c4a91f00259ce71f566272",
+    "shield",
+    "MAD Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "ce94f81d0bb228ea40c82cd0",
+    "enhancement",
+    "Excruciating Hero of Bullet",
+    "Lvl 70"
+   ],
+   [
+    "06841857aecae03e6a3c7032",
+    "classmod",
+    "Raging Furnace",
+    "Lvl 70"
+   ],
+   [
+    "a8e7fe6bc24113d59fc2d502",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "7c163f938a67c890ba5bf8c8",
+    "weapon",
+    "Scattering Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "0c32b0fd8c24af86040811be",
+    "weapon",
+    "Gripping Linebacker",
+    "Lvl 70"
+   ],
+   [
+    "8579ca5fec5ceef6be8ea217",
+    "weapon",
+    "Industrialized Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "f39a0545a7719f22787222a4",
+    "enhancement",
+    "Torrential Hero of Bullet",
+    "Lvl 70"
+   ],
+   [
+    "87143f8f045d78f5ec24bce1",
+    "classmod",
+    "Raging Furnace",
+    "Lvl 70"
+   ],
+   [
+    "a44bc5a6a86144d2eca620a1",
+    "weapon",
+    "Surplus Amassing Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "497ebbc3fba343b9bd1a2322",
+    "weapon",
+    "Memetic Extolled G.M.R.",
+    "Lvl 70"
+   ],
+   [
+    "314f02ddf41cc26d50f3e9d7",
+    "enhancement",
+    "Flurrying Pumper",
+    "Lvl 70"
+   ],
+   [
+    "69d68e58d5187e6148f8dcc0",
+    "weapon",
+    "Industrialized Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "9ce7e9fc9c47f4e9bfb29ab0",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "76e3e84452c96451113a5fe7",
+    "enhancement",
+    "Catastrophic Quicksilver",
+    "Lvl 70"
+   ],
+   [
+    "b7be26cbe7cdb943362de44a",
+    "enhancement",
+    "Blasting Evolver",
+    "Lvl 70"
+   ],
+   [
+    "a636de8ab7a1f77f6a0bab1d",
+    "enhancement",
+    "Excruciating Binger",
+    "Lvl 70"
+   ],
+   [
+    "97d0f1b80b18086c5804fb8e",
+    "enhancement",
+    "Catastrophic Dog Movement",
+    "Lvl 70"
+   ],
+   [
+    "ef19ff3133ad374995c282b4",
+    "enhancement",
+    "Blasting Maestro",
+    "Lvl 70"
+   ],
+   [
+    "7c5c2f334a28f3fffdfc0fe7",
+    "enhancement",
+    "Vindictive Gatherer",
+    "Lvl 70"
+   ],
+   [
+    "2c01d7319d7f3be5814bc761",
+    "enhancement",
+    "Tearing Steward",
+    "Lvl 70"
+   ],
+   [
+    "3d63f9aad4e4d244be07167a",
+    "enhancement",
+    "Sharp X-Y Combo",
+    "Lvl 70"
+   ],
+   [
+    "d9bb7302e63ad0837131fe84",
+    "shield",
+    "Resonant Padding Super Soldier",
+    "Lvl 70"
+   ],
+   [
+    "2cd3529c29f52aa6f0f78348",
+    "weapon",
+    "Bolshoy Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "b3dfb79b4717196af0d66a0f",
+    "weapon",
+    "Memetic Uttered Goalkeeper",
+    "Lvl 70"
+   ],
+   [
+    "1dc3331c28f5e8c8298be720",
+    "weapon",
+    "Looming Seventh Sense",
+    "Lvl 70"
+   ],
+   [
+    "4388483a95b11ce26ed6b6ba",
+    "weapon",
+    "Maintained Ambushing Seventh Sense",
+    "Lvl 70"
+   ],
+   [
+    "9392f69cfa3dcf006a9be107",
+    "weapon",
+    "Catchy Extolled Rooker",
+    "Lvl 70"
+   ],
+   [
+    "cdcebcde629ea19ba9c8274a",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "5c435bba5e55ce8444507f1b",
+    "weapon",
+    "Ricocheting Kitted-Out Darkbeast",
+    "Lvl 70"
+   ],
+   [
+    "7256af98c3f3120c340b30e5",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "d30d8d76bb8a044e363c7c72",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "29018bd9227ea9c2c7550b2c",
+    "classmod",
+    "Raging Furnace",
+    "Lvl 70"
+   ],
+   [
+    "1a62483e7403c0388bdec874",
+    "weapon",
+    "Looming Balor",
+    "Lvl 70"
+   ],
+   [
+    "274ea4fd5cfb4f6267931dab",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "24471b8837aee5b90d05621b",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "08e48818f8507bcddee72243",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "fa2bc6ecbc16107732225857",
+    "weapon",
+    "Tempting Handle",
+    "Lvl 70"
+   ],
+   [
+    "43d507ab1d81c60f0ba8fdd1",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "2ce7a12619c1a2d25d358c45",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "9256d3600d079b683cc4e06f",
+    "gadget",
+    "Fully Loaded Slippy",
+    "Lvl 70"
+   ],
+   [
+    "eb086be9f24a2558256663b5",
+    "classmod",
+    "Perpetual Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "49b9dfdbf1c9bbb6ea8ccd7a",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "a551d2d22814e8e59effb7fa",
+    "shield",
+    "Nova Mutable Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "2ccdb1da5bbf65b9b43cdb38",
+    "weapon",
+    "Reprimanding Extolled Schema",
+    "Lvl 70"
+   ],
+   [
+    "2a3411fbad4aba1e068b3544",
+    "weapon",
+    "Propelled Double-Creme Anarchy",
+    "Lvl 70"
+   ],
+   [
+    "5c2596be7bb4e22ef5502d78",
+    "weapon",
+    "Propelled Double-Creme Anarchy",
+    "Lvl 70"
+   ],
+   [
+    "572eea82f0f32dfa05e98a30",
+    "weapon",
+    "Propelled Double-Creme Anarchy",
+    "Lvl 70"
+   ],
+   [
+    "f51197f65e63cf782321e6f5",
+    "weapon",
+    "Propelled Double-Creme Anarchy",
+    "Lvl 70"
+   ],
+   [
+    "a86bc11b5574a41fd9634547",
+    "shield",
+    "Nova Jofurr Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "1accc114ae5fc32ef7d416e0",
+    "weapon",
+    "Scattering Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "46f7ffebc6c4cd84d036379f",
+    "gadget",
+    "Exotic Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "c19c516c0fcfacaf1d42c0c5",
+    "shield",
+    "MAD Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "f26ecffa73f0ce255c30eb88",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "64405f38fdec378eda59248e",
+    "classmod",
+    "Recurrent Forge Master",
+    "Lvl 70"
+   ],
+   [
+    "406777988ed2c867082d4305",
+    "classmod",
+    "Efficient Soldier",
+    "Lvl 70"
+   ],
+   [
+    "c62a546e67295a475129907b",
+    "classmod",
+    "Rending Outlaw",
+    "Lvl 70"
+   ],
+   [
+    "d3d42252f4dd0e4ae5c24c72",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "f8df96237dbf64d5975aa7b3",
+    "classmod",
+    "Raging Furnace",
+    "Lvl 70"
+   ],
+   [
+    "9d0ac0a3cef821106845b3be",
+    "classmod",
+    "Frenzied Shatterwight",
+    "Lvl 70"
+   ],
+   [
+    "5d7cd78c4d8bdf958732b332",
+    "weapon",
+    "Chuck",
+    "Lvl 70"
+   ],
+   [
+    "4bb1e9438b0c59521a881ed9",
+    "shield",
+    "MAD Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "4ac3ed5939b885db7954326d",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "a4475f8b3c87dd5b609344a9",
+    "weapon",
+    "Thrown Double-Creme Ruby's Grasp",
+    "Lvl 70"
+   ],
+   [
+    "f66b76c333b546796c532303",
+    "enhancement",
+    "Excruciating Hydrator",
+    "Lvl 70"
+   ],
+   [
+    "3e72346a7d63c607484bf7bc",
+    "weapon",
+    "Thrown Salon-Quality Murmur",
+    "Lvl 70"
+   ],
+   [
+    "a6d151b2fa0976d76126c4a0",
+    "weapon",
+    "Propelled Double-Creme Inscriber",
+    "Lvl 70"
+   ],
+   [
+    "51991975bcf2a6b579d6a975",
+    "weapon",
+    "Sudden Ambushing Shalashaska",
+    "Lvl 70"
+   ],
+   [
+    "00d5bbfb607ff378ef5562d6",
+    "weapon",
+    "Engorged Performative Handcannon",
+    "Lvl 70"
+   ],
+   [
+    "55d6ca2046692d706b22db53",
+    "weapon",
+    "Slutty Topping Handcannon",
+    "Lvl 70"
+   ],
+   [
+    "bcf892e49c037cdf8072319f",
+    "weapon",
+    "Prosperous Canillated Roulette",
+    "Lvl 70"
+   ],
+   [
+    "38fd8a3929dfab6216183a74",
+    "shield",
+    "MAD Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "77c7cadda7b7589382366927",
+    "classmod",
+    "Empowered Forge Master",
+    "Lvl 70"
+   ],
+   [
+    "a9070a7025cf909c1322300d",
+    "weapon",
+    "Looming Dullahan",
+    "Lvl 70"
+   ],
+   [
+    "19e02aa1271f2b391edb217a",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "6023c3023656a1f3a14f95bf",
+    "weapon",
+    "Sudden Looming Dullahan",
+    "Lvl 70"
+   ],
+   [
+    "2f1c8a8a7dd3d79eba76cb13",
+    "enhancement",
+    "Torrential Hefty Vanguard",
+    "Lvl 70"
+   ],
+   [
+    "e79a8d0aabfb2f517a8dca92",
+    "weapon",
+    "Surplus Surveilling Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "822552226252e3de19ebff37",
+    "classmod",
+    "Perpetual Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "fe8ac51a82acfeb584b8fa4e",
+    "gadget",
+    "Mad Flak Cannon",
+    "Lvl 70"
+   ],
+   [
+    "510244c6264ae392bc238591",
+    "repair_kit",
+    "Mini Experimental Recorporator",
+    "Lvl 70"
+   ],
+   [
+    "0a4293f68bfed3c09eefbebf",
+    "classmod",
+    "Close-Up Prestidigitator",
+    "Lvl 70"
+   ],
+   [
+    "aee14147e346c337daf4991b",
+    "gadget",
+    "Tinged Flak Cannon",
+    "Lvl 70"
+   ],
+   [
+    "5ce1edd1b1e5234edf2322be",
+    "classmod",
+    "Close-Up Prestidigitator",
+    "Lvl 70"
+   ],
+   [
+    "782164589ff1ce5cefab9848",
+    "classmod",
+    "Table Prestidigitator",
+    "Lvl 70"
+   ],
+   [
+    "b1afab906356aa9e2318ade9",
+    "classmod",
+    "Charged Stormcaller",
+    "Lvl 70"
+   ],
+   [
+    "2e50688ca6b46c4e4454f9b8",
+    "classmod",
+    "Perpetual Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "15b2ba90b2a9e5c5c7d58232",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "47221faf03cd28d238aaacfb",
+    "gadget",
+    "Fully Loaded Slippy",
+    "Lvl 70"
+   ],
+   [
+    "a8d343d536f57603d6e52295",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "6155983a15486068d828aae6",
+    "enhancement",
+    "Tearing Quintain",
+    "Lvl 70"
+   ],
+   [
+    "6a263daf149151ad546d0bfb",
+    "weapon",
+    "Looming Constable",
+    "Lvl 70"
+   ],
+   [
+    "ac3e883d78c21899f1b3ab63",
+    "weapon",
+    "Looming Hellwalker",
+    "Lvl 70"
+   ],
+   [
+    "19e05c67f4370b6f904ec31c",
+    "weapon",
+    "Extolled Crow-Sourced",
+    "Lvl 70"
+   ],
+   [
+    "cb7a51b9466180be8ca09da3",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "7372c56351d760307741468f",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "9911b4bd53ccf207fcb94b71",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "3bb4ae3b85e828f81a33fe1f",
+    "enhancement",
+    "Crushing Hydrator",
+    "Lvl 70"
+   ],
+   [
+    "2cb9d81fd4f5ce29297a9db0",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "ee0df161517eda4204b18f69",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "a2ebb9193885e237ef1f6d7e",
+    "shield",
+    "Nova Mutable Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "a4180e718434a71e4d8eefc3",
+    "shield",
+    "Nova Mutable Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "8ea705f331e1992da26c3e60",
+    "gadget",
+    "Tinged Flak Cannon",
+    "Lvl 70"
+   ],
+   [
+    "8c3c03f066b4dec77f119546",
+    "classmod",
+    "Scattered Artificer",
+    "Lvl 70"
+   ],
+   [
+    "53bbc8b7d91f1e62ca11bf39",
+    "classmod",
+    "Biting Icebringer",
+    "Lvl 70"
+   ],
+   [
+    "926ec82f387aa4664991cc28",
+    "classmod",
+    "Buried Damned",
+    "Lvl 70"
+   ],
+   [
+    "2fd6f996a9a337c892fb7bcc",
+    "classmod",
+    "Leaden Damned",
+    "Lvl 70"
+   ],
+   [
+    "00377abf04aac4a245a041d4",
+    "weapon",
+    "Looming Gomie",
+    "Lvl 70"
+   ],
+   [
+    "3f214f3d542966e9ca13f031",
+    "gadget",
+    "Offered Draupner",
+    "Lvl 70"
+   ],
+   [
+    "3b59ca0738be677d35b997c0",
+    "gadget",
+    "Vampiric Fully Loaded Ordinance",
+    "Lvl 70"
+   ],
+   [
+    "584cc4034684259478ab7aa0",
+    "classmod",
+    "Buried Damned",
+    "Lvl 70"
+   ],
+   [
+    "c1cc9167b0b6a69d2a25f674",
+    "classmod",
+    "Unholy Damned",
+    "Lvl 70"
+   ],
+   [
+    "8c0e2d2d607ed295e432b099",
+    "classmod",
+    "Vengeful Damned",
+    "Lvl 70"
+   ],
+   [
+    "4601d2c355c36bdb87362496",
+    "weapon",
+    "Memetic Extolled Goalkeeper",
+    "Lvl 70"
+   ],
+   [
+    "baee13f946c330cc04988151",
+    "weapon",
+    "Memetic Extolled Goalkeeper",
+    "Lvl 70"
+   ],
+   [
+    "4ba71389ff35be8b573e128d",
+    "weapon",
+    "Extolled Crow-Sourced",
+    "Lvl 70"
+   ],
+   [
+    "feef8b3d6f60bad0aee11b6c",
+    "weapon",
+    "Extolled Crow-Sourced",
+    "Lvl 70"
+   ],
+   [
+    "9c3d43e4998f2427b2dd47d2",
+    "gadget",
+    "Fully Loaded Slippy",
+    "Lvl 70"
+   ],
+   [
+    "2f7d7779bed44c03149678e1",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "b4e94f1deb2f1a291139a943",
+    "enhancement",
+    "Alacritous Evolver",
+    "Lvl 70"
+   ],
+   [
+    "26f972b3f719eebc25e9fd1e",
+    "weapon",
+    "Slutty Ripped Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "4dcb0e4d5e32666b0e5771dd",
+    "weapon",
+    "Slutty Ripped Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "e356a540a0cb992a63815958",
+    "weapon",
+    "Slutty Ripped Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "0da62aa1feaefd97dd29bab1",
+    "enhancement",
+    "Tearing Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "c69bfa29465e0dd4a34c5048",
+    "weapon",
+    "Slutty Tempting Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "b28959d37761d7226ce10e84",
+    "weapon",
+    "Accelerated Benefix Kickballer",
+    "Lvl 70"
+   ],
+   [
+    "cd9963b3b7a14054622b5f70",
+    "enhancement",
+    "Tearing Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "163ff8990226b97404df3073",
+    "enhancement",
+    "Torrential Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "8ef28bf9d793a4418559306f",
+    "enhancement",
+    "Alacritous Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "bae9df90a9998c28f7371ace",
+    "weapon",
+    "Accelerated Benefix Kickballer",
+    "Lvl 70"
+   ],
+   [
+    "9bc6d05ed30ff72780cc8006",
+    "weapon",
+    "Accelerated Benefix Kickballer",
+    "Lvl 70"
+   ],
+   [
+    "fd0e3137df1bab8bba6e5489",
+    "enhancement",
+    "Catastrophic Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "40b53726f6acf78be581a7e0",
+    "enhancement",
+    "Sloppy Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "8b3b67533938a78769deaef1",
+    "enhancement",
+    "Deluge Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "b3b491457cde585ff4f96853",
+    "weapon",
+    "Extolled Solar Temper",
+    "Lvl 70"
+   ],
+   [
+    "993c13b89a52adce02c76f10",
+    "enhancement",
+    "Torrential Evolver",
+    "Lvl 70"
+   ],
+   [
+    "4d327513ddec211275eed1c9",
+    "weapon",
+    "Extolled Solar Temper",
+    "Lvl 70"
+   ],
+   [
+    "0a4f0f7e585e50b623a6066a",
+    "weapon",
+    "Extolled Solar Temper",
+    "Lvl 70"
+   ],
+   [
+    "6d2f468e550183daca307396",
+    "weapon",
+    "Sublunar Mantra",
+    "Lvl 70"
+   ],
+   [
+    "8bc6d53aea07433fb45a629c",
+    "weapon",
+    "Propelled Double-Creme Anarchy",
+    "Lvl 70"
+   ],
+   [
+    "4e180d3de52803ccb4fe98cd",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "4f0f84f177524903b57c4898",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "5a2f5c6c54e60d04ecea3738",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "f9ac8378bd484502a92c1232",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "9b57bb54dfb2dde90ed57226",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "acd4ef5c2201714545490a65",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "7fcace1ffcd043dac0fc4f26",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "9f2590966a66616854ca5bfa",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "df1786737fd0679a58ad1dad",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "7c9bc70f8865eca83f846a26",
+    "weapon",
+    "Domino Riotous Stop Gap",
+    "Lvl 70"
+   ],
+   [
+    "9420b757d70bbd92b9cf07c0",
+    "enhancement",
+    "Excruciating Messy Pounder",
+    "Lvl 70"
+   ],
+   [
+    "eac66d18e6beda9efce179e8",
+    "enhancement",
+    "Dangerous Icon",
+    "Lvl 70"
+   ],
+   [
+    "cf1f3dbfb172e33e13ff88af",
+    "classmod",
+    "Natural Torchbearer",
+    "Lvl 70"
+   ],
+   [
+    "94fedc91fb331768be65c152",
+    "classmod",
+    "Natural Torchbearer",
+    "Lvl 70"
+   ],
+   [
+    "f67de515799d113427688e9f",
+    "classmod",
+    "Infused Stormcaller",
+    "Lvl 70"
+   ],
+   [
+    "34b1760bf73ddb49ca3a5822",
+    "classmod",
+    "Frenzied Shatterwight",
+    "Lvl 70"
+   ],
+   [
+    "27646df16b32cd0ce6d8160f",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "gamebreak-c4sh": {
+  "digest": "b6aacc76948a23e9f846bc37fc2a4c214649d348d294001d0fd7d68ddb5b5234",
+  "cards": [
+   [
+    "28053e777d9758b4b6e96435",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "f463cce8aec961ae7cd69abe",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "9233d34d98076feda4b41022",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "4c28d32c30dc56505f6fa4a7",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "1d475a545185477e6592373a",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "8fea68f030b0ddc6c9b36c56",
+    "classmod",
+    "Happy-Go-Lucky Windrider",
+    "Lvl 70"
+   ],
+   [
+    "d3e76dd16cb6dce960e51a37",
+    "gadget",
+    "Fully Loaded Potent Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "39e7b6f704b4f27b3c719437",
+    "shield",
+    "MAD Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "b32ffa5a8570421b451e7232",
+    "gadget",
+    "Fully Loaded Potent Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "c61fa0b523f86f4af97f0002",
+    "weapon",
+    "Flared Quincunx Broken Wings",
+    "Lvl 70"
+   ],
+   [
+    "77f35f2e845c580903f015c0",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "fa10e2de42b290e1e0c12b44",
+    "weapon",
+    "Hungry Dripping Stray",
+    "Lvl 70"
+   ],
+   [
+    "f2b78ee1f68dae3634f35657",
+    "weapon",
+    "Hungry Dripping Stray",
+    "Lvl 70"
+   ],
+   [
+    "3342da3f5775df5ad9909f66",
+    "classmod",
+    "Happy-Go-Lucky Windrider",
+    "Lvl 70"
+   ],
+   [
+    "74d0505bbd8c0d47b8ac5b6b",
+    "weapon",
+    "Flared Benefix Broken Wings",
+    "Lvl 70"
+   ],
+   [
+    "04a279033ab6712c555d2216",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "048b7cc767d75e46567937fb",
+    "weapon",
+    "Ricocheting Storming Acey May",
+    "Lvl 70"
+   ],
+   [
+    "fcafcd79702993c073b46a0f",
+    "weapon",
+    "Flared Quincunx Broken Wings",
+    "Lvl 70"
+   ],
+   [
+    "e16d9c7b87df4eb1747f9a3a",
+    "weapon",
+    "Domino Bolshoy Laser-Cutter",
+    "Lvl 70"
+   ],
+   [
+    "92d1729a2135fa477bf2cee0",
+    "weapon",
+    "Smashing Storming Acey May",
+    "Lvl 70"
+   ],
+   [
+    "5a7ff153d5f859f65c987d21",
+    "weapon",
+    "Accelerated Nadir Katagawa's Revenge",
+    "Lvl 70"
+   ],
+   [
+    "76ea1b32c8d760467b1573ad",
+    "weapon",
+    "Accelerated Anaretic Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "8637fa15a0944975def57ccc",
+    "weapon",
+    "Hungry Bilious Falke",
+    "Lvl 70"
+   ],
+   [
+    "a6700989f22cfb6c37b72bf3",
+    "weapon",
+    "Hungry Gouging Falke",
+    "Lvl 70"
+   ],
+   [
+    "e0779daf2dc029643fb81001",
+    "weapon",
+    "Hungry Gouging Falke",
+    "Lvl 70"
+   ],
+   [
+    "2340ad1a4cda0a16521614fa",
+    "weapon",
+    "Surplus Totalitarian Boory",
+    "Lvl 70"
+   ],
+   [
+    "22716fb9dff5276c2689ebbd",
+    "weapon",
+    "Surplus Totalitarian Boory",
+    "Lvl 70"
+   ],
+   [
+    "840ca9e6378d86abcdcf3b1f",
+    "weapon",
+    "Surplus Totalitarian Boory",
+    "Lvl 70"
+   ],
+   [
+    "dcc104170936eb6170538b0b",
+    "enhancement",
+    "Bountiful Quintain",
+    "Lvl 70"
+   ],
+   [
+    "90dd8fd057d73d451d1a2ce2",
+    "enhancement",
+    "Disgorging Quintain",
+    "Lvl 70"
+   ],
+   [
+    "e0f765a7258023f5e095cfb9",
+    "weapon",
+    "Hot Slugger",
+    "Lvl 70"
+   ],
+   [
+    "6179a867d6fcd3b1b80ed203",
+    "shield",
+    "Tortoise Hopscotch",
+    "Lvl 70"
+   ],
+   [
+    "3f2b31abcb88b7c06005b5cd",
+    "gadget",
+    "Fully Loaded Potent Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "f7209c604841ebeb90ed9f13",
+    "enhancement",
+    "Alacritous Quintain",
+    "Lvl 70"
+   ],
+   [
+    "1813e7e1156af9a98900be54",
+    "enhancement",
+    "Alacritous Hero of Bullet",
+    "Lvl 70"
+   ],
+   [
+    "e67184f2dfe5e7932cfe9071",
+    "weapon",
+    "Surplus Amassing Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "aa72da81f38c6e120d17abbd",
+    "weapon",
+    "Surplus Amassing Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "73ed1535950784ba21644845",
+    "weapon",
+    "Surplus Amassing Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "adbe6d2992bf395298312b57",
+    "weapon",
+    "Surplus Amassing Wombo Combo",
+    "Lvl 70"
+   ],
+   [
+    "ec00c4d1c3d6cc09fa749acd",
+    "gadget",
+    "Rooted Flak Cannon",
+    "Lvl 70"
+   ],
+   [
+    "7ed845684d79b9130d1985c1",
+    "enhancement",
+    "Alacritous Quintain",
+    "Lvl 70"
+   ],
+   [
+    "c194c75f97ca6e9783ef085c",
+    "classmod",
+    "Happy-Go-Lucky Windrider",
+    "Lvl 70"
+   ],
+   [
+    "5158380d343ab1caa67520bd",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "822f6dc34de7d537c1b53185",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "4d910621f381923cb62a0c55",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "3654e426a70f07cd3cce5462",
+    "weapon",
+    "Hungry Scraping Convergence",
+    "Lvl 70"
+   ],
+   [
+    "040180a9b337c2b9e99eca83",
+    "classmod",
+    "Happy-Go-Lucky Windrider",
+    "Lvl 70"
+   ],
+   [
+    "30c424b16ec912aea3d68cdf",
+    "weapon",
+    "Flared Quincunx Broken Wings",
+    "Lvl 70"
+   ],
+   [
+    "ecd9eb541e6a7dd57b9c1a2d",
+    "weapon",
+    "Slutty Ripped Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "8b9c61bc4e7647c0a0aa6fc9",
+    "enhancement",
+    "Excruciating Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "0898eec45954056b39411388",
+    "weapon",
+    "Nadir Stealth & Seek",
+    "Lvl 70"
+   ],
+   [
+    "8063ca068370cef56a04f671",
+    "weapon",
+    "Nadir Stealth & Seek",
+    "Lvl 70"
+   ],
+   [
+    "021da0b167028a1d8e00f0d6",
+    "weapon",
+    "Nadir Stealth & Seek",
+    "Lvl 70"
+   ],
+   [
+    "40b497346f5c6a6d4760e34f",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "030035082c74ab9011842aac",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "a5abfb3a76211b32d74e3115",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "ab099106267f97d863d8fd28",
+    "weapon",
+    "Accelerated Nadir Complex Root",
+    "Lvl 70"
+   ],
+   [
+    "fc2a3ef6ce9c4630211a9132",
+    "shield",
+    "Vagabond Super Soldier",
+    "Lvl 70"
+   ],
+   [
+    "66901dfb39dfd11037dc54d0",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "6d5fd8ab59dcce0e42938858",
+    "gadget",
+    "Loose Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "a2cb5037724521abac1748b7",
+    "enhancement",
+    "Disgorging Hefty Uptick",
+    "Lvl 70"
+   ],
+   [
+    "fa1f4a024591364dafc4d343",
+    "weapon",
+    "Nadir Stealth & Seek",
+    "Lvl 70"
+   ],
+   [
+    "326df21abe1a75753fe50e73",
+    "classmod",
+    "Happy-Go-Lucky Windrider",
+    "Lvl 70"
+   ],
+   [
+    "67e270991b2caf12ca75245d",
+    "weapon",
+    "Ceramic Pre-Emptive Bod",
+    "Lvl 70"
+   ],
+   [
+    "8ca103a809dca5bb0fad8975",
+    "weapon",
+    "Ceramic Pre-Emptive Bod",
+    "Lvl 70"
+   ],
+   [
+    "252593f3db06049d18bb10f7",
+    "weapon",
+    "Ceramic Pre-Emptive Bod",
+    "Lvl 70"
+   ],
+   [
+    "74a54f8616d5d9c491362763",
+    "enhancement",
+    "Disgorging Hefty Uptick",
+    "Lvl 70"
+   ],
+   [
+    "723acafedd3443acdbf30f8b",
+    "enhancement",
+    "Disgorging Pumper",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "horba-amon": {
+  "digest": "0ca926213dcc645b4ad497aefda04e2d70a9d714568a776acb22ba1a486c0af8",
+  "cards": [
+   [
+    "9b5fd5fb6923ade97cc3541f",
+    "weapon",
+    "Scattering Converging Stellium",
+    "Lvl 70"
+   ],
+   [
+    "5c9390213b9bab2afb8b8332",
+    "enhancement",
+    "Stabbing Concussive Pounder",
+    "Lvl 70"
+   ],
+   [
+    "937937bba4bba01fe8938734",
+    "gadget",
+    "Tingling Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "b6522ee60c8876f23df4185d",
+    "gadget",
+    "Exotic Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "c9e467d3659843f025c1b9a8",
+    "gadget",
+    "Swollen Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "5b6cbd8a933aa028e58be245",
+    "gadget",
+    "Inconceivable Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "94c6e56ad30af2d557e2b500",
+    "gadget",
+    "Inconceivable Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "ba9188c996439192a58fabbb",
+    "weapon",
+    "Watching Cuca",
+    "Lvl 70"
+   ],
+   [
+    "af5dfc57fddec210cc165d79",
+    "weapon",
+    "Looming Dullahan",
+    "Lvl 70"
+   ],
+   [
+    "82bada479d35b5f3c98c2ac2",
+    "classmod",
+    "Biting Icebringer",
+    "Lvl 70"
+   ],
+   [
+    "9205666e09992d999abb349b",
+    "weapon",
+    "Projected Floor-Model Omnibore",
+    "Lvl 70"
+   ],
+   [
+    "a018134747794aff2d18a078",
+    "weapon",
+    "Thrown Healthy Assaultomatic",
+    "Lvl 70"
+   ],
+   [
+    "a17799e5597ccb261deb87de",
+    "classmod",
+    "Thunderous Grenadier",
+    "Lvl 70"
+   ],
+   [
+    "f2a74a8a610b5d58f556ab71",
+    "gadget",
+    "Summoned Streamer",
+    "Lvl 70"
+   ],
+   [
+    "98129316ae40475bc98064d3",
+    "gadget",
+    "Mad Atling Gun",
+    "Lvl 70"
+   ],
+   [
+    "acc1b23b070cf75c8a978732",
+    "gadget",
+    "Strange Streamer",
+    "Lvl 70"
+   ],
+   [
+    "81b1b76c648d346a9ec2a35c",
+    "gadget",
+    "Summoned Streamer",
+    "Lvl 70"
+   ],
+   [
+    "5727bbc10d5df2ea9a2afd89",
+    "gadget",
+    "Strange Streamer",
+    "Lvl 70"
+   ],
+   [
+    "35def463df740f0212c8d217",
+    "gadget",
+    "Sacrificial Streamer",
+    "Lvl 70"
+   ],
+   [
+    "a6d151b2fa0976d76126c4a0",
+    "weapon",
+    "Propelled Double-Creme Inscriber",
+    "Lvl 70"
+   ],
+   [
+    "7e0c6129dbaf4f25f1ed502d",
+    "gadget",
+    "Chosen Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "3e72346a7d63c607484bf7bc",
+    "weapon",
+    "Thrown Salon-Quality Murmur",
+    "Lvl 70"
+   ],
+   [
+    "d74f588730d0a2f1b876e062",
+    "gadget",
+    "Promised Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "deb70b8f142d70ad130c8de1",
+    "enhancement",
+    "Blasting Brutal Value Mag",
+    "Lvl 70"
+   ],
+   [
+    "cb433feaa62e56e6caad9cc2",
+    "gadget",
+    "Tingling Rocket Socket",
+    "Lvl 70"
+   ],
+   [
+    "9c4f1cb08d232dd629c8d1e9",
+    "gadget",
+    "Swollen Rocket Socket",
+    "Lvl 70"
+   ],
+   [
+    "52a678dd652c35e2ca015f47",
+    "gadget",
+    "Swollen Rocket Socket",
+    "Lvl 70"
+   ],
+   [
+    "a13d57c7b9f32eba808d87c5",
+    "enhancement",
+    "Blasting Prestidigital Breezer",
+    "Lvl 70"
+   ],
+   [
+    "7cac67959c8eb9b33a2755a3",
+    "gadget",
+    "Premature Rocket Socket",
+    "Lvl 70"
+   ],
+   [
+    "7f45100fb95fc2d64f3122f1",
+    "gadget",
+    "Endemic Ootka",
+    "Lvl 70"
+   ],
+   [
+    "04bb52878124ae618195cf5f",
+    "gadget",
+    "Genius Ootka",
+    "Lvl 70"
+   ],
+   [
+    "5ff8483a99983ed4a318a275",
+    "gadget",
+    "Rooted Ootka",
+    "Lvl 70"
+   ],
+   [
+    "a4bf1bdbc8768d575b7fec12",
+    "gadget",
+    "Particular Ootka",
+    "Lvl 70"
+   ],
+   [
+    "f9231f020f3e75682726e2b2",
+    "gadget",
+    "Summoned Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "fe1b4ad51a879cf9e4f0b412",
+    "gadget",
+    "Tainted Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "af5f66823a22726fb51beb32",
+    "gadget",
+    "Bottled Lightning",
+    "Lvl 70"
+   ],
+   [
+    "1d8ae48539bb1b8abc542588",
+    "repair_kit",
+    "Mini Warming Refresher",
+    "Lvl 70"
+   ],
+   [
+    "6a09b837ca8e8144c04e22fc",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "aa81c79836cac1c42bf70655",
+    "gadget",
+    "Unobtainable Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "c062c7a49567452e38aa4df6",
+    "gadget",
+    "Offered Streamer",
+    "Lvl 70"
+   ],
+   [
+    "87d7a9b5e9717c3b04a473ce",
+    "gadget",
+    "Unobtainable Hailspike",
+    "Lvl 70"
+   ],
+   [
+    "6529a87ded9b0e3674b87420",
+    "gadget",
+    "Sticky Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "063a820008e8c9ed88f975cc",
+    "gadget",
+    "Sticky Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "93e92efea801da8b8edeef27",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "8ceadf83f9a6dfc562287cfd",
+    "gadget",
+    "Genius Gus",
+    "Lvl 70"
+   ],
+   [
+    "23c54f2bf4461aa7f5ccb82b",
+    "gadget",
+    "Supercritical Ichor",
+    "Lvl 70"
+   ],
+   [
+    "4600f2002bdc1e5d646b9174",
+    "weapon",
+    "Hungry Eviscerating Daemon",
+    "Lvl 70"
+   ],
+   [
+    "552054d1f9eb1a6bf4a209c2",
+    "weapon",
+    "Deteriorating People's Mercurious",
+    "Lvl 70"
+   ],
+   [
+    "145132566d60725dea3b6b58",
+    "weapon",
+    "Accelerated Quincunx Mantra",
+    "Lvl 70"
+   ],
+   [
+    "a4180e718434a71e4d8eefc3",
+    "shield",
+    "Nova Mutable Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "7a27bcccb42211924f135976",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "1273a8ee9c58983594d8f971",
+    "classmod",
+    "Biting Icebringer",
+    "Lvl 70"
+   ],
+   [
+    "e9e87ceedfa4e549451bbdf1",
+    "classmod",
+    "Thunderous Grenadier",
+    "Lvl 70"
+   ],
+   [
+    "12d6cc4e93ba7d3c0299da3b",
+    "gadget",
+    "Sticky Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "994028fcac46c1a5ffd91365",
+    "repair_kit",
+    "Mini Experimental Recorporator",
+    "Lvl 70"
+   ],
+   [
+    "affe581ba0f3cf1d10ced1c4",
+    "weapon",
+    "Riddled Eviscerating Daemon",
+    "Lvl 70"
+   ],
+   [
+    "3984935c9088133a377edc91",
+    "gadget",
+    "Junk-Drunk Honey Bunches",
+    "Lvl 70"
+   ],
+   [
+    "faff3719835ca13511d26a33",
+    "gadget",
+    "Tingling Tonguewag",
+    "Lvl 70"
+   ],
+   [
+    "778761d1ac71715b3222483f",
+    "weapon",
+    "Ricocheting Storming Acey May",
+    "Lvl 70"
+   ],
+   [
+    "acf40e0d9e42bba81b9f25ff",
+    "gadget",
+    "Hosed Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "a6912489519b18ceb04a2f2a",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "51a918fdde5bc0fe9fcc8b14",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "3e654ca1f42889112d71e6ce",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "30687606b139e15f0262d2dd",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "f43fb4a47dfad3e91b5ea034",
+    "gadget",
+    "Swollen Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "18413e90aa1944ccc72fc463",
+    "gadget",
+    "Hosed Heimdahl",
+    "Lvl 70"
+   ],
+   [
+    "7ab39ae4c259f7fcfdb1a902",
+    "gadget",
+    "Swollen Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "46afeb87ea4c4679bfec0541",
+    "gadget",
+    "Swollen Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "ddcbaaa00c01e64b18a3637b",
+    "gadget",
+    "Swollen Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "dbab58d685d7a6619e1911ec",
+    "gadget",
+    "Swollen Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "8187b2e0da45c0e0b4399704",
+    "gadget",
+    "Swollen Sprezzatura",
+    "Lvl 70"
+   ],
+   [
+    "9da617ed89db2242eb922390",
+    "classmod",
+    "Thunderous Grenadier",
+    "Lvl 70"
+   ],
+   [
+    "ebb80015961b50bb4b3c3ea5",
+    "classmod",
+    "Valiant Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "61337545f3084efe78a6b3d2",
+    "classmod",
+    "Perpetual Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "5fb1d243c4cd531d8e4a40ab",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "a581c1e8018544e949b0bce6",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "9224b63767f4ed62f1306c5c",
+    "gadget",
+    "Tainted Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "c576f30d30bf668d9383e0ac",
+    "gadget",
+    "Tainted Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "54d70997bb25eff0978cbee4",
+    "gadget",
+    "Tainted Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "933117db12a55ad150007317",
+    "gadget",
+    "Tainted Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "d74cb070c5d0148028e511c6",
+    "gadget",
+    "Tainted Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "5151bd1a1d637ae8c9e48d9c",
+    "gadget",
+    "Promised Disc Jockey",
+    "Lvl 70"
+   ],
+   [
+    "47e307965651a61fdb679b70",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "2c371e99b42e3d4bd45af20c",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "8cd6af20f1a5882c6130689b",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "8ddcb3c86f5bc91bd4668fbc",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "0917aaf4ddb83178f8c6db2b",
+    "gadget",
+    "Genius Ootka",
+    "Lvl 70"
+   ],
+   [
+    "51079928e0a107350bd461b3",
+    "gadget",
+    "Particular Gus",
+    "Lvl 70"
+   ],
+   [
+    "1a9d6eddb019ec581fe194b9",
+    "gadget",
+    "Particular Gus",
+    "Lvl 70"
+   ],
+   [
+    "87d436b05d30f72c31295de2",
+    "weapon",
+    "Frangible Threatening F.A.N.G.",
+    "Lvl 70"
+   ],
+   [
+    "96cb42cd020612f78186bfa0",
+    "classmod",
+    "Up-Front Brawler",
+    "Lvl 70"
+   ],
+   [
+    "0a115147c9faebc11a4e4f3d",
+    "gadget",
+    "Tainted Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "62f330ec41894d4e8d651e0d",
+    "gadget",
+    "Tainted Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "858717278e515959121984ad",
+    "gadget",
+    "Tainted Jetsetter",
+    "Lvl 70"
+   ],
+   [
+    "8a4a8ea9a273dc46bc3c7643",
+    "weapon",
+    "Scattering Benefix Stellium",
+    "Lvl 70"
+   ],
+   [
+    "0be6e03abb97fdbdf49c4822",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "6cac8c4b3e82bfa03d0c7571",
+    "classmod",
+    "Calculating Cyborg",
+    "Lvl 70"
+   ],
+   [
+    "851112328775ab9dbc328827",
+    "gadget",
+    "Promised Draupner",
+    "Lvl 70"
+   ],
+   [
+    "4c5810e5a5c8fe5bc34a07fa",
+    "gadget",
+    "Tainted Draupner",
+    "Lvl 70"
+   ],
+   [
+    "8af8c8ecca29ae7e54973f0c",
+    "gadget",
+    "Tainted Draupner",
+    "Lvl 70"
+   ],
+   [
+    "5c9692169c26b5d4aef242df",
+    "gadget",
+    "Tainted Draupner",
+    "Lvl 70"
+   ],
+   [
+    "d32cf30ac880b8cd8d9202a1",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "5d258db948b1af15e7e27704",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "17ec7170608945bc4b5ee436",
+    "enhancement",
+    "Torrential Concentrated Haute Shot",
+    "Lvl 70"
+   ],
+   [
+    "d906ab995110276417eb0bc7",
+    "enhancement",
+    "Torrential Concentrated Premiere",
+    "Lvl 70"
+   ],
+   [
+    "77f98ba55a478ea6ae0e8b0b",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "5294bd6b7f54ad3bb974e0f6",
+    "classmod",
+    "Valiant Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "1e95e5389ad8ffdc17b8abc1",
+    "classmod",
+    "Perpetual Lamplighter",
+    "Lvl 70"
+   ],
+   [
+    "1c99257b0f447872783d1e6a",
+    "classmod",
+    "Thunderous Grenadier",
+    "Lvl 70"
+   ],
+   [
+    "7a27ffb03505765430c629e4",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "2bab7ec8c5c8ca338d03d0a5",
+    "enhancement",
+    "Torrential Concentrated 100% Real Juice",
+    "Lvl 70"
+   ],
+   [
+    "b810ee2000569a331052028f",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "4b9f9483513fbd51d9401d24",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "ce4039992d0e5d895fbf96b8",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "92d1996198c40f6bb2a9ef7d",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "b54ffc3f45d7098a738b9837",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "3be6ff7365aeb2e467690bc3",
+    "shield",
+    "Nova Mutable Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "7c16b5af9e294b2dfc6b1931",
+    "weapon",
+    "Hungry Seeping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "09b1970870aa16dc001ee92d",
+    "classmod",
+    "Firey Elementalist",
+    "Lvl 70"
+   ],
+   [
+    "40cae526111c2b5e0edf9eca",
+    "enhancement",
+    "Torrential Prestidigital 100% Real Juice",
+    "Lvl 70"
+   ],
+   [
+    "464ed11297f74619c64277e7",
+    "enhancement",
+    "Torrential Prestidigital 100% Real Juice",
+    "Lvl 70"
+   ],
+   [
+    "c59ff6e4612af94b3ba132ac",
+    "weapon",
+    "Domino State Tempered Essence",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "alcherafa": {
+  "digest": "5010b374d588f757ef9c48416e9c94bcc08f2d77a4449c404454395399bc2bbf",
+  "cards": [
+   [
+    "87af1906651acb8043b79279",
+    "gadget",
+    "Atomic Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "47c2777035ee7314ccdd1ecc",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "191087f31a6d9ca3c863a963",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "59a5e3ee4707130101682cec",
+    "weapon",
+    "Churned Dripping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "491706defbf686da8703c349",
+    "enhancement",
+    "Retributive Toile",
+    "Lvl 70"
+   ],
+   [
+    "0cc16e2b5ae3d34ec96e3bd4",
+    "weapon",
+    "Charged Sublunar Discy Business",
+    "Lvl 70"
+   ],
+   [
+    "b889a0fae0d78543a68e785b",
+    "classmod",
+    "Precise Instigator",
+    "Lvl 70"
+   ],
+   [
+    "90a45a667f07f4cd26d34efb",
+    "weapon",
+    "Flared Quincunx Stellium",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "crossfire-c4sh": {
+  "digest": "ac4d740ccc1a37899dc6dd6d58e8a5ed290cad814e6cef6092cd86085a2fc4c8",
+  "cards": [
+   [
+    "668d44e9266c76b82f0e1b72",
+    "shield",
+    "High-Capacity Pointed Cindershelly",
+    "Lvl 70"
+   ],
+   [
+    "75b4a5cc51d473d2a84eea4d",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "540df6d5b2d80a7b158d23f1",
+    "weapon",
+    "Looming Hellwalker",
+    "Lvl 60"
+   ],
+   [
+    "cbdba09d34699d5bcb513d40",
+    "weapon",
+    "Hot Slugger",
+    "Lvl 60"
+   ],
+   [
+    "3cc888b2113d30b5fdd41fb8",
+    "weapon",
+    "Looming Constable",
+    "Lvl 70"
+   ],
+   [
+    "b1d99d2c790ba4132a5c64f5",
+    "classmod",
+    "Heated Pistoleer",
+    "Lvl 60"
+   ],
+   [
+    "77409ccc732e541947f6bbfb",
+    "enhancement",
+    "Dangerous Collector",
+    "Lvl 60"
+   ],
+   [
+    "f6c183ad2196ced6694fe7bb",
+    "gadget",
+    "Atomic Bubbling Impact Grenade",
+    "Lvl 60"
+   ]
+  ]
+ },
+ "jay-dunna-minion-vex": {
+  "digest": "5270dbd69b0dc4953c808c05cc0200b32b05177087bf529193be4328b5a7cb66",
+  "cards": [
+   [
+    "e82173bdfbbf82ea5e424a2e",
+    "enhancement",
+    "Crushing Quintain",
+    "Lvl 70"
+   ],
+   [
+    "14405cdb1d4023bfcd23cc92",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "0c82d98b175426f6ac3b8546",
+    "gadget",
+    "Bullseye Slippy",
+    "Lvl 70"
+   ],
+   [
+    "8752e642415c16c6c5657c77",
+    "repair_kit",
+    "Standard Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "02dccfd76e29316822b472aa",
+    "classmod",
+    "Sadistic Teen Witch",
+    "Lvl 70"
+   ],
+   [
+    "61703f695bbae4ad80f2436b",
+    "weapon",
+    "Synchrotron Sesquiquadrate Mantra",
+    "Lvl 70"
+   ],
+   [
+    "e54f1e204c7cfa692a91e290",
+    "weapon",
+    "Deep State Tempered Essence",
+    "Lvl 70"
+   ],
+   [
+    "37a31f00f61fe9ac5221337c",
+    "weapon",
+    "Hungry Dripping Stray",
+    "Lvl 70"
+   ],
+   [
+    "dfe784221113368dbdad6e3f",
+    "weapon",
+    "Hurled Floor-Model Paperclip",
+    "Lvl 70"
+   ],
+   [
+    "faf8e886ffad1007e46c7532",
+    "weapon",
+    "Pre-Emptive Swan Song",
+    "Lvl 70"
+   ],
+   [
+    "ec22f191068314c131ba92d0",
+    "weapon",
+    "Ambushing Shoals",
+    "Lvl 70"
+   ],
+   [
+    "04406124196494e9ed8ca255",
+    "weapon",
+    "Ceramic Pre-Emptive Bod",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "loveless-shot": {
+  "digest": "4bafeddc2fa6da62d09f3eefb69646fc28dfe363bf75014bd6eaf3ef3b0dbff0",
+  "cards": [
+   [
+    "0e17069f4d4f52e01397b064",
+    "classmod",
+    "Pilfering Memory Hoarder",
+    "Lvl 70"
+   ],
+   [
+    "1bf4be80990ca7105e9eb10b",
+    "enhancement",
+    "Bountiful Blind Box",
+    "Lvl 70"
+   ],
+   [
+    "86fe3ab6a99fd9fac9b6ec3f",
+    "shield",
+    "Meditative Super Soldier",
+    "Lvl 70"
+   ],
+   [
+    "f80adfe6107e9fe0dc65d678",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "2cf7c013b17370ff3b8fc354",
+    "repair_kit",
+    "Standard Font of Life",
+    "Lvl 70"
+   ],
+   [
+    "4ce730fa9a64d0d0d25ee479",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "72b4fae7f35c78944495b226",
+    "shield",
+    "Amp Emollient Collector",
+    "Lvl 70"
+   ],
+   [
+    "43a4c234b5c868a03e8de244",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "38bda403ba89fdd30ac139c1",
+    "shield",
+    "Amp Emollient Collector",
+    "Lvl 70"
+   ],
+   [
+    "161f1703f883c3064b42e661",
+    "shield",
+    "Boxer Encouraging Little Sister",
+    "Lvl 70"
+   ],
+   [
+    "4ddf7a7dcd9714f1a59623c4",
+    "weapon",
+    "Hungry Scraping Astonisher",
+    "Lvl 70"
+   ],
+   [
+    "eae9c6204f91378e17ced35e",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "54c60eec885fa09e6d3c3b25",
+    "weapon",
+    "Deteriorating Socialized Vyudazy",
+    "Lvl 70"
+   ],
+   [
+    "157db30a2b49969ca5a493c3",
+    "weapon",
+    "Slutty Tempting Kitty",
+    "Lvl 70"
+   ],
+   [
+    "4104981f6e189c2df620cbcf",
+    "weapon",
+    "Extolled Solar Temper",
+    "Lvl 70"
+   ],
+   [
+    "87146ab0645284597ba43dd1",
+    "weapon",
+    "Accelerated Quincunx Mantra",
+    "Lvl 70"
+   ],
+   [
+    "93c294de321922b3d3f316b0",
+    "weapon",
+    "Scattering Quincunx Stellium",
+    "Lvl 70"
+   ],
+   [
+    "485e2976f3382fe67de78d1c",
+    "weapon",
+    "Flared Benefix Decompiler",
+    "Lvl 70"
+   ],
+   [
+    "fe39ca96705a0d19d64d5c66",
+    "weapon",
+    "Bacchanal Ripped Lockjaw",
+    "Lvl 70"
+   ],
+   [
+    "a44444eab70a132c107db7eb",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "gunboy-c4sh": {
+  "digest": "d02ab51cb0f46b31be3d2e38629c4d41b4c7877a4d810203ea6d8c2115d986d1",
+  "cards": [
+   [
+    "410bfa55d58d265fea4a13fb",
+    "weapon",
+    "Hot Slugger",
+    "Lvl 60"
+   ],
+   [
+    "6fadec1fca66f3556c6d3168",
+    "weapon",
+    "Looming Dullahan",
+    "Lvl 60"
+   ],
+   [
+    "b1b8f93cc2e5361528e313e2",
+    "weapon",
+    "Flared Benefix Stellium",
+    "Lvl 60"
+   ],
+   [
+    "69499a27dd3088ff25f19ae9",
+    "weapon",
+    "Catchy Extolled Schema",
+    "Lvl 60"
+   ],
+   [
+    "05f23ebd2c6488b422e7f976",
+    "shield",
+    "Superconductor Guardian Angel",
+    "Lvl 60"
+   ],
+   [
+    "d6e76e3ccc44aa349e9b5974",
+    "gadget",
+    "Fully Loaded Potent Waterfall",
+    "Lvl 60"
+   ],
+   [
+    "24deaa2c86e267ab9e322655",
+    "repair_kit",
+    "Mini Amplified Recorporator",
+    "Lvl 60"
+   ],
+   [
+    "8c1c19a75a6b00cd6cf7e348",
+    "enhancement",
+    "Excruciating Brutal Trick Shot",
+    "Lvl 60"
+   ],
+   [
+    "c3d449dc94a963a1999491ec",
+    "classmod",
+    "Cracked Gamer",
+    "Lvl 60"
+   ]
+  ]
+ },
+ "kill-skill-vex": {
+  "digest": "facb40506bc8656df7f51da42c166804921a5c9622de90fd196ca0a3ea315f37",
+  "cards": [
+   [
+    "d2f3fc1a4dca53069bb851cb",
+    "classmod",
+    "Sadistic Teen Witch",
+    "Lvl 60"
+   ]
+  ]
+ },
+ "slip-n-dip-amon": {
+  "digest": "8caf1e4ddf6b2085142f11410740f5c55cd1b26450677a0b5a9d93cdd00db5b8",
+  "cards": [
+   [
+    "385eae6ad843a8e90f81ebf4",
+    "shield",
+    "Nova Jofurr Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "5403acb4449017473385d8d5",
+    "enhancement",
+    "Dangerous Slugger",
+    "Lvl 70"
+   ],
+   [
+    "a3885f487073f7e60d33cb85",
+    "gadget",
+    "Fully Loaded Slippy",
+    "Lvl 70"
+   ]
+  ]
+ }
+}

@@ -81,6 +81,74 @@ def coverage(b):
     return badge + lines + '</p>'
 
 
+SKILLS = json.loads((ROOT/'scripts/guide-skills.json').read_text(encoding='utf8'))
+
+
+def profile_id(name):
+    return re.sub('[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
+def byline(b):
+    return ', '.join(f'<a href="{BASE}creators/{profile_id(a)}/">{e(a)}</a>' for a in b['authors'])
+
+
+def skill_section(b):
+    info = SKILLS.get(b['slug'], {})
+    ranks = info.get('ranks', [])
+    total = sum(x[1] for x in ranks)
+    if total > 69 or any(not 0 < n <= cap for _, n, cap in ranks):
+        raise ValueError(b['slug'])
+    links = []
+    text = ''
+    for url in b['guides']:
+        if 'mobalytics.gg' in url:
+            links.append(f'<a href="{e(url)}">Open the creator’s skill tree</a>')
+        elif info.get('seconds') and not any('Watch' in x for x in links):
+            sec = info['seconds']
+            video = url.split('&')[0] + f'&t={sec}s'
+            links.append(f'<a href="{e(video)}">Watch the skill walkthrough at {sec//60}:{sec%60:02}</a>')
+    if ranks:
+        rows = ''.join(f'<li>{e(name)} <b>{n}/{cap}</b></li>' for name, n, cap in ranks)
+        summary = '69 points' if total == 69 else f'{total} of 69 points shown · partial tree'
+        text = (f'<details class="ranks"><summary>{summary}</summary>'
+                '<p>Ranks from the visible default tree. Check the guide for variants, augments and any remaining points.</p>'
+                f'<ul>{rows}</ul></details>')
+    if not links:
+        links.append(f'<a href="{e(b["guides"][0])}">See the original build video for skills</a>')
+    return '<h2>Skills</h2>' + text + '<p>' + ' · '.join(links) + '</p>'
+
+
+def profiles(records):
+    files, directory = {}, []
+    for name in sorted({a for b in records for a in b['authors']}, key=str.casefold):
+        path = 'creators/' + profile_id(name) + '/'
+        if not profile_id(name) or path+'index.html' in files:
+            raise ValueError(name)
+        group = [b for b in records if name in b['authors']]
+        count = len(group)
+        directory.append(f'<li><a href="{BASE}{path}">{e(name)}</a> · {count}</li>')
+        cards = []
+        for b in group:
+            urls = dict.fromkeys(u.split('&')[0] for u in b['guides'])
+            sources = ' · '.join(f'<a href="{e(url)}">{"Video" if "youtube.com" in url else "Written guide"}</a>' for url in urls)
+            cards.append(f"""<article class="collection"><h2><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h2>
+<p>{e(b['hunter'])} · {e(b['type'])}</p><p>Build by {byline(b)}</p>
+<p>{e(b['summary'])}</p><p>{sources}</p></article>""")
+        title = f'{name} | Borderlands 4 level 70 builds'
+        desc = 'Explore level 70 builds by '+name+' for '+', '.join(sorted({b['hunter'] for b in group}))+'. Find original guides, collaborators and gear.'
+        body = f"""<nav><a href="{BASE}">Level 70 builds</a> / <a href="{BASE}creators/">Creators</a></nav>
+<p class="eyebrow">BORDERLANDS 4 · BUILD CREATOR</p><h1>{e(name)}</h1>
+<p class="intro">{e(desc)}</p><div class="collections">{"".join(cards)}</div>"""
+        files[path+'index.html'] = page(path,title,desc,body,{
+            '@type':'CollectionPage','name':title, 'about':{'@type':'Person','name':name},
+            'hasPart':[{'@type':'WebPage','name':b['name'],'url':HOME+b['slug']+'/'} for b in group]})
+    title = 'Borderlands 4 build creators'
+    body = f'<a href="{BASE}">Level 70 builds</a><h1>{title}</h1><ul class="creator-list">{"".join(directory)}</ul>'
+    files['creators/index.html'] = page('creators/',title,'Browse original build guides by creator and collaborator.',body,
+                                        {'@type':'CollectionPage','name':title})
+    return files
+
+
 def detail(b, related):
     name, hunter = b['name'], b['hunter']
     authors = ', '.join(b['authors'])
@@ -101,21 +169,22 @@ def detail(b, related):
         links.append(f'<a href="{e(guide)}">{label}</a>')
     credit = f'<p>{e(b["credit"])}</p>' if b.get('credit') else ''
     others = ' · '.join(f'<a href="{BASE}{r["slug"]}/">{e(r["name"])}</a>' for r in related if r != b)
-    gear = (f'<p hidden id="approved-folder" data-build="{b["slug"]}"></p>\n<script defer src="{BASE}approved.js"></script>'
+    gear = (f'<div hidden id="approved-folder" data-hunter="{hunter}" data-build="{b["slug"]}"></div>\n<script defer src="{BASE}approved.js"></script>'
             if b.get('addedBy') else '<p><strong>Guide only.</strong> This entry has no verified level 70 gear folder.</p>')
     body = f"""<nav><a href="{BASE}">Level 70 builds</a> / <a href="{BASE}#{hunter}">{hunter}</a></nav>
 <article>
 <p class="eyebrow">BORDERLANDS 4 · LEVEL 70 · {hunter.upper()}</p>
 <h1>{e(name)}</h1>
-<p class="byline">Build by <strong>{e(authors)}</strong></p>
+<p class="byline">Build by <strong>{byline(b)}</strong></p>
 {credit}
 <p class="intro">{e(b['summary'])}</p>
 <div class="sources">{' '.join(links)}</div>
 <h2>Gear and setup</h2>
 <p>{e(b['tip'])}</p>
+{skill_section(b)}
 <h2>Library gear</h2>
 {coverage(b)}
-<p>Use the creator’s guide for the skill tree and how to play. Coverage counts four weapon slots and five support slots. Alternatives can share a slot.</p>
+<p>Coverage counts four weapon slots and five support slots. Alternatives can share a slot.</p>
 {gear}
 </article>
 <section><h2>More {hunter} builds</h2><p>{others}</p>
@@ -125,7 +194,7 @@ def detail(b, related):
         'isPartOf': {'@type': 'CollectionPage', 'url': HOME},
         'mainEntity': {'@type': 'CreativeWork', 'name': name, 'description': b['summary'],
                        'about': {'@type': 'VideoGame', 'name': 'Borderlands 4'},
-                       'creator': [{'@type': 'Person', 'name': a} for a in b['authors']],
+                       'creator': [{'@type': 'Person', 'name': a, 'url':HOME+'creators/'+profile_id(a)+'/'} for a in b['authors']],
                        'citation': b['guides']}
     }
     return page(b['slug']+'/', title, b['summary'], body, metadata)
@@ -145,7 +214,7 @@ def render(records):
             if path in files:
                 raise ValueError(path)
             files[path] = detail(b, group)
-            authors = e(', '.join(b['authors']))
+            authors = byline(b)
             label = coverage(b)
             attrs = ' '.join(f'data-{key}="{e(value)}"' for key,value in [
                 ('hunter', hunter), ('author', json.dumps(b['authors'])), ('type', b['type']),
@@ -160,16 +229,17 @@ def render(records):
     desc = 'Find level 70 Borderlands 4 builds for Amon, C4SH, Harlowe, Loveless, Rafa and Vex with original creator videos, written guides and gear tips.'
     body = f"""<p class="eyebrow">COMMUNITY LIBRARY · CREATOR GUIDES</p>
 <h1>Borderlands 4 level 70 builds</h1>
-<p class="intro">Pick a Vault Hunter to compare gear and playstyles. Each build links to its original guide. Browse <a href="/community/">approved item folders</a> separately.</p>
+<p class="intro">Pick a Vault Hunter to compare gear and playstyles. Each build links to its original guide. Browse <a href="creators/">build creators</a> or <a href="/community/submit.html?build=1">submit a build</a>.</p>
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
 <form hidden id="guide-filters">{controls(records)}</form>
 <p id="guide-count" role="status"></p>
-<p class="gear-key">Complete builds cover four weapon slots and five support slots. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
+<p class="gear-key">Complete builds cover four weapon slots and five support slots. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
 <script defer src="{BASE}filters.js"></script>
 {chr(10).join(sections)}"""
     files['index.html'] = page('', title, desc, body, {
         '@type': 'CollectionPage', 'name': title, 'description': desc,
         'mainEntity': {'@type': 'ItemList', 'itemListElement': items}})
+    files.update(profiles(records))
     return files
 
 
@@ -192,6 +262,11 @@ def main():
     original = main_page.read_text(encoding='utf8')
     before, after = original.split(start)
     outputs[main_page] = before + start + controls([b for b in records if b.get('addedBy')]) + end + after.split(end)[1]
+    guides = [b for b in records if not b.get('addedBy')]
+    guide_rows = ''.join(f'<li><a href="{BASE}{b["slug"]}/">{e(b["name"])}</a> · {byline(b)}</li>' for b in guides)
+    a, z = '<!-- source guides -->', '<!-- end source guides -->'
+    before, after = outputs[main_page].split(a)
+    outputs[main_page] = before+a+guide_rows+z+after.split(z)[1]
     for path, data in outputs.items():
         if args.check:
             if not path.exists() or path.read_text(encoding='utf8') != data:

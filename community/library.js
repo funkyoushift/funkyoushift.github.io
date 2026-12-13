@@ -27,7 +27,7 @@ function folderHeading(title, credit, folder, build, count) {
   const link=(url,label)=>{
     const a=node('a',label);a.href=url;credit.append(a,' · ');
   };
-  if(/^[a-z0-9-]+$/.test(build.slug))link('/community/builds/'+build.slug+'/','Build overview');
+  if(build.slug && /^[a-z0-9-]+$/.test(build.slug))link('/community/builds/'+build.slug+'/','Build overview');
   for(const url of build.guides){
     if(/^https:\/\/www\.youtube\.com\/watch\?v=/.test(url)){
       const stamp=/&t=(\d+)s$/.exec(url);
@@ -37,6 +37,13 @@ function folderHeading(title, credit, folder, build, count) {
     if(/^https:\/\/mobalytics\.gg\/borderlands-4\//.test(url))link(url,'Read guide');
   }
   credit.append(node('small','Gear added by '+build.addedBy+' · '+count+' items'));
+}
+function addImport(host,id,digest){
+  if(!communityFolderContract.ID.test(id)||!/^[a-f0-9]{64}$/.test(digest))return;
+  const link=node('a','Open in MSBT');
+  link.href='msbt://community/'+id+'?digest='+digest;
+  link.title='Requires a version of MSBT with website import support. Preview before importing.';
+  host.append(' ',link);
 }
 const $=id=>document.getElementById(id);
 let next=null,query=(new URLSearchParams(location.search).get('q')||'').slice(0,100),current=null,shown=0,listRun=0,detailRun=0;
@@ -67,7 +74,7 @@ async function browse(append=false){
       folderHeading(title,credit,folder,folder.build,folder.item_count);
       card.append(title,credit,node('p',folder.build?.summary||folder.description));
       const button=node('button','Preview folder');button.type='button';
-      button.addEventListener('click',()=>openFolder(folder.id));card.append(button);$('collections').append(card);
+      button.addEventListener('click',()=>openFolder(folder.id));card.append(button);addImport(card,folder.id,folder.digest);$('collections').append(card);
     }
     next=data.next;$('more').hidden=next===null;$('status').textContent=$('collections').children.length?`${$('collections').children.length} folders shown`:'No approved folders found. Try another search.';
   }catch(error){if(run===listRun)$('status').textContent=error.message;}finally{if(run===listRun)$('more').disabled=false;}
@@ -81,8 +88,9 @@ async function openFolder(id){
     if(digest!==data.digest)throw Error('Folder integrity check failed. Please try again.');if(run!==detailRun)return;
     const names=new Map();await Promise.all(folder.items.map(async item=>{const match=data.item_details?.[await CommunityImages.hash(item.serial)];if(match?.title_source==='GZO'&&match.title)names.set(item.serial,match.title);}));if(run!==detailRun)return;current={id,folder,digest,images:data.images||[],names,generatedNames:new Map()};
     folderHeading($('folder-title'),$('creator'),folder,data.build,folder.items.length);
+    addImport($('creator'),id,digest);
     if(!data.build)window.CommunityBuildVideos?.show(id,folder);
-    $('description').textContent=folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();$('preview').focus();history.replaceState(null,'','#'+id);$('status').textContent='Folder ready.';
+    $('description').textContent=data.build?.submitted?data.build.summary:folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();$('preview').focus();history.replaceState(null,'','#'+id);$('status').textContent='Folder ready.';
   }catch(error){if(run===detailRun)$('status').textContent=error.message;}
 }
 function renderItems(append=false){if(!current)return;const needle=$('item-query').value.toLowerCase();const items=current.folder.items.filter(i=>((current.names.get(i.serial)||current.generatedNames.get(i.serial)||'')+' '+i.name+' '+i.folder).toLowerCase().includes(needle));if(!append){shown=0;$('items').replaceChildren();}for(const item of items.slice(shown,shown+50)){const row=node('div','');row.className='item';const title=current.names.get(item.serial)||current.generatedNames.get(item.serial)||item.name;const heading=node('strong',title);heading.title='Saved label: '+item.name;row.append(heading,node('small',item.folder||'Folder root'));if(current.names.has(item.serial))row.append(node('small','GZO title · exact code match'+(title!==item.name?' · Saved label: '+item.name:'')));const code=document.createElement('textarea');code.readOnly=true;code.value=item.serial;code.setAttribute('aria-label',item.name+' item code');const copy=node('button','Copy code');copy.type='button';copy.onclick=()=>copyText(item.serial);const picture=node('div','');row.append(picture);picture.addEventListener('community-card-name',event=>{if(event.detail?.serial===item.serial&&picture.isConnected&&!current.names.has(item.serial)){heading.textContent=event.detail.name;current.generatedNames.set(item.serial,event.detail.name);}});CommunityImages.show(picture,item,current.images,API).catch(()=>{});row.append(code,copy);$('items').append(row);}shown=Math.min(items.length,shown+50);$('item-count').textContent=`${shown} of ${items.length} matching items`;$('more-items').hidden=shown>=items.length;}

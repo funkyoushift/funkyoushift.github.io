@@ -16,3 +16,24 @@
 .gear-slots b { color:white }
 @media(max-width:880px){.gear-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.gear-filters{grid-template-columns:1fr}}
+
+.creator-list,.ranks ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); list-style:none; padding:0; gap:8px 24px }
+.creator-list li,.ranks li { display:flex; gap:16px; justify-content:space-between; padding:10px 0; border-bottom:1px solid #493c5f }
+.ranks b { color:#c7ffac }
+.ranks summary,#source-guides summary { cursor:pointer; font-weight:bold; color:#d5c5ff; margin:12px 0 }
+.compare-builds { margin:24px 0; background:#221d30; padding:16px; border-radius:12px }
+.compare-builds select,#build-fields select { display:block; font:inherit; color:white; background:#17141e; border:1px solid #86729d; border-radius:8px; padding:10px; width:100%; margin:8px 0 }
+.compare-builds table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.93rem; line-height:1.5 }
+.compare-builds th:first-child { width:20% }
+.compare-builds th,.compare-builds td { vertical-align:top; text-align:left; padding:10px 6px; border-top:1px solid #534369 }
+.compare-builds td div + div { margin-top:10px }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr)); gap:12px; margin:18px 0 }
+.card-grid button { display:flex; flex-direction:column; gap:10px; text-align:left; padding:10px; font-size:.93rem; color:#f3eaff; background:#1c1827; border:1px solid #544669; border-radius:12px; cursor:zoom-in; white-space:normal }
+.card-grid button:hover,.card-grid button:focus-visible { border-color:#d5c5ff }
+.card-grid img { width:100%; aspect-ratio:1; object-fit:contain; background:#100f15; border-radius:5px }
+.card-view { max-width:94vw; max-height:95vh; box-sizing:border-box; background:#161320; border:1px solid #8d7ba7; border-radius:16px; padding:12px }
+.card-view::backdrop { background:rgba(5,3,10,.85) }
+.card-view button { display:block; margin:0 0 8px auto }
+.card-view img { display:block; max-width:100%; max-height:77vh; object-fit:contain }
+#credit-preview { white-space:pre-wrap; overflow-wrap:anywhere }
+@media(max-width:500px){.compare-builds { padding:8px }.compare-builds table { font-size:.81rem }.compare-builds th,.compare-builds td { padding:8px 3px }}

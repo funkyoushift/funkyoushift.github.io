@@ -57,36 +57,6 @@
     "type": "Reloads"
   },
   {
-    "slug": "gunboy-c4sh",
-    "name": "GUNBOY C4SH",
-    "hunter": "C4SH",
-    "authors": [
-      "Ratore"
-    ],
-    "guides": [
-      "https://mobalytics.gg/borderlands-4/builds/cleromancy-gunslinger-c4sh-ratore"
-    ],
-    "summary": "GUNBOY combines gun and skill damage on C4SH. Ratore covers both card and totem variants and links a Bloomreaper demonstration.",
-    "tip": "Choose a variant before copying the gear and skills. The guide describes level 70 play, but all nine equipped slots in the linked PC save were level 60 when checked.",
-    "credit": "Ratore credits wrw713 for the damage formula.",
-    "type": "Guns"
-  },
-  {
-    "slug": "kill-skill-vex",
-    "name": "Kill Skill Vex",
-    "hunter": "Vex",
-    "authors": [
-      "LazyData"
-    ],
-    "guides": [
-      "https://mobalytics.gg/borderlands-4/builds/kill-skill-vex-build",
-      "https://www.youtube.com/watch?v=jBCjXyZi3_Q"
-    ],
-    "summary": "This gun-focused Vex setup combines steady damage with health regeneration. LazyData explains how to adapt the skill choices to different weapons.",
-    "tip": "Compare high-pellet options such as Crow-Sourced with the Active Fire setup. Check Bloodletter when changing guns because the guide varies those points by projectile behavior.",
-    "type": "Guns"
-  },
-  {
     "slug": "mixocannon-rafa",
     "name": "Mixocannon Rafa",
     "hunter": "Rafa",
@@ -100,19 +70,5 @@
     "summary": "Mixocannon Rafa centers on Peacebreaker Cannons. The guide covers action skill damage against groups and an elemental swap for bosses.",
     "tip": "Look for the Beam Tosser option in the gear section. Check the recommended element for the boss before switching to Devourer. The guide also explains the role of artillery ricochets.",
     "type": "Skills"
-  },
-  {
-    "slug": "slip-n-dip-amon",
-    "name": "Slip N’ Dip Amon",
-    "hunter": "Amon",
-    "authors": [
-      "GIRTHQUAKE"
-    ],
-    "guides": [
-      "https://www.youtube.com/watch?v=S2Lewuu7hFA"
-    ],
-    "summary": "GIRTHQUAKE’s level 70 Amon guide covers separate shields for general play and boss encounters. Compare the Protean Cell and Watts 4 Dinner choices.",
-    "tip": "Start at 2:53 for the mechanics and 3:38 for the class mod. The shield discussion starts at 4:03, the boss option at 4:33 and enhancements at 5:30.",
-    "type": "General"
   }
 ]
