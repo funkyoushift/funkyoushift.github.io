@@ -13,7 +13,9 @@ function folderHeading(title, credit, folder, build, count) {
     badge.className='gear-badge '+build.coverage.split(' ')[0].toLowerCase();
     const type=node('span',build.type);type.className='gear-type';
     const present=[g.weapons+'/4 weapon slots'],missing=[];
-    if(g.weapons<4)missing.push((4-g.weapons)+' weapon slot'+(g.weapons===3?'':'s'));
+    const unused=g.unusedWeapons||0, remaining=4-g.weapons-unused;
+    if(unused)present.push(unused+' weapon slot'+(unused===1?'':'s')+' empty in the video');
+    if(remaining>0)missing.push(remaining+' weapon slot'+(remaining===1?'':'s'));
     for(const [key,label] of Object.entries({shield:'shield',ordnance:'ordnance',repkit:'repkit',classMod:'class mod',enhancement:'enhancement'})){
       (g[key]?present:missing).push(label);
     }

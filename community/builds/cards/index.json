@@ -123,7 +123,7 @@
   ]
  },
  "minion-vex": {
-  "digest": "2564cdcdbc1d06ea7b49ee7a5eda9d8dc283228984c3f06ff4961dbc4235a67a",
+  "digest": "0bdb9d4bb22340960d82074b8c7cad61dd3fe6e933624abf15e95642881878be",
   "cards": [
    [
     "aa79bc99bf438b947eaf700c",
@@ -171,6 +171,12 @@
     "72e9e726f633d5b2b2622812",
     "gadget",
     "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "94319773209f0c6a5ee7fcfe",
+    "weapon",
+    "Hungry Scornful Plumb Bob",
     "Lvl 70"
    ]
   ]
@@ -299,7 +305,7 @@
   ]
  },
  "golden-god-rafa": {
-  "digest": "ec54d46f9d97c91b7f2b1c95f161c162df69be6ea5c336a74f05f26a34deff4a",
+  "digest": "cfe119608d8b4d507b80b16d12348e995d85248cc9c9fc47cf66cedf76e4581c",
   "cards": [
    [
     "680ad3fdc23a474db48b3457",
@@ -336,11 +342,35 @@
     "weapon",
     "Churned Putrefying Golden God",
     "Lvl 70"
+   ],
+   [
+    "a741c7334693c34caa4875d0",
+    "weapon",
+    "Beaten Scraping Golden God",
+    "Lvl 70"
+   ],
+   [
+    "384b8ea77a0f17d3aa295d70",
+    "weapon",
+    "Beaten Putrefying Golden God",
+    "Lvl 70"
+   ],
+   [
+    "977611ae6ee1862a1dae753d",
+    "weapon",
+    "Hot Slugger",
+    "Lvl 70"
+   ],
+   [
+    "a60ab981543373e8048b8ca8",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
    ]
   ]
  },
  "laserbeam-rafa": {
-  "digest": "1e36fdda3621170046e3e2060b6482de704d4cc33c98686afe76eff9d6856468",
+  "digest": "140bcc52669721e8b0a7fe07652545638de08b76fcce6d19cbc405382eb68197",
   "cards": [
    [
     "df8b7b2d476e4c8bf8753ca2",
@@ -377,6 +407,18 @@
     "shield",
     "Superconductor Guardian Angel",
     "Lvl 60"
+   ],
+   [
+    "cd12fa6f017292a35784813e",
+    "weapon",
+    "Looming Hellwalker",
+    "Lvl 70"
+   ],
+   [
+    "72e9e726f633d5b2b2622812",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
    ]
   ]
  },
@@ -510,7 +552,7 @@
   ]
  },
  "sniper-loveless": {
-  "digest": "f8e80159a4b3139faec34f9a44658153ffbf0a9a7c054e08bcf3d202186faefd",
+  "digest": "77755ad1ed2d6630e536a9883e2edc517096f3412a3a50333753677d6275ca3e",
   "cards": [
    [
     "5c3463a90b4fa43e1cbb0a0a",
@@ -547,6 +589,18 @@
     "gadget",
     "Fully Loaded Vivisecting Throwing Knife",
     "Lvl 50"
+   ],
+   [
+    "49bdfe2df4c5f31eb55e4ca1",
+    "weapon",
+    "Sudden Looming Truck",
+    "Lvl 70"
+   ],
+   [
+    "51a91debac6948265cc3a906",
+    "weapon",
+    "Extolled Solar Temper",
+    "Lvl 70"
    ]
   ]
  },
@@ -2558,6 +2612,12 @@
     "51079928e0a107350bd461b3",
     "gadget",
     "Particular Gus",
+    "Lvl 70"
+   ],
+   [
+    "fa5e9092035ecd21bdfe4958",
+    "gadget",
+    "Booming Potent Satchel Charge",
     "Lvl 70"
    ],
    [

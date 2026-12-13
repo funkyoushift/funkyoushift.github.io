@@ -72,8 +72,13 @@ def coverage(b):
               ('classMod', 'class mod'), ('enhancement', 'enhancement')]
     included = [f'{g["weapons"]}/4 weapon slots'] + [s for k,s in fields if g[k]]
     missing = [s for k,s in fields if not g[k]]
-    if g['weapons'] < 4:
-        count = 4-g['weapons']
+    unused = g.get('unusedWeapons', 0)
+    if unused:
+        if unused + g['weapons'] != 4 or missing or label != 'As equipped':
+            raise ValueError('Incorrect source slots for '+b['slug'])
+        included.append(f'{unused} weapon slot' + ('s' if unused > 1 else '') + ' empty in the video')
+    if g['weapons'] + unused < 4:
+        count = 4-g['weapons']-unused
         missing.insert(0, f'{count} weapon slot' + ('s' if count > 1 else ''))
     lines = f'<p class="gear-slots"><b>Included</b> · {", ".join(included)}'
     if missing:
@@ -237,7 +242,7 @@ def render(records):
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
 <form hidden id="guide-filters">{controls(records)}</form>
 <p id="guide-count" role="status"></p>
-<p class="gear-key">Complete builds cover four weapon slots and five support slots. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
+<p class="gear-key">Complete builds cover four weapon slots and five support slots. As equipped covers every filled slot when the creator leaves a slot empty. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
 <script defer src="{BASE}filters.js"></script>
 {chr(10).join(sections)}"""
     files['index.html'] = page('', title, desc, body, {
