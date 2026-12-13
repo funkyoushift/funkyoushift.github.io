@@ -12,6 +12,7 @@ FunkYouSHiFT is an unofficial Borderlands community hub and streamer site. The s
 - https://www.funkyoushift.com/borderlands-discord.html — Borderlands Discord for BL3/BL4 trading, modded gear help, builds, and community support
 - https://www.funkyoushift.com/borderlands-modding.html — Plain-language Borderlands modding guide (modded weapons, saves, SDK mods, where to start)
 - https://www.funkyoushift.com/borderlands-resources.html — Tools hub: save editors, Borderlands 4 Modding Tools — Powered by Funk, SDK mod databases, guides
+- https://www.funkyoushift.com/community/builds/ — Level 70 BL4 builds by Vault Hunter, original creator credits, videos and written guides
 - https://www.funkyoushift.com/borderlands-builds.html — Borderlands 4 builds, Maxroll planner, creator videos, Discord feedback
 - https://www.funkyoushift.com/ — Hub / router for Discord, Tools, Modding, Builds, Watch, Merch
 - https://www.funkyoushift.com/video.html — Watch FunkYouSHiFT on Twitch and YouTube

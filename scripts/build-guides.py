@@ -1,0 +1,155 @@
+"""Generate public guide pages from MSBT community_library/build-guides.json.
+
+Use only editorial fields. No folder hashes, private submission IDs or serials
+belong on these pages. The library independently shows only approved gear.
+"""
+import argparse
+from html import escape as e
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = 'https://www.funkyoushift.com'
+BASE = '/community/builds/'
+HOME = ORIGIN + BASE
+HUNTERS = ('Amon', 'C4SH', 'Harlowe', 'Loveless', 'Rafa', 'Vex')
+
+
+def page(path, title, description, body, metadata):
+    url = HOME + path
+    data = json.dumps({'@context': 'https://schema.org', 'url': url, **metadata},
+                      ensure_ascii=False, indent=2).replace('<', r'\u003c')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<link rel="stylesheet" href="/community/library.css">
+<link rel="stylesheet" href="{BASE}guides.css">
+<script type="application/ld+json">{data}</script>
+</head>
+<body>
+<header><a href="/">FunkYouSHiFT</a><nav aria-label="Main"><a href="/borderlands-builds.html">Build planner</a> · <a href="/community/">Community Library</a></nav></header>
+<main>
+{body}
+</main>
+</body>
+</html>
+"""
+
+
+def detail(b, related):
+    name, hunter = b['name'], b['hunter']
+    authors = ', '.join(b['authors'])
+    title = f'{name} | Level 70 {hunter} build by {authors} | Borderlands 4'
+    if name.endswith(hunter):
+        title = f'{name} | Level 70 build by {authors} | Borderlands 4'
+    links = []
+    for guide in b['guides']:
+        if re.fullmatch(r'https://www\.youtube\.com/watch\?v=[\w-]{11}(&t=\d+s)?', guide):
+            label = 'Watch on YouTube'
+            if '&t=' in guide:
+                minutes, seconds = divmod(int(guide.split('&t=')[1][:-1]), 60)
+                label += f' at {minutes}:{seconds:02d}'
+        elif re.fullmatch(r'https://mobalytics\.gg/borderlands-4/(profile/[\w-]+/)?builds/[\w-]+', guide):
+            label = 'Read the Mobalytics guide'
+        else:
+            raise ValueError(guide)
+        links.append(f'<a href="{e(guide)}">{label}</a>')
+    credit = f'<p>{e(b["credit"])}</p>' if b.get('credit') else ''
+    others = ' · '.join(f'<a href="{BASE}{r["slug"]}/">{e(r["name"])}</a>' for r in related if r != b)
+    body = f"""<nav><a href="{BASE}">Level 70 builds</a> / <a href="{BASE}#{hunter}">{hunter}</a></nav>
+<article>
+<p class="eyebrow">BORDERLANDS 4 · LEVEL 70 · {hunter.upper()}</p>
+<h1>{e(name)}</h1>
+<p class="byline">Build by <strong>{e(authors)}</strong></p>
+{credit}
+<p class="intro">{e(b['summary'])}</p>
+<div class="sources">{' '.join(links)}</div>
+<h2>Gear and setup</h2>
+<p>{e(b['tip'])}</p>
+<p>Use the creator’s guide for the skill tree and full loadout. A library folder may cover only some gear slots.</p>
+<p hidden id="approved-folder" data-build="{b['slug']}"></p>
+<script defer src="{BASE}approved.js"></script>
+</article>
+<section><h2>More {hunter} builds</h2><p>{others}</p>
+<a href="/community/?q={quote(hunter)}">Browse approved {hunter} gear in the Community Library</a></section>"""
+    metadata = {
+        '@type': 'WebPage', 'name': title, 'description': b['summary'],
+        'isPartOf': {'@type': 'CollectionPage', 'url': HOME},
+        'mainEntity': {'@type': 'CreativeWork', 'name': name, 'description': b['summary'],
+                       'about': {'@type': 'VideoGame', 'name': 'Borderlands 4'},
+                       'creator': [{'@type': 'Person', 'name': a} for a in b['authors']],
+                       'citation': b['guides']}
+    }
+    return page(b['slug']+'/', title, b['summary'], body, metadata)
+
+
+def render(records):
+    files, sections, items = {}, [], []
+    for b in records:
+        if (not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', b['slug']) or b['hunter'] not in HUNTERS
+                or not b['guides'] or not b['authors'] or not all(x.strip() for x in b['authors'])):
+            raise ValueError(b['slug'])
+    for hunter in HUNTERS:
+        group = sorted((b for b in records if b['hunter'] == hunter), key=lambda b: b['name'])
+        cards = []
+        for b in group:
+            path = b['slug'] + '/index.html'
+            if path in files:
+                raise ValueError(path)
+            files[path] = detail(b, group)
+            authors = e(', '.join(b['authors']))
+            cards.append(f"""<article class="collection"><h3><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h3>
+<strong>Build by {authors}</strong><p>{e(b['summary'])}</p></article>""")
+            items.append({'@type': 'ListItem', 'position': len(items)+1,
+                          'url': HOME+b['slug']+'/', 'name': b['name']})
+        sections.append(f'<section id="{hunter}"><h2>{hunter}</h2><div class="collections">{"".join(cards)}</div></section>')
+    jump = ' '.join(f'<a href="#{h}">{h}</a>' for h in HUNTERS)
+    title = 'Borderlands 4 level 70 builds by Vault Hunter | FunkYouSHiFT'
+    desc = 'Find level 70 Borderlands 4 builds for Amon, C4SH, Harlowe, Loveless, Rafa and Vex with original creator videos, written guides and gear tips.'
+    body = f"""<p class="eyebrow">COMMUNITY LIBRARY · CREATOR GUIDES</p>
+<h1>Borderlands 4 level 70 builds</h1>
+<p class="intro">Pick a Vault Hunter to compare gear and playstyles. Each build links to its original guide. Browse <a href="/community/">approved item folders</a> separately.</p>
+<nav class="sources" aria-label="Vault Hunters">{jump}</nav>
+{chr(10).join(sections)}"""
+    files['index.html'] = page('', title, desc, body, {
+        '@type': 'CollectionPage', 'name': title, 'description': desc,
+        'mainEntity': {'@type': 'ItemList', 'itemListElement': items}})
+    return files
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('catalog', type=Path)
+    cli.add_argument('--check', action='store_true')
+    args = cli.parse_args()
+    records = list(json.loads(args.catalog.read_text(encoding='utf8')).values())
+    files = render(records)
+    outputs = {ROOT / 'community/builds' / p: data for p, data in files.items()}
+    sitemap = ROOT / 'sitemap.xml'
+    xml = ''.join(line for line in sitemap.read_text(encoding='utf8').splitlines(True)
+                  if '<loc>'+HOME not in line)
+    urls = ''.join(f'  <url><loc>{HOME}{p[:-10]}</loc></url>\n' for p in sorted(files))
+    outputs[sitemap] = xml.replace('</urlset>', urls+'</urlset>')
+    for path, data in outputs.items():
+        if args.check:
+            if not path.exists() or path.read_text(encoding='utf8') != data:
+                raise SystemExit(f'Stale guide output in {path}')
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(data, encoding='utf8', newline='\n')
+    print(f'{len(records)} guides, index and sitemap verified' if args.check else f'Generated {len(files)} pages')
+
+
+if __name__ == '__main__':
+    main()
