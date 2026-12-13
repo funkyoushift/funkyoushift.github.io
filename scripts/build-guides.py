@@ -110,8 +110,9 @@ def render(records):
                 raise ValueError(path)
             files[path] = detail(b, group)
             authors = e(', '.join(b['authors']))
+            label = '' if b.get('addedBy') else '<small>Guide only · No verified gear folder</small>'
             cards.append(f"""<article class="collection"><h3><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h3>
-<strong>Build by {authors}</strong><p>{e(b['summary'])}</p></article>""")
+<strong>Build by {authors}</strong><p>{e(b['summary'])}</p>{label}</article>""")
             items.append({'@type': 'ListItem', 'position': len(items)+1,
                           'url': HOME+b['slug']+'/', 'name': b['name']})
         sections.append(f'<section id="{hunter}"><h2>{hunter}</h2><div class="collections">{"".join(cards)}</div></section>')
