@@ -40,21 +40,5 @@
     "summary": "GIRTHQUAKE’s damage-over-time setup uses Bloodstained Moon to improve status chances for bosses and totems.",
     "tip": "Check the class mod for Bloodstained Moon. The guide explains why Beam Tosser needs a different approach to Primed Potency and separates boss and Takedown firmware.",
     "type": "Elemental"
-  },
-  {
-    "slug": "yeet-witch-vex",
-    "name": "Yeet Witch Vex",
-    "hunter": "Vex",
-    "authors": [
-      "Ratore",
-      "Zee"
-    ],
-    "guides": [
-      "https://mobalytics.gg/borderlands-4/builds/witch-tediore-vex-uvh5-ratore",
-      "https://www.youtube.com/watch?v=3nkoWLzpb9c"
-    ],
-    "summary": "Ratore and Zee use Tediore reloads as a primary source of damage on Vex. The written guide includes two approaches to the same boss encounter.",
-    "tip": "Choose Yeet Witch or Raging Chica before copying the skill tree. Compare the linked demonstration for that variant with its matching gear list.",
-    "type": "Reloads"
   }
 ]

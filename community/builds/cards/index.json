@@ -3146,13 +3146,79 @@
   ]
  },
  "kill-skill-vex": {
-  "digest": "facb40506bc8656df7f51da42c166804921a5c9622de90fd196ca0a3ea315f37",
+  "digest": "2c2b4cf8795e2f1364799e6923864f99b39371b80e27e73629fda614e3b4f294",
   "cards": [
+   [
+    "38b684648e0258831749c721",
+    "weapon",
+    "Looming Hellwalker",
+    "Lvl 70"
+   ],
+   [
+    "aaebf8f73852a35a5f769eb0",
+    "weapon",
+    "Slutty Tempting Cormano",
+    "Lvl 70"
+   ],
+   [
+    "ff77697bb2a20887693daf67",
+    "weapon",
+    "Scornful Convergence",
+    "Lvl 70"
+   ],
+   [
+    "5a06a99937da57a1229f95b9",
+    "weapon",
+    "Ricocheting Pre-Emptive Swan Song",
+    "Lvl 70"
+   ],
+   [
+    "9cc24126901daa9e18d49fe0",
+    "weapon",
+    "Canillated Crow-Sourced",
+    "Lvl 70"
+   ],
+   [
+    "97a9b0009bf4a0a1c39dd0bc",
+    "weapon",
+    "Roaring Fishward",
+    "Lvl 70"
+   ],
+   [
+    "45ebf1e24abc7e11793f16c1",
+    "shield",
+    "Amp Weatherproof Cindershelly",
+    "Lvl 70"
+   ],
+   [
+    "0fba16c3e8d1ff2a857881d1",
+    "gadget",
+    "Bullseye Vivisecting Throwing Knife",
+    "Lvl 60"
+   ],
+   [
+    "edb8bc5ec8138b1563139f5a",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 60"
+   ],
    [
     "d2f3fc1a4dca53069bb851cb",
     "classmod",
     "Sadistic Teen Witch",
     "Lvl 60"
+   ],
+   [
+    "ca0b6da97ac25ed32e093ccf",
+    "enhancement",
+    "Catastrophic Pumper",
+    "Lvl 60"
+   ],
+   [
+    "2046f1478355f8488350ebcc",
+    "gadget",
+    "Bestowed Draupner",
+    "Lvl 70"
    ]
   ]
  },
@@ -3223,6 +3289,47 @@
     "gadget",
     "Rapid Bombing Run Countermeasure",
     "Lvl 70"
+   ]
+  ]
+ },
+ "yeet-witch-vex": {
+  "digest": "55f7490365c11effa34dddcf0b0625100f33c15aa196e558810972c923c5062d",
+  "cards": [
+   [
+    "907efa40e8e00229679da6e2",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 60"
+   ],
+   [
+    "6ec00d858c10bf66d2b12fc6",
+    "weapon",
+    "Thrown Bulk-Order Laser Disker",
+    "Lvl 60"
+   ],
+   [
+    "c99fe2d1d162889afd449c55",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 60"
+   ],
+   [
+    "1e62aa916f928e6029430d09",
+    "repair_kit",
+    "Mini Dextrous Recorporator",
+    "Lvl 60"
+   ],
+   [
+    "46d88fe44ec710129ac8ad65",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 60"
+   ],
+   [
+    "15be56d7eb4dde1b61617fe0",
+    "enhancement",
+    "Crushing Hydrator",
+    "Lvl 60"
    ]
   ]
  }
