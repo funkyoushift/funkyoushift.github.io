@@ -547,7 +547,7 @@
   ]
  },
  "reaper-vex": {
-  "digest": "d15d20d9406d9ff561db4528602802a23640702aec55e82b31d96559079c9175",
+  "digest": "270aae208c986da9eb45687f048553cbeabfc13a55e98d712e12bbefabdddca9",
   "cards": [
    [
     "7b4138bde745da0a4c34516c",
@@ -571,6 +571,18 @@
     "b29a9f8894562bb18760e726",
     "gadget",
     "Atomic Slippy",
+    "Lvl 70"
+   ],
+   [
+    "4102ec93824f817ed66267b5",
+    "enhancement",
+    "Harvesting Hefty Widowmaker",
+    "Lvl 60"
+   ],
+   [
+    "98131411617cd2ddf1ec4c05",
+    "weapon",
+    "Charged Numinous Mantra",
     "Lvl 70"
    ]
   ]
@@ -629,7 +641,7 @@
   ]
  },
  "infinite-crit-harlowe": {
-  "digest": "c2a123f6eb4b3520c661859eaf4ae26b6a3d93ddf20c5c8ac1c97e78ba3796e4",
+  "digest": "8fdfacc43844b3d696ac9dcdb2e0c0453821635aaf7c678a0eb2f160fbfe9876",
   "cards": [
    [
     "46bb75104e27e95cb0e38f9a",
@@ -653,6 +665,24 @@
     "07323a9036d4045e49aee029",
     "enhancement",
     "Torrential Pumper",
+    "Lvl 70"
+   ],
+   [
+    "8b175d39864af00552867e04",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 60"
+   ],
+   [
+    "b1bbc1307741b3036a00c038",
+    "weapon",
+    "Domino Industrialized Triplicate",
+    "Lvl 70"
+   ],
+   [
+    "a23b3efad62504d8eb55d2c7",
+    "weapon",
+    "Ceramic Pre-Emptive Swan Song",
     "Lvl 70"
    ]
   ]
