@@ -97,6 +97,19 @@ async function browse(append=false){
     next=data.next;$('more').hidden=next===null;$('status').textContent=$('collections').children.length?`${$('collections').children.length} folders shown`:'No approved folders found. Try another search.';
   }catch(error){if(run===listRun)$('status').textContent=error.message;}finally{if(run===listRun)$('more').disabled=false;}
 }
+// Search the entire collection even if later pages have never been displayed.
+// Match the exact serial and leave the signed folder and GZO credits alone.
+async function indexCardNames(view) {
+  const serials = new Set(view.folder.items.map(item=>item.serial));
+  const entries = await Promise.all(Array.from(serials, async serial=>{
+    if (view.names.has(serial)) return;
+    const card = await CommunityImages.generatedMatch(serial);
+    if (typeof card?.name==='string' && card.name.trim()) return [serial,card.name.trim()];
+  }));
+  if (current!==view) return;
+  for (const entry of entries) if (entry) view.generatedNames.set(...entry);
+  if ($('item-query').value.trim()) renderItems();
+}
 async function openFolder(id){
   const run=++detailRun;window.CommunityBuildVideos?.clear();current=null;$('preview').hidden=true;
   if(!communityFolderContract.ID.test(id)){$('status').textContent='Invalid folder link.';return;}
@@ -108,10 +121,10 @@ async function openFolder(id){
     folderHeading($('folder-title'),$('creator'),folder,data.build,folder.items.length);
     addImport($('creator'),id,digest);
     if(!data.build)window.CommunityBuildVideos?.show(id,folder);
-    $('description').textContent=data.build?.submitted?data.build.summary:folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();$('preview').focus();history.replaceState(null,'','#'+id);$('status').textContent='Folder ready.';
+    $('description').textContent=data.build?.submitted?data.build.summary:folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();if(folder.items.length>50)indexCardNames(current).catch(()=>{});$('preview').focus();history.replaceState(null,'','#'+id);$('status').textContent='Folder ready.';
   }catch(error){if(run===detailRun)$('status').textContent=error.message;}
 }
-function renderItems(append=false){if(!current)return;const needle=$('item-query').value.toLowerCase();const items=current.folder.items.filter(i=>((current.names.get(i.serial)||current.generatedNames.get(i.serial)||'')+' '+i.name+' '+i.folder).toLowerCase().includes(needle));if(!append){shown=0;$('items').replaceChildren();}for(const item of items.slice(shown,shown+50)){const row=node('div','');row.className='item';const title=current.names.get(item.serial)||current.generatedNames.get(item.serial)||item.name;const heading=node('strong',title);heading.title='Saved label: '+item.name;row.append(heading,node('small',item.folder||'Folder root'));if(current.names.has(item.serial))row.append(node('small','GZO title · exact code match'+(title!==item.name?' · Saved label: '+item.name:'')));const code=document.createElement('textarea');code.readOnly=true;code.value=item.serial;code.setAttribute('aria-label',item.name+' item code');const copy=node('button','Copy code');copy.type='button';copy.onclick=()=>copyText(item.serial);const picture=node('div','');row.append(picture);picture.addEventListener('community-card-name',event=>{if(event.detail?.serial===item.serial&&picture.isConnected&&!current.names.has(item.serial)){heading.textContent=event.detail.name;current.generatedNames.set(item.serial,event.detail.name);}});CommunityImages.show(picture,item,current.images,API).catch(()=>{});row.append(code,copy);$('items').append(row);}shown=Math.min(items.length,shown+50);$('item-count').textContent=`${shown} of ${items.length} matching items`;$('more-items').hidden=shown>=items.length;}
+function renderItems(append=false){if(!current)return;const needle=$('item-query').value.toLowerCase();const items=current.folder.items.filter(i=>((current.names.get(i.serial)||current.generatedNames.get(i.serial)||'')+' '+i.name+' '+i.folder).toLowerCase().includes(needle));if(!append){shown=0;$('items').replaceChildren();}for(const item of items.slice(shown,shown+50)){const row=node('div','');row.className='item';const title=current.names.get(item.serial)||current.generatedNames.get(item.serial)||item.name;const heading=node('strong',title);heading.title='Saved label: '+item.name;row.append(heading,node('small',item.folder||'Folder root'));if(current.names.has(item.serial))row.append(node('small','GZO title · exact code match'+(title!==item.name?' · Saved label: '+item.name:'')));const code=document.createElement('textarea');code.readOnly=true;code.value=item.serial;code.setAttribute('aria-label',title+' item code');const copy=node('button','Copy code');copy.type='button';copy.onclick=()=>copyText(item.serial);const picture=node('div','');row.append(picture);picture.addEventListener('community-card-name',event=>{if(event.detail?.serial===item.serial&&picture.isConnected&&!current.names.has(item.serial)){heading.textContent=event.detail.name;code.setAttribute('aria-label',event.detail.name+' item code');current.generatedNames.set(item.serial,event.detail.name);}});CommunityImages.show(picture,item,current.images,API).catch(()=>{});row.append(code,copy);$('items').append(row);}shown=Math.min(items.length,shown+50);$('item-count').textContent=`${shown} of ${items.length} matching items`;$('more-items').hidden=shown>=items.length;}
 async function copyText(text){try{await navigator.clipboard.writeText(text);$('copy-status').textContent='Copied.';}catch{$('copy-status').textContent='Clipboard unavailable. Select the code text to copy it, or download the folder.';}}
 $('search').onsubmit=event=>{
   event.preventDefault();query=$('query').value.trim().slice(0,100);

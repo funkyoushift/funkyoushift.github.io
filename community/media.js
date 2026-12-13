@@ -20,5 +20,5 @@ async function show(container,item,images=[],base=''){
  else{const credit=document.createElement('a');credit.href=source.source;credit.target='_blank';credit.rel='noopener noreferrer';credit.textContent='GZO screenshot · exact code match'+(source.creator?' · '+source.creator:'');caption.append(credit);}
  figure.append(caption);container.replaceChildren(figure);img.src=source.url;
 }
-root.CommunityImages={hash,match,prepare,show};
+root.CommunityImages={hash,match,generatedMatch,prepare,show};
 })(globalThis);
