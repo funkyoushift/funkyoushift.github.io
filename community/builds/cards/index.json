@@ -510,7 +510,7 @@
   ]
  },
  "sniper-loveless": {
-  "digest": "c7af567fc700088620ab626cdf26ca08a3a68dcebdbee79dfb7f4289405d3a27",
+  "digest": "f8e80159a4b3139faec34f9a44658153ffbf0a9a7c054e08bcf3d202186faefd",
   "cards": [
    [
     "5c3463a90b4fa43e1cbb0a0a",
@@ -541,6 +541,12 @@
     "weapon",
     "Boomslang",
     "Lvl 70"
+   ],
+   [
+    "cb2cba87b9df0eb565c1b04d",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 50"
    ]
   ]
  },

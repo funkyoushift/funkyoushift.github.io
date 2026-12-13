@@ -263,7 +263,10 @@ def main():
     before, after = original.split(start)
     outputs[main_page] = before + start + controls([b for b in records if b.get('addedBy')]) + end + after.split(end)[1]
     guides = [b for b in records if not b.get('addedBy')]
-    guide_rows = ''.join(f'<li><a href="{BASE}{b["slug"]}/">{e(b["name"])}</a> · {byline(b)}</li>' for b in guides)
+    guide_rows = ''.join(
+        f'<li data-hunter="{b["hunter"]}" data-type="{e(b["type"])}" data-author="{e(json.dumps(b["authors"]))}">'
+        f'<a href="{BASE}{b["slug"]}/">{e(b["name"])}</a> · {byline(b)} · {e(b["type"])}</li>'
+        for b in guides)
     a, z = '<!-- source guides -->', '<!-- end source guides -->'
     before, after = outputs[main_page].split(a)
     outputs[main_page] = before+a+guide_rows+z+after.split(z)[1]

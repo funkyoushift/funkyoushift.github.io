@@ -64,7 +64,25 @@ for(const select of buildSelects){
   select.onchange=()=>$('search').requestSubmit();
 }
 $('search').onreset=()=>queueMicrotask(()=>$('search').requestSubmit());
+function sourceGuides(){
+  const host=$('source-guides');
+  if(!host)return;
+  const {hunter,author,type,coverage}=filters();
+  const entries=[...host.querySelectorAll('li')];
+  const needle=query.toLowerCase();
+  for(const li of entries){
+    const attrs=li.dataset;
+    li.hidden=!!coverage || !!(hunter && hunter!==attrs.hunter) || !!(type && type!==attrs.type) ||
+      !!(author && !JSON.parse(attrs.author).includes(author)) ||
+      !(li.textContent+' '+attrs.hunter+' '+li.querySelector('a').pathname).toLowerCase().includes(needle);
+  }
+  const matches=entries.filter(li=>!li.hidden).length;
+  host.hidden=!matches;
+  host.open=!!matches && !!(query||hunter||author||type);
+  host.querySelector('summary').textContent=matches+' written build guide'+(matches===1?'':'s')+' without item folders';
+}
 async function browse(append=false){
+  if(!append)sourceGuides();
   const run=++listRun;$('status').textContent='Loading community folders…';$('more').disabled=true;
   if(!append){$('collections').replaceChildren();next=null;$('more').hidden=true;}
   try{const data=await request('/folders?'+new URLSearchParams({...filters(),q:query,offset:append?next||0:0,limit:$('page-size').value}));if(run!==listRun)return;
