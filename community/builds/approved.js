@@ -30,7 +30,7 @@
   actions.append(link('/community/#'+match.id, 'Preview approved gear'),
     link('msbt://community/'+match.id+'?digest='+match.digest, 'Open in MSBT'));
   host.append(el('p',match.build.scope+' · Gear added by '+match.build.addedBy), actions,
-    el('p','On MSBT 2.44.1 and earlier, preview and download the folder or paste the share link in MSBT. Open in MSBT requires a version with website import support. Confirm the import in the app.'));
+    el('p','Open in MSBT requires version 2.45.0 or later. Review the gear, then choose Save folder to My saved items. On earlier versions, download the folder or paste its share link in MSBT.'));
   host.hidden = false;
   const index = await get('/community/builds/cards/index.json');
   const current = row => index[row.build.slug]?.digest === row.digest;

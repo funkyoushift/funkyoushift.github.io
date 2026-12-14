@@ -44,7 +44,7 @@ function addImport(host,id,digest){
   if(!communityFolderContract.ID.test(id)||!/^[a-f0-9]{64}$/.test(digest))return;
   const link=node('a','Open in MSBT');
   link.href='msbt://community/'+id+'?digest='+digest;
-  link.title='Requires website import support. On MSBT 2.44.1 and earlier, use the share link or download the folder.';
+  link.title='Requires MSBT 2.45.0 or later. On earlier versions, use the share link or download the folder.';
   host.append(' ',link);
 }
 const $=id=>document.getElementById(id);
