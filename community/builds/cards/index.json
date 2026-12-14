@@ -1725,7 +1725,7 @@
   ]
  },
  "gamebreak-c4sh": {
-  "digest": "b6aacc76948a23e9f846bc37fc2a4c214649d348d294001d0fd7d68ddb5b5234",
+  "digest": "f1073472051a3cfed634a20f896ec5874ce3bbba3e51a36a84588ccc8ffb4ce5",
   "cards": [
    [
     "28053e777d9758b4b6e96435",
@@ -2134,6 +2134,12 @@
     "enhancement",
     "Disgorging Pumper",
     "Lvl 70"
+   ],
+   [
+    "243b4794a7928b04a776f101",
+    "weapon",
+    "Looming Rainbow Vomit",
+    "Lvl 50"
    ]
   ]
  },
