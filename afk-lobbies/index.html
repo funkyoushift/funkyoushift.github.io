@@ -79,7 +79,9 @@ dialog [hidden]{display:none!important}
 dialog select:disabled{opacity:.72;cursor:default}dialog button:disabled{opacity:.6;cursor:default}
 dialog .note{font-size:13px;color:var(--soft)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.actions .choose{flex:1}
-#result{font-weight:bold;color:var(--aqua);margin:14px 0}#result.problem{color:#ffc18b}
+#result{font-weight:bold;color:var(--aqua);margin:14px 0}
+#codeMeter{font-size:14px;color:var(--aqua);margin:6px 0;overflow-wrap:anywhere}
+#result.problem,#codeMeter.problem{color:#ffc18b}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
 li{padding:4px 9px;background:#1a3348;color:#dbeaf3;border-radius:5px;font-size:13px}
 li b{color:var(--aqua)}
@@ -214,7 +216,9 @@ function allowed(row) {
     const max=row?.limits?.[key];
     if (key==='sdu' || key==='cosmetics') {
       if (max===true) limits[key]=true;
-    } else if (Number.isSafeInteger(max) && max>0 && (key!=='serials' || max<=10)) {
+    } else if (key==='serials' && max==='unlimited') {
+      limits[key]=max;
+    } else if (Number.isSafeInteger(max) && max>0 && (key!=='serials' || max<=2147483647)) {
       limits[key]=key==='uvhm' ? Math.min(7,max) : max;
     }
   }
@@ -373,6 +377,35 @@ function displayDefault(row,key) {
 function skippingLoot() {
   return fields.get('loot')?.valueAsNumber===0;
 }
+const codeBudget=131072, bodyBudget=135168;
+const byteSize=text=>new TextEncoder().encode(text).byteLength;
+const canExpand=cap=>cap==='unlimited' || cap>60;
+function checkCodes() {
+  const field=fields.get('serials');
+  if (!field) return;
+  const meter=byId('codeMeter');
+  meter.hidden=field.disabled;
+  if (field.disabled) return;
+  const cap=current.limits.serials;
+  const quantity=fields.get('loot')?.valueAsNumber;
+  const target=current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
+  const limit=Number.isInteger(quantity) ? quantity : canExpand(cap) ? Infinity : target ?? Infinity;
+  const max=Math.min(cap==='unlimited' ? Infinity : cap,limit);
+  const codes=field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  const bytes=codes.length ? byteSize(JSON.stringify(codes)) : 0;
+  const count=codes.length.toLocaleString()+(Number.isFinite(max)?' / '+max.toLocaleString():'');
+  let error='';
+  if (codes.length>max) error='Your loot selection allows at most '+max.toLocaleString()+' custom item codes.';
+  else if (bytes>codeBudget) error='Remove some codes to fit the 128 KiB limit.';
+  else {
+    const bad=codes.findIndex(code=>code.length>1024 || !/^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code));
+    if (bad>=0) error='Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to 1,024 characters.';
+  }
+  meter.textContent=count+' codes · '+bytes.toLocaleString()+' / '+codeBudget.toLocaleString()+' bytes'+(error?' · '+error:'');
+  meter.classList.toggle('problem',!!error);
+  field.setAttribute('aria-invalid',String(!!error));
+  return {codes,error};
+}
 function updateLoot() {
   const skip=skippingLoot();
   byId('lootHelp').hidden=!skip;
@@ -383,6 +416,7 @@ function updateLoot() {
   hunter.disabled=choice.disabled=!catalog || skip;
   if (skip) byId('choiceLabel').hidden=true;
   else byId('choiceLabel').hidden=!hunter.value;
+  checkCodes();
 }
 function configureSettings(row) {
   fields.clear();
@@ -414,8 +448,9 @@ function configureSettings(row) {
       field.setAttribute('autocapitalize','none');
       field.setAttribute('autocorrect','off');
       field.placeholder='One encoded @U code per line';
-      field.setAttribute('aria-describedby','codeInfo');
-      label.append(' · Default none · Max '+max);
+      field.setAttribute('aria-describedby','codeInfo codeMeter');
+      field.oninput=checkCodes;
+      label.append(' · '+(max==='unlimited' ? 'Unlimited count' : 'Max '+max.toLocaleString()));
     } else {
       field.type='number';
       field.inputMode='numeric';
@@ -431,9 +466,16 @@ function configureSettings(row) {
     }
     label.append(field);
     if (key==='serials') {
-      const info=element('p','Enter no more codes than your loot quantity. Keep the exact case. Each @U code can contain up to 1,024 characters. The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note');
+      const rule=canExpand(max)
+        ? 'Codes count first. Leave loot quantity blank to raise the host target just enough to fit your codes. Enter a quantity to cap the total.'
+        : 'Codes count toward your loot quantity. A blank quantity uses the host target.';
+      const info=element('p',rule+' Keep the exact case of each @U code. Each code allows 1,024 characters and the full list allows 128 KiB including formatting.','note');
       info.id='codeInfo';
-      byId('codes').append(label,info);
+      const meter=element('p');
+      meter.id='codeMeter';
+      meter.setAttribute('role','status');
+      byId('codes').append(label,meter,info,element('p','The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note'));
+      checkCodes();
     } else byId('inputs').append(label);
   }
 }
@@ -463,13 +505,8 @@ function preferences() {
     if (field.disabled || !field.value.trim()) continue;
     if (field.tagName==='SELECT') values[key]=field.value==='true';
     else if (key==='serials') {
-      const codes=field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-      const target=values.loot ?? current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
-      const max=Math.min(current.limits.serials,target ?? Infinity);
-      if (target===0) throw Error('Remove custom codes or choose a positive loot quantity.');
-      if (codes.length>max) throw Error('Your loot selection allows at most '+max+' custom item codes.');
-      const bad=codes.findIndex(code=>code.length>1024 || !/^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code));
-      if (bad>=0) throw Error('Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to 1,024 characters.');
+      const {codes,error}=checkCodes();
+      if (error) throw Error(error);
       values.serials=codes;
     } else values[key]=field.valueAsNumber;
   }
@@ -604,8 +641,9 @@ form.onsubmit=async event=>{
     const digest=await crypto.subtle.digest('SHA-256',input);
     if (pending!==task || !checkAvailability()) return;
     const nameHash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
-    const data=await api('requests',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({...payload,nameHash})});
+    const body=JSON.stringify({...payload,nameHash});
+    if (byteSize(body)>bodyBudget) throw Error('413');
+    const data=await api('requests',{method:'POST',headers:{'Content-Type':'application/json'},body});
     if (pending!==task) return;
     if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
     completed=true;
@@ -622,6 +660,7 @@ form.onsubmit=async event=>{
     retry.hidden=!payload.hunter || !['400','404','409','410','422'].includes(error.message);
     message(!retry.hidden ? 'This build or lobby may have changed. Reload the available builds.' :
       ['400','404','409','410','422'].includes(error.message) ? 'Request rejected. Check your choices and whether the lobby is still active.' :
+      error.message==='413' ? 'Your request exceeds 132 KiB. Remove some item codes and try again.' :
       error.message==='429' ? 'Too many requests. Wait a minute before trying again.' :
       'Could not confirm your request. Check your connection before trying again.',true);
   } finally {

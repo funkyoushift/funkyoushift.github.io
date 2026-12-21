@@ -1,5 +1,7 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+Custom item requests now show a live code count and size alongside the host’s limit. For limits above 60 or unlimited counts, leaving loot quantity blank lets the host expand the target only enough to fit the codes. Entering a quantity keeps that cap, and zero skips loot. The page checks each code, the 128 KiB list budget and the 132 KiB request budget before sending.
+
 Guest controls now show host defaults separately from guest limits, including boosts that start off or have a lower default. Guests can switch off every optional boost, then set only the ones they want. Skipping loot pauses build, item-level and custom-code requests. Joining without a request keeps the usual host settings.
 
 When the host allows it, guests can set a personal UVHM target up to the host’s cap or tier 7, whichever is lower. Zero skips UVHM, blank keeps the host default, and a lower target may leave an existing higher tier unchanged. The progression shortcut also skips adjustable UVHM. Non-UVHM challenges remain shared.
