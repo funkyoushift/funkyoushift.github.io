@@ -1,3 +1,7 @@
+## 2026-12-21 — Live BL4 AFK lobbies
+
+Added a standalone directory at `/afk-lobbies/` linked from the home, BL4 library and Tools pages. It reads public host names, enabled boosts and host-reported loot labels. Listings expire on the supplied deadline. Only the directory requests lobby data. Refreshes slow down on empty results and errors, pause on hidden or idle pages, and switch to manual after the first read with data saver enabled.
+
 ## 2026-11-29 — Borderlands Tools directory
 
 FunkYouSHiFT’s four game tools and two item libraries show a scannable, tappable Buy Me a Coffee link. The support page displays the same code next to the introduction.
