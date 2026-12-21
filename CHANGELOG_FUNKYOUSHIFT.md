@@ -1,5 +1,7 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+When the host allows it, guests can set a personal UVHM target up to the host’s cap or tier 7, whichever is lower. Zero skips UVHM, blank keeps the host default, and a lower target may leave an existing higher tier unchanged. The progression shortcut also skips adjustable UVHM. Non-UVHM challenges remain shared.
+
 Guests can request individual settings with or without a build. Only settings offered for that session are editable. A shortcut skips adjustable progression boosts, and blank fields preserve host defaults. Custom item codes are shared privately with the server and host. The host’s loot label covers the host pool only.
 
 The lobby directory shows each hunter’s fixed build, random selection or lack of a build when a host advertises class details. For eligible random selections, guests can request a build before joining. Choices load only on demand. Requests use a lobby-specific hash of the exact trimmed SHiFT name and expire after five minutes. The browser keeps the form open during directory refreshes and clears the typed name on success or dismissal.

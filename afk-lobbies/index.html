@@ -148,6 +148,7 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
           <button type="button" id="defaults">Reset settings</button>
         </div>
         <div id="inputs" class="inputs"></div>
+        <p class="note" id="uvhmHelp" hidden>Leave UVHM blank for the host’s default or enter 0 to skip it. A lower target may leave your existing higher tier unchanged. Non-UVHM challenges are shared across the lobby.</p>
         <div id="codes"></div>
       </section>
     </fieldset>
@@ -193,7 +194,7 @@ function eligible(row,hunter) {
   const build=row?.builds?.[hunter];
   return build?.mode==='random' && Number.isInteger(build.count) && build.count>0 && row.offers.some(o=>o.id==='loot');
 }
-const progression=['level','spec','sdu','mayhem','vault_levels'];
+const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
 function allowed(row) {
   const limits={};
@@ -201,7 +202,9 @@ function allowed(row) {
     const max=row?.limits?.[key];
     if (key==='sdu' || key==='cosmetics') {
       if (max===true) limits[key]=true;
-    } else if (Number.isSafeInteger(max) && max>0 && (key!=='serials' || max<=10)) limits[key]=max;
+    } else if (Number.isSafeInteger(max) && max>0 && (key!=='serials' || max<=10)) {
+      limits[key]=key==='uvhm' ? Math.min(7,max) : max;
+    }
   }
   return limits;
 }
@@ -354,8 +357,9 @@ function configureSettings(row) {
   const limits=allowed(row);
   byId('settings').hidden=Object.keys(limits).length===0;
   byId('skipProgress').hidden=!progression.some(key=>limits[key]);
+  byId('uvhmHelp').hidden=!limits.uvhm;
   const titles={level:'Character level',spec:'Specialization level',vault_levels:'Vault card level',
-    mayhem:'Mayhem rank',item_level:'Item level',loot:'Loot quantity',serials:'Custom item codes'};
+    mayhem:'Mayhem rank',uvhm:'UVHM tier',item_level:'Item level',loot:'Loot quantity',serials:'Custom item codes'};
   for (const [key,max] of Object.entries(limits)) {
     const label=element('label',titles[key] || labels.get(key));
     const field=element(max===true?'select':key==='serials'?'textarea':'input');
@@ -379,6 +383,7 @@ function configureSettings(row) {
       field.type='number';
       field.inputMode='numeric';
       field.min=key==='item_level'?'1':'0';
+      if (key==='uvhm') field.setAttribute('aria-describedby','uvhmHelp');
       field.max=String(max);
       field.step='1';
       field.placeholder='Host default';
