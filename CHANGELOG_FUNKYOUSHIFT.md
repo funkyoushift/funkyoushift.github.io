@@ -1,5 +1,7 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+When a host accepts custom codes, guests can open a searchable loot catalog, filter or sort by source and review all selected items alongside manually pasted codes. The catalog loads only on demand. Each item links to its sources. Applying a selection fills the guest form and respects the same count, quantity and byte limits. The request still needs a separate send and matching visit.
+
 Custom item requests now show a live code count and size alongside the host’s limit. For limits above 60 or unlimited counts, leaving loot quantity blank lets the host expand the target only enough to fit the codes. Entering a quantity keeps that cap, and zero skips loot. The page checks each code, the 128 KiB list budget and the 132 KiB request budget before sending.
 
 Guest controls now show host defaults separately from guest limits, including boosts that start off or have a lower default. Guests can switch off every optional boost, then set only the ones they want. Skipping loot pauses build, item-level and custom-code requests. Joining without a request keeps the usual host settings.

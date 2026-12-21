@@ -82,6 +82,47 @@ dialog .note{font-size:13px;color:var(--soft)}
 #result{font-weight:bold;color:var(--aqua);margin:14px 0}
 #codeMeter{font-size:14px;color:var(--aqua);margin:6px 0;overflow-wrap:anywhere}
 #result.problem,#codeMeter.problem{color:#ffc18b}
+#browseLoot{width:100%;color:var(--aqua);border-color:#418d87;background:#13373c;min-height:44px}
+#lootCatalog{width:min(830px,96vw);max-width:96vw;padding:clamp(12px,2vw,22px);height:min(800px,96dvh);max-height:96dvh}
+#lootCatalog[open]{display:flex;flex-direction:column;gap:10px}
+#lootCatalog h2,#lootCatalog label,#lootCatalog p{margin:0}
+#lootCatalog button{font-size:14px;min-height:42px}
+.catalogBar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#catalogMode[aria-pressed=true]{background:#174942;border-color:var(--aqua);color:var(--aqua)}
+#catalogTools{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:8px}
+#catalogSummary{color:var(--soft);font-size:14px}
+#catalogRows{overflow:auto;overscroll-behavior:contain;flex:1;min-height:128px;background:#0b1927;border:1px solid var(--line);border-radius:10px}
+.lootRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.lootRow:last-child{border-bottom:none}
+.lootRow.picked{background:#133339}
+.lootRow button{min-width:76px;color:var(--aqua)}
+.lootRow.picked button{color:var(--orange)}
+.lootRow details{font-size:13px;color:var(--soft);margin-top:5px}
+.lootRow summary{cursor:pointer;width:fit-content}
+.lootRow code{display:block;padding:6px 0;user-select:all}
+.lootRefs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:5px}
+#catalogUsage{color:var(--aqua);font-size:14px;font-weight:bold}
+#catalogAlert{color:#ffc18b;font-size:14px}
+#catalogRows>p{padding:20px;text-align:center}
+#catalogPager{justify-content:center;color:var(--soft);font-size:14px}
+#catalogPager button{min-width:42px}
+@media(max-width:610px){
+  #catalogTools{grid-template-columns:1fr 1fr}
+  #catalogTools label:first-child{grid-column:1/-1}
+  #catalogTools label span,#catalogPager button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #catalogTools :is(select,input){margin:0}
+  #catalogPager,#catalogNav{gap:4px}
+  #lootCatalog h2{font-size:19px}
+  #lootCatalog button{padding:7px 9px}
+  #lootCatalog[open]{gap:7px}
+  .lootRow{padding:10px}
+}
+@media(max-width:410px){
+  #catalogNav{display:grid;grid-template-columns:auto 1fr auto}
+  #catalogSummary{font-size:13px}
+  #catalogPage{display:none}
+  #catalogPager[hidden]+#catalogClear{grid-column:3}
+}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
 li{padding:4px 9px;background:#1a3348;color:#dbeaf3;border-radius:5px;font-size:13px}
 li b{color:var(--aqua)}
@@ -171,6 +212,40 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
       <button type="submit" class="choose" id="send">Send request</button>
     </div>
   </form>
+</dialog>
+<dialog id="lootCatalog" aria-labelledby="catalogTitle" aria-describedby="catalogInfo">
+  <div class="catalogBar">
+    <h2 id="catalogTitle">Loot catalog</h2>
+    <button type="button" id="catalogMode" aria-pressed="false">Selected</button>
+  </div>
+  <p class="note" id="catalogInfo">Includes loot from <a href="https://discord.gg/fish4life" target="_blank" rel="noopener noreferrer">The Tacklebox</a>. Review before sending.</p>
+  <div id="catalogTools">
+    <label><span>Search items</span><input id="catalogSearch" type="search" placeholder="Search by name, type or maker" autocomplete="off" spellcheck="false"></label>
+    <label><span>Source</span><select id="catalogSource"></select></label>
+    <label><span>Sort</span><select id="catalogSort">
+      <option value="source">By source</option>
+      <option value="name">By name</option>
+      <option value="type">By type</option>
+      <option value="manufacturer">By maker</option>
+      <option value="level">By level ↓</option>
+    </select></label>
+  </div>
+  <div class="catalogBar" id="catalogNav">
+    <p id="catalogSummary" role="status"></p>
+    <div class="catalogBar" id="catalogPager">
+      <button type="button" id="catalogPrev" aria-label="Previous page">←<span> Previous</span></button>
+      <span id="catalogPage"></span>
+      <button type="button" id="catalogNext" aria-label="Next page"><span>Next </span>→</button>
+    </div>
+    <button type="button" id="catalogClear">Clear filters</button>
+  </div>
+  <div id="catalogRows" tabindex="0" role="region" aria-label="Loot items"></div>
+  <p id="catalogUsage" role="status"></p>
+  <p id="catalogAlert" role="alert" hidden></p>
+  <div class="actions">
+    <button type="button" id="catalogCancel">Cancel</button>
+    <button type="button" id="catalogApply" class="choose">Use codes</button>
+  </div>
 </dialog>
 <script>
 'use strict';
@@ -380,31 +455,54 @@ function skippingLoot() {
 const codeBudget=131072, bodyBudget=135168;
 const byteSize=text=>new TextEncoder().encode(text).byteLength;
 const canExpand=cap=>cap==='unlimited' || cap>60;
-function checkCodes() {
-  const field=fields.get('serials');
-  if (!field) return;
-  const meter=byId('codeMeter');
-  meter.hidden=field.disabled;
-  if (field.disabled) return;
+const validCode=code=>typeof code==='string' && code.length<=1024 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
+function inspectCodes(codes) {
   const cap=current.limits.serials;
   const quantity=fields.get('loot')?.valueAsNumber;
   const target=current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
   const limit=Number.isInteger(quantity) ? quantity : canExpand(cap) ? Infinity : target ?? Infinity;
   const max=Math.min(cap==='unlimited' ? Infinity : cap,limit);
-  const codes=field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const bytes=codes.length ? byteSize(JSON.stringify(codes)) : 0;
   const count=codes.length.toLocaleString()+(Number.isFinite(max)?' / '+max.toLocaleString():'');
   let error='';
   if (codes.length>max) error='Your loot selection allows at most '+max.toLocaleString()+' custom item codes.';
   else if (bytes>codeBudget) error='Remove some codes to fit the 128 KiB limit.';
   else {
-    const bad=codes.findIndex(code=>code.length>1024 || !/^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code));
+    const bad=codes.findIndex(code=>!validCode(code));
     if (bad>=0) error='Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to 1,024 characters.';
   }
-  meter.textContent=count+' codes · '+bytes.toLocaleString()+' / '+codeBudget.toLocaleString()+' bytes'+(error?' · '+error:'');
+  return {codes,error,usage:count+' codes · '+bytes.toLocaleString()+' / '+codeBudget.toLocaleString()+' bytes'};
+}
+function checkCodes() {
+  const field=fields.get('serials');
+  if (!field) return;
+  const meter=byId('codeMeter');
+  meter.hidden=byId('browseLoot').hidden=field.disabled;
+  if (field.disabled) return;
+  const state=inspectCodes(field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean));
+  const {error,usage}=state;
+  meter.textContent=usage+(error?' · '+error:'');
   meter.classList.toggle('problem',!!error);
   field.setAttribute('aria-invalid',String(!!error));
-  return {codes,error};
+  return state;
+}
+async function browseLoot(event) {
+  const field=fields.get('serials'), button=event.currentTarget, title=button.textContent;
+  button.disabled=true;
+  button.textContent='Loading loot catalog…';
+  try {
+    const {browse}=await import('./loot-catalog.js');
+    if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
+    browse({codes:checkCodes().codes,validCode,inspectCodes,element,apply(codes) {
+      field.value=codes.join('\n');
+      checkCodes();
+    }});
+  } catch {
+    if (field.isConnected) message('The catalog is unavailable. Try again or paste your codes manually.',true);
+  } finally {
+    button.disabled=false;
+    button.textContent=title;
+  }
 }
 function updateLoot() {
   const skip=skippingLoot();
@@ -474,7 +572,11 @@ function configureSettings(row) {
       const meter=element('p');
       meter.id='codeMeter';
       meter.setAttribute('role','status');
-      byId('codes').append(label,meter,info,element('p','The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note'));
+      const browse=element('button','Browse loot catalog');
+      browse.type='button';
+      browse.id='browseLoot';
+      browse.onclick=browseLoot;
+      byId('codes').append(browse,element('p','Choosing items only fills this form. Delivery requires a sent request and a matching visit.','note'),label,meter,info,element('p','The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note'));
       checkCodes();
     } else byId('inputs').append(label);
   }
@@ -610,6 +712,7 @@ hunter.onchange=()=>{showChoices();checkAvailability();};
 retry.onclick=loadChoices;
 byId('dismiss').onclick=()=>picker.close();
 picker.onclose=()=>{
+  if (byId('lootCatalog').open) byId('lootCatalog').close();
   pending=current=catalog=null;
   fields.clear();
   byId('codes').replaceChildren();
