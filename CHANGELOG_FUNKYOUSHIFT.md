@@ -1,5 +1,9 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+The guest catalog now starts with Legit listings ordered by votes. Guests can switch to Modded or All listings and filter by source, creator, type, class mod character, rarity, manufacturer, Base Game or DLC, level and check result. Search recognizes MSBT’s class aliases and public item keywords. The export excludes desktop-only custom items and free-form notes.
+
+Open an item to see its original GZO or Tacklebox card. Where no card is available, the picker can show a labeled MSBT calculation and a separate Lootlemon image. Calculations are unverified in game. Card images and calculations load only when requested.
+
 When a host accepts custom codes, guests can open a searchable loot catalog, filter or sort by source and review all selected items alongside manually pasted codes. The catalog loads only on demand. Each item links to its sources. Applying a selection fills the guest form and respects the same count, quantity and byte limits. The request still needs a separate send and matching visit.
 
 Custom item requests now show a live code count and size alongside the host’s limit. For limits above 60 or unlimited counts, leaving loot quantity blank lets the host expand the target only enough to fit the codes. Entering a quantity keeps that cap, and zero skips loot. The page checks each code, the 128 KiB list budget and the 132 KiB request budget before sending.

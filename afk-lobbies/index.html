@@ -89,7 +89,32 @@ dialog .note{font-size:13px;color:var(--soft)}
 #lootCatalog button{font-size:14px;min-height:42px}
 .catalogBar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #catalogMode[aria-pressed=true]{background:#174942;border-color:var(--aqua);color:var(--aqua)}
-#catalogTools{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:8px}
+#catalogTools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end}
+#catalogFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:12px;padding:6px;flex:1;min-height:180px;overflow:auto;overscroll-behavior:contain}
+#catalogFilters label{min-width:0}
+#catalogToggle[aria-expanded=true]{background:#174942;border-color:var(--aqua)}
+#catalogToggle{min-height:44px!important;color:var(--aqua)}
+#catalogCard{width:min(680px,96vw);max-width:96vw;overflow-wrap:anywhere}
+#catalogCard[open]{display:flex;flex-direction:column}
+#cardBody{overflow:auto;overscroll-behavior:contain;min-height:110px}
+#catalogCard h2{font-size:21px;max-height:20dvh;overflow:auto;flex-shrink:0}
+#catalogCard img{display:block;max-width:100%;max-height:60dvh;object-fit:contain;margin:0 auto 10px}
+#catalogCard .actions{margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+#catalogCard code{display:block;user-select:all;color:var(--soft)}
+#catalogCard .calculated{padding:14px;border:1px solid #39737a;border-radius:10px;background:#071a2a;margin-bottom:12px}
+#catalogCard .calculated h3{font-size:20px;margin:4px 0 8px}
+#catalogCard .calculated h4{margin:10px 0 4px;border-top:1px solid #274e61;padding-top:6px;color:var(--orange)}
+#catalogCard .calculated p{margin-bottom:4px}
+#catalogCard summary{cursor:pointer;margin-bottom:12px;color:var(--aqua)}
+#catalogCard .lootRefs{margin-bottom:12px}
+#catalogCard dl{display:grid;grid-template-columns:auto 1fr;font-size:14px;gap:5px 12px}
+#catalogCard dt{color:var(--soft)}
+#catalogCard dd{margin:0}
+#lootCatalog .itemTitle{display:block;color:var(--ink);text-align:left;font-size:16px;line-height:1.35;min-width:0;padding:0;min-height:0;background:none;border:0;overflow-wrap:anywhere}
+#lootCatalog .itemTitle:hover{color:var(--aqua);text-decoration:underline}
+.lootRow:has(.itemTitle){cursor:pointer}
+.lootRow:has(.itemTitle):hover{background:#113044}
+.lootRow .itemHint{display:block;font-size:13px;color:var(--aqua);margin:2px 0 4px}
 #catalogSummary{color:var(--soft);font-size:14px}
 #catalogRows{overflow:auto;overscroll-behavior:contain;flex:1;min-height:128px;background:#0b1927;border:1px solid var(--line);border-radius:10px}
 .lootRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -106,8 +131,8 @@ dialog .note{font-size:13px;color:var(--soft)}
 #catalogRows>p{padding:20px;text-align:center}
 #catalogPager{justify-content:center;color:var(--soft);font-size:14px}
 #catalogPager button{min-width:42px}
-@media(max-width:610px){
-  #catalogTools{grid-template-columns:1fr 1fr}
+@media(max-width:720px){
+  #catalogTools,#catalogFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
   #catalogTools label:first-child{grid-column:1/-1}
   #catalogTools label span,#catalogPager button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #catalogTools :is(select,input){margin:0}
@@ -220,15 +245,22 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   </div>
   <p class="note" id="catalogInfo">Includes loot from <a href="https://discord.gg/fish4life" target="_blank" rel="noopener noreferrer">The Tacklebox</a>. Review before sending.</p>
   <div id="catalogTools">
-    <label><span>Search items</span><input id="catalogSearch" type="search" placeholder="Search by name, type or maker" autocomplete="off" spellcheck="false"></label>
+    <label><span>Search items</span><input id="catalogSearch" type="search" placeholder="Name, type, creator, code…" autocomplete="off" spellcheck="false"></label>
     <label><span>Source</span><select id="catalogSource"></select></label>
+    <label><span>Listing</span><select id="catalogListing">
+      <option value="">All listings</option>
+      <option value="Legit">Legit</option>
+      <option value="Modded">Modded</option>
+    </select></label>
     <label><span>Sort</span><select id="catalogSort">
+      <option value="votes">By votes</option>
       <option value="source">By source</option>
       <option value="name">By name</option>
       <option value="type">By type</option>
       <option value="manufacturer">By maker</option>
       <option value="level">By level ↓</option>
     </select></label>
+    <button type="button" id="catalogToggle" aria-expanded="false" aria-controls="catalogFilters">Filters</button>
   </div>
   <div class="catalogBar" id="catalogNav">
     <p id="catalogSummary" role="status"></p>
@@ -239,12 +271,22 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
     </div>
     <button type="button" id="catalogClear">Clear filters</button>
   </div>
+  <div id="catalogFilters" hidden></div>
   <div id="catalogRows" tabindex="0" role="region" aria-label="Loot items"></div>
   <p id="catalogUsage" role="status"></p>
   <p id="catalogAlert" role="alert" hidden></p>
   <div class="actions">
     <button type="button" id="catalogCancel">Cancel</button>
     <button type="button" id="catalogApply" class="choose">Use codes</button>
+  </div>
+</dialog>
+<dialog id="catalogCard" aria-labelledby="cardTitle">
+  <small id="cardSource">Item details</small>
+  <h2 id="cardTitle"></h2>
+  <div id="cardBody"></div>
+  <div class="actions">
+    <button type="button" id="cardBack" autofocus>Back</button>
+    <button type="button" id="cardPick" class="choose">Add</button>
   </div>
 </dialog>
 <script>
