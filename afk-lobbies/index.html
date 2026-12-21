@@ -44,6 +44,23 @@ bdi{white-space:pre-wrap;user-select:all}
 .kind{color:var(--tone,var(--aqua));font-size:14px;font-weight:700}
 .build{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px solid #986137;border-radius:8px;background:linear-gradient(110deg,#472b1c,#2d2422);color:#ffe5bc;font-size:17px;font-weight:800;line-height:1.25}
 .build::before{content:"⚄";font:28px/1 system-ui,sans-serif;color:var(--orange);transform:rotate(-12deg)}
+.classes{margin:16px 0 0}
+.classes dl{margin:7px 0;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px}
+.classes dt,.classes dd{padding:6px 0;border-top:1px solid var(--line)}
+.classes dt{font-weight:bold;padding-right:12px}.classes dd{margin:0;text-align:right;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.random{color:var(--orange)}.absent{color:var(--soft)}
+.choose{background:var(--orange);color:#191e23;border:0;font-size:16px;font-weight:bold;min-height:44px}
+.classes button{width:100%;margin-top:6px}.choose:hover{background:#ffcd91}
+dialog{width:min(510px,94vw);max-width:94vw;max-height:92vh;background:#102132;border:1px solid #396071;border-radius:14px;color:var(--ink);padding:clamp(14px,4vw,25px)}
+dialog::backdrop{background:#03080ed9}
+dialog h2{margin:5px 0 9px;font-size:24px}
+dialog p{font-size:15px;margin-bottom:10px;overflow-wrap:anywhere}
+dialog label{display:block;font-size:14px;font-weight:bold;margin:13px 0}
+dialog select,dialog input{display:block;width:100%;min-width:0;color:var(--ink);background:#08131e;border:1px solid #577080;border-radius:7px;padding:11px 10px;font:16px Arial,sans-serif;min-height:44px;margin-top:4px}
+dialog select:disabled{opacity:.72;cursor:default}dialog button:disabled{opacity:.6;cursor:default}
+dialog .note{font-size:13px;color:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.actions .choose{flex:1}
+#result{font-weight:bold;color:var(--aqua);margin:14px 0}#result.problem{color:#ffc18b}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
 li{padding:4px 9px;background:#1a3348;color:#dbeaf3;border-radius:5px;font-size:13px}
 li b{color:var(--aqua)}
@@ -96,6 +113,28 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   <a href="/borderlands-resources.html#featured-tools">Borderlands 4 tools ↗</a>
 </footer>
 </main>
+<dialog id="picker" aria-labelledby="pickTitle" aria-describedby="pickInfo">
+  <small>Build request · MSBT</small>
+  <h2 id="pickTitle">Choose my build</h2>
+  <p>Host <strong><bdi id="pickHost"></bdi></strong></p>
+  <form id="requestForm" autocomplete="off">
+    <div id="pickFields">
+      <p id="pickInfo">Send your request <strong>before joining</strong>. It applies to your next matching visit to this lobby within five minutes. Without a match, the host’s usual build applies.</p>
+      <label>Vault Hunter<select required id="hunter"></select></label>
+      <label>Build<select required id="buildChoice"></select></label>
+      <label>Your exact SHiFT display name
+        <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp">
+      </label>
+      <p class="note" id="nameHelp">Match capitalization exactly. Names are unverified. This page sends a lobby-specific hash of your name and your build choice. Your typed name stays in this browser.</p>
+    </div>
+    <p role="status" id="result"></p>
+    <div class="actions">
+      <button type="button" id="dismiss">Close</button>
+      <button type="button" id="retry" hidden>Reload builds</button>
+      <button type="submit" class="choose" id="send">Request build</button>
+    </div>
+  </form>
+</dialog>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -125,6 +164,28 @@ function typeOf(row) {
   if (!row.offers.some(o=>o.id==='loot')) return 'none';
   return row.lootSource==='host' && types.has(row.lootType) && row.lootType!=='none' ? row.lootType : 'unverified';
 }
+const hunters=['Amon','C4SH','Harlowe','Loveless','Rafa','Vex'];
+function eligible(row,hunter) {
+  const build=row?.builds?.[hunter];
+  return build?.mode==='random' && Number.isInteger(build.count) && build.count>0;
+}
+function buildPanel(row) {
+  const panel=element('div',null,'classes'), classes=element('dl');
+  panel.append(element('small','Builds by class'),classes);
+  for (const hunter of hunters) {
+    const build=row.builds[hunter];
+    const fixed=build?.mode==='fixed', random=build?.mode==='random';
+    const label=random ? 'Random per visit' : fixed ? build.label || 'Fixed build' : 'No build';
+    classes.append(element('dt',hunter),element('dd',label,random?'random':fixed?'':'absent'));
+  }
+  if (typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId) && hunters.some(hunter=>eligible(row,hunter))) {
+    const button=element('button','Choose my build','choose');
+    button.type='button';
+    button.onclick=()=>openPicker(row);
+    panel.append(button);
+  }
+  return panel;
+}
 function card(row) {
   const box=element('article');
   const [title,color]=types.get(typeOf(row));
@@ -151,12 +212,14 @@ function card(row) {
   }
   if (!offers.children.length) offers.append(element('li','No guest boosts advertised'));
   box.append(offers);
+  if (ids.has('loot') && row.builds && typeof row.builds==='object' && !Array.isArray(row.builds)) box.append(buildPanel(row));
   return box;
 }
 function render() {
   clearTimeout(expiryTimer);
   const now=Date.now();
   rows=rows.filter(row=>row.expiresAt>now);
+  if (picker.open && !completed) checkAvailability();
   const shown=rows.filter(row=>filter.value==='all'||typeOf(row)===filter.value);
   byId('count').textContent=received ? (filter.value==='all' ? rows.length : shown.length+' of '+rows.length)+' '+(rows.length===1?'lobby':'lobbies') : '';
   list.replaceChildren(...shown.map(card));
@@ -239,6 +302,138 @@ async function refresh() {
     schedule();
   }
 }
+// Keep the open form and its selections independent of background card refreshes.
+const picker=byId('picker'), form=byId('requestForm'), hunter=byId('hunter');
+const choice=byId('buildChoice'), guest=byId('guestName'), send=byId('send');
+const retry=byId('retry'), result=byId('result');
+let current, catalog, pending, completed;
+function message(text,problem=false) {
+  result.classList.toggle('problem',problem);
+  result.textContent=text;
+}
+function available() {
+  return rows.find(r=>r.lobbyId===current.lobbyId && r.hostName===current.hostName &&
+    r.expiresAt>Date.now() && typeOf(r)!=='none');
+}
+function checkAvailability() {
+  const row=available();
+  const paused=offline || !row || !hunters.some(h=>eligible(row,h)) ||
+    (hunter.value && !eligible(row,hunter.value));
+  if (paused) {
+    send.disabled=true;
+    message(offline ? 'Directory offline. Your choices are still here. Wait for the connection to return.' :
+      'This lobby or build is no longer available. Close this window and choose an active listing.',true);
+  } else if (send.disabled && !pending && catalog && choice.value) {
+    send.disabled=false;
+    message('');
+  }
+  return !paused;
+}
+function showChoices() {
+  choice.replaceChildren();
+  for (const item of catalog.get(hunter.value) || []) choice.add(new Option(item.label,item.id));
+}
+async function api(path,options={}) {
+  const response=await fetch(new URL(path,endpoint),{credentials:'omit',cache:'no-store',
+    redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000),...options});
+  if (!response.ok) throw Error(String(response.status));
+  const data=await response.json();
+  if (!data.ok) throw Error('Unavailable');
+  return data;
+}
+async function loadChoices() {
+  const task=pending={};
+  catalog=null;
+  retry.hidden=true;
+  hunter.disabled=choice.disabled=send.disabled=true;
+  hunter.replaceChildren();choice.replaceChildren();
+  message('Loading available builds…');
+  try {
+    const data=await api('builds?lobby='+current.lobbyId);
+    if (pending!==task) return;
+    const choices=new Map();
+    for (const key of hunters) {
+      const items=data.builds?.[key];
+      if (!eligible(current,key) || !Array.isArray(items)) continue;
+      const valid=items.filter(b=>typeof b?.id==='string' && b.id && typeof b.label==='string' && b.label.trim());
+      if (valid.length) choices.set(key,valid);
+    }
+    if (!choices.size) throw Error('404');
+    catalog=choices;
+    for (const key of choices.keys()) hunter.add(new Option(key,key));
+    showChoices();
+    hunter.disabled=choice.disabled=false;
+    message('');
+    if (checkAvailability()) send.disabled=false;
+  } catch (error) {
+    if (pending!==task) return;
+    retry.hidden=false;
+    message(['404','410'].includes(error.message) ? 'No builds are available for this session.' :
+      'Could not load the build list. Check your connection and try again.',true);
+  } finally {
+    if (pending===task) pending=null;
+  }
+}
+function openPicker(row) {
+  current=row;
+  completed=false;
+  byId('pickHost').textContent=row.hostName;
+  byId('pickFields').hidden=send.hidden=false;
+  picker.showModal();
+  loadChoices();
+}
+hunter.onchange=()=>{showChoices();checkAvailability();};
+retry.onclick=loadChoices;
+byId('dismiss').onclick=()=>picker.close();
+picker.onclose=()=>{
+  pending=current=catalog=null;
+  guest.value='';
+  guest.readOnly=false;
+  guest.setCustomValidity('');
+};
+guest.oninput=()=>guest.setCustomValidity('');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if (pending || completed || send.disabled || !checkAvailability()) return;
+  const name=guest.value.trim();
+  if (!name) {
+    guest.setCustomValidity('Enter your exact SHiFT display name.');
+    guest.reportValidity();
+    return;
+  }
+  const task=pending={}, lobbyId=current.lobbyId;
+  send.disabled=hunter.disabled=choice.disabled=guest.readOnly=true;
+  message('Sending your build request…');
+  try {
+    const input=new TextEncoder().encode(lobbyId+'\n'+name);
+    const digest=await crypto.subtle.digest('SHA-256',input);
+    if (pending!==task || !checkAvailability()) return;
+    const nameHash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+    const data=await api('requests',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({lobbyId,nameHash,hunter:hunter.value,buildId:choice.value})});
+    if (pending!==task) return;
+    if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
+    completed=true;
+    guest.value='';
+    byId('pickFields').hidden=send.hidden=true;
+    const time=new Date(data.expiresAt).toLocaleTimeString();
+    message('Request received for '+hunter.value+' · '+choice.selectedOptions[0].textContent+
+      '. Join this lobby before '+time+' with the matching name and class. Otherwise the host’s default applies.');
+    byId('dismiss').focus();
+  } catch (error) {
+    if (pending!==task) return;
+    retry.hidden=!['400','404','409','410','422'].includes(error.message);
+    message(!retry.hidden ? 'This build or lobby may have changed. Reload the available builds.' :
+      error.message==='429' ? 'Too many requests. Wait a minute before trying again.' :
+      'Could not confirm your request. Check your connection before trying again.',true);
+  } finally {
+    if (pending===task) {
+      pending=null;
+      guest.readOnly=hunter.disabled=choice.disabled=false;
+      send.disabled=completed || !available() || !eligible(available(),hunter.value);
+    }
+  }
+};
 filter.onchange=render;
 function activity() {
   const wasIdle=Date.now()-lastActivity>=idleLimit;
