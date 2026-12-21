@@ -1,5 +1,7 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+Guests can request individual settings with or without a build. Only settings offered for that session are editable. A shortcut skips adjustable progression boosts, and blank fields preserve host defaults. Custom item codes are shared privately with the server and host. The host’s loot label covers the host pool only.
+
 The lobby directory shows each hunter’s fixed build, random selection or lack of a build when a host advertises class details. For eligible random selections, guests can request a build before joining. Choices load only on demand. Requests use a lobby-specific hash of the exact trimmed SHiFT name and expire after five minutes. The browser keeps the form open during directory refreshes and clears the typed name on success or dismissal.
 
 Lobby cards now highlight full random builds on every visit or random builds for select classes when the host offers loot. Loot amounts are labeled as per-visit targets because guaranteed builds can exceed the target. These labels use the existing directory response and add no requests.
