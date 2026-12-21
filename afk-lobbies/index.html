@@ -67,6 +67,13 @@ dialog fieldset{border:0;min-width:0;padding:0;margin:0}
 .inputs label{margin:0;display:flex;flex-direction:column}
 .inputs input,.inputs select{margin-top:auto}
 .inputs span{display:block;color:var(--soft);font-weight:normal;font-size:13px;padding:3px 0 5px}
+.inputs .preset{display:flex;flex-wrap:wrap;gap:0 10px}
+.preset b{font-weight:600;color:var(--aqua)}
+.inputs label:has(:disabled),#codes:has(:disabled),#buildFields:has(:disabled){opacity:.65}
+.defaultLabel{margin:15px 0 0;color:var(--soft)}
+article .defaultLabel+ul{margin-top:6px;padding-top:0;border-top:none}
+.defaultNote{font-size:14px;color:var(--aqua);margin-top:10px}
+#lootHelp{color:#ffd197}
 .quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{font-size:14px;padding:9px;color:var(--aqua)}
 dialog [hidden]{display:none!important}
 dialog select:disabled{opacity:.72;cursor:default}dialog button:disabled{opacity:.6;cursor:default}
@@ -142,12 +149,15 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
       </div>
       <section id="settings" hidden>
         <h3>Customize this visit</h3>
-        <p class="note">Leave fields blank for host defaults. Use 0 to skip a boost or loot. Item level starts at 1. Locked host boosts still apply.</p>
+        <p class="note">Join normally for host defaults. To customize, leave unchanged fields blank or choose any value up to the guest maximum, even if the default is off. Use 0 to skip a boost or loot. Locked host settings still apply.</p>
         <div class="quick">
-          <button type="button" id="skipProgress">Skip offered progression boosts</button>
-          <button type="button" id="defaults">Reset settings</button>
+          <button type="button" id="skipAll">Skip all optional boosts</button>
+          <button type="button" id="skipProgress">Skip progression boosts</button>
+          <button type="button" id="defaults">Reset to host defaults</button>
         </div>
+        <p id="shortcutInfo" class="note" role="status"></p>
         <div id="inputs" class="inputs"></div>
+        <p class="note" id="lootHelp" hidden>Loot skipped. This visit will not request a build, item level or custom items. Clear the loot quantity to use the host’s target or enter a positive quantity to enable them.</p>
         <p class="note" id="uvhmHelp" hidden>Leave UVHM blank for the host’s default or enter 0 to skip it. A lower target may leave your existing higher tier unchanged. Non-UVHM challenges are shared across the lobby.</p>
         <div id="codes"></div>
       </section>
@@ -198,7 +208,9 @@ const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
 function allowed(row) {
   const limits={};
+  const pool=row?.offers?.some(o=>o.id==='loot');
   for (const key of settingsKeys) {
+    if (!pool && ['loot','item_level','serials'].includes(key)) continue;
     const max=row?.limits?.[key];
     if (key==='sdu' || key==='cosmetics') {
       if (max===true) limits[key]=true;
@@ -244,10 +256,12 @@ function card(row) {
     if (Number.isSafeInteger(value)) item.append(element('b',' '+value.toLocaleString()));
     offers.append(item);
   }
-  if (!offers.children.length) offers.append(element('li','No guest boosts advertised'));
-  box.append(offers);
-  if (ids.has('loot') && row.builds && typeof row.builds==='object' && !Array.isArray(row.builds)) box.append(buildPanel(row));
   const customizable=Object.keys(allowed(row)).length>0;
+  if (!offers.children.length) offers.append(element('li',customizable ? 'No boosts by default' : 'No guest boosts advertised'));
+  if (customizable) box.append(element('small','Host defaults','defaultLabel'));
+  box.append(offers);
+  if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
+  if (ids.has('loot') && row.builds && typeof row.builds==='object' && !Array.isArray(row.builds)) box.append(buildPanel(row));
   const builds=hunters.some(key=>eligible(row,key));
   if (typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId) && (customizable || builds)) {
     const button=element('button',customizable ? (builds ? 'Choose build & settings' : 'Customize my visit') : 'Choose my build','choose');
@@ -350,13 +364,36 @@ const choice=byId('buildChoice'), guest=byId('guestName'), send=byId('send');
 const retry=byId('retry'), result=byId('result');
 let current, catalog, pending, completed;
 const fields=new Map();
+function displayDefault(row,key) {
+  const offer=row.offers.find(o=>o.id===key);
+  if (key==='item_level') return 'Host item levels';
+  if (!offer) return 'Default off';
+  return Number.isSafeInteger(offer.value) ? 'Default '+offer.value.toLocaleString() : 'Default on';
+}
+function skippingLoot() {
+  return fields.get('loot')?.valueAsNumber===0;
+}
+function updateLoot() {
+  const skip=skippingLoot();
+  byId('lootHelp').hidden=!skip;
+  for (const key of ['item_level','serials']) {
+    const field=fields.get(key);
+    if (field) field.disabled=skip;
+  }
+  hunter.disabled=choice.disabled=!catalog || skip;
+  if (skip) byId('choiceLabel').hidden=true;
+  else byId('choiceLabel').hidden=!hunter.value;
+}
 function configureSettings(row) {
   fields.clear();
+  byId('shortcutInfo').textContent='';
+  byId('lootHelp').hidden=true;
   byId('inputs').replaceChildren();
   byId('codes').replaceChildren();
   const limits=allowed(row);
   byId('settings').hidden=Object.keys(limits).length===0;
   byId('skipProgress').hidden=!progression.some(key=>limits[key]);
+  byId('skipAll').hidden=!Object.keys(limits).some(key=>key!=='item_level' && key!=='serials');
   byId('uvhmHelp').hidden=!limits.uvhm;
   const titles={level:'Character level',spec:'Specialization level',vault_levels:'Vault card level',
     mayhem:'Mayhem rank',uvhm:'UVHM tier',item_level:'Item level',loot:'Loot quantity',serials:'Custom item codes'};
@@ -367,7 +404,7 @@ function configureSettings(row) {
     field.autocomplete='off';
     fields.set(key,field);
     if (max===true) {
-      label.append(element('span','Host allows on or off'));
+      label.append(element('span',displayDefault(row,key)+' · On or off'));
       field.add(new Option('Host default',''));
       field.add(new Option('On','true'));
       field.add(new Option('Skip','false'));
@@ -378,7 +415,7 @@ function configureSettings(row) {
       field.setAttribute('autocorrect','off');
       field.placeholder='One encoded @U code per line';
       field.setAttribute('aria-describedby','codeInfo');
-      label.append(' · Max '+max);
+      label.append(' · Default none · Max '+max);
     } else {
       field.type='number';
       field.inputMode='numeric';
@@ -387,35 +424,47 @@ function configureSettings(row) {
       field.max=String(max);
       field.step='1';
       field.placeholder='Host default';
-      label.append(element('span','Max '+max.toLocaleString()));
+      const preset=element('span',null,'preset');
+      preset.append(displayDefault(row,key),element('b','Max '+max.toLocaleString()));
+      label.append(preset);
+      if (key==='loot') field.oninput=updateLoot;
     }
     label.append(field);
     if (key==='serials') {
-      const info=element('p','Keep the exact case. Each @U code can contain up to 1,024 characters. The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note');
+      const info=element('p','Enter no more codes than your loot quantity. Keep the exact case. Each @U code can contain up to 1,024 characters. The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note');
       info.id='codeInfo';
       byId('codes').append(label,info);
     } else byId('inputs').append(label);
   }
 }
-byId('defaults').onclick=()=>{
-  for (const field of fields.values()) field.value='';
-  message('Custom settings reset to host defaults.');
-};
+function preset(skip) {
+  for (const [key,field] of fields) {
+    field.value=!skip || key==='item_level' || key==='serials' ? '' : field.tagName==='SELECT' ? 'false' : '0';
+  }
+  hunter.value='';
+  showChoices();
+  updateLoot();
+  byId('shortcutInfo').textContent=skip ? 'Optional boosts are off. Set just the ones you want. Locked settings still apply.' :
+    'Using host defaults. You can close this window and join normally.';
+  message('');
+}
+byId('defaults').onclick=()=>preset(false);
+byId('skipAll').onclick=()=>preset(true);
 byId('skipProgress').onclick=()=>{
   for (const key of progression) {
     const field=fields.get(key);
     if (field) field.value=key==='sdu'?'false':'0';
   }
-  message('Skipping customizable progression boosts. Locked host boosts still apply.');
+  byId('shortcutInfo').textContent='Skipping customizable progression boosts. Other settings are unchanged.';
 };
 function preferences() {
   const values={};
   for (const [key,field] of fields) {
-    if (!field.value.trim()) continue;
+    if (field.disabled || !field.value.trim()) continue;
     if (field.tagName==='SELECT') values[key]=field.value==='true';
     else if (key==='serials') {
       const codes=field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-      const target=values.loot ?? current.limits.loot ?? current.offers.find(o=>o.id==='loot')?.value;
+      const target=values.loot ?? current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
       const max=Math.min(current.limits.serials,target ?? Infinity);
       if (target===0) throw Error('Remove custom codes or choose a positive loot quantity.');
       if (codes.length>max) throw Error('Your loot selection allows at most '+max+' custom item codes.');
@@ -423,9 +472,6 @@ function preferences() {
       if (bad>=0) throw Error('Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to 1,024 characters.');
       values.serials=codes;
     } else values[key]=field.valueAsNumber;
-  }
-  if (values.loot===0 && (hunter.value || values.item_level!=null)) {
-    throw Error('To skip loot, clear the item level and keep the host’s default build.');
   }
   if (!hunter.value && !Object.keys(values).length) throw Error('Choose a build or change at least one setting. For all defaults, just join the lobby.');
   return values;
@@ -441,7 +487,7 @@ function checkAvailability() {
   const row=available();
   const paused=offline || !row || JSON.stringify(allowed(row))!==JSON.stringify(allowed(current)) ||
     (!fields.size && !hunters.some(h=>eligible(row,h))) ||
-    (hunter.value && !eligible(row,hunter.value));
+    (!skippingLoot() && hunter.value && !eligible(row,hunter.value));
   if (paused) {
     send.disabled=true;
     message(offline ? 'Directory offline. Your choices are still here. Wait for the connection to return.' :
@@ -488,7 +534,7 @@ async function loadChoices() {
     if (fields.size) hunter.add(new Option('Host default · no build request',''));
     for (const key of choices.keys()) hunter.add(new Option(key,key));
     showChoices();
-    hunter.disabled=choice.disabled=false;
+    updateLoot();
     message('');
     if (checkAvailability()) send.disabled=false;
   } catch (error) {
@@ -505,6 +551,7 @@ async function loadChoices() {
 function openPicker(row) {
   current=row;
   completed=false;
+  catalog=null;
   configureSettings(row);
   const hasBuilds=hunters.some(key=>eligible(row,key));
   byId('pickTitle').textContent=fields.size ? 'Customize my visit' : 'Choose my build';
@@ -548,7 +595,7 @@ form.onsubmit=async event=>{
   try {prefs=preferences();} catch(error) {message(error.message,true);return;}
   const task=pending={}, lobbyId=current.lobbyId;
   const payload={lobbyId};
-  if (hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
+  if (!skippingLoot() && hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
   if (Object.keys(prefs).length) payload.preferences=prefs;
   send.disabled=byId('pickFields').disabled=retry.disabled=true;
   message('Sending your request…');
