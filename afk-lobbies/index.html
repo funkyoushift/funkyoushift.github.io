@@ -533,7 +533,7 @@ async function browseLoot(event) {
   button.disabled=true;
   button.textContent='Loading loot catalog…';
   try {
-    const {browse}=await import('./loot-catalog.js');
+    const {browse}=await import('./loot-catalog.js?v=2dad333');
     if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
     browse({codes:checkCodes().codes,validCode,inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');
