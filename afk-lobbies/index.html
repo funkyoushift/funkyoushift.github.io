@@ -42,6 +42,8 @@ article{border-top:3px solid var(--tone,var(--aqua))}
 h2{font-size:21px;line-height:1.35;overflow-wrap:anywhere;margin:5px 0 13px}
 bdi{white-space:pre-wrap;user-select:all}
 .kind{color:var(--tone,var(--aqua));font-size:14px;font-weight:700}
+.build{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px solid #986137;border-radius:8px;background:linear-gradient(110deg,#472b1c,#2d2422);color:#ffe5bc;font-size:17px;font-weight:800;line-height:1.25}
+.build::before{content:"⚄";font:28px/1 system-ui,sans-serif;color:var(--orange);transform:rotate(-12deg)}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
 li{padding:4px 9px;background:#1a3348;color:#dbeaf3;border-radius:5px;font-size:13px}
 li b{color:var(--aqua)}
@@ -130,8 +132,19 @@ function card(row) {
   const host=element('h2');
   host.append(element('bdi',row.hostName));
   box.append(element('small','SHiFT host'),host,element('p',title+' · Host-reported','kind'));
+  const ids=new Set(row.offers.map(offer=>offer.id));
+  if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
+    box.append(element('p',ids.has('random_build') ? 'Full random build every visit' : 'Random builds for select classes','build'));
+  }
   const offers=element('ul');
   for (const {id,value} of row.offers) {
+    if (id==='random_build' || id==='random_build_some') continue;
+    if (id==='loot' && Number.isSafeInteger(value) && value>0) {
+      const target=element('li','Loot target · ');
+      target.append(element('b',value.toLocaleString()),value===1?' item':' items');
+      offers.append(target);
+      continue;
+    }
     const item=element('li',labels.get(id) || 'Other boost');
     if (Number.isSafeInteger(value)) item.append(element('b',' '+value.toLocaleString()));
     offers.append(item);

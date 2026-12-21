@@ -1,5 +1,7 @@
 ## 2026-12-21 — Live BL4 AFK lobbies
 
+Lobby cards now highlight full random builds on every visit or random builds for select classes when the host offers loot. Loot amounts are labeled as per-visit targets because guaranteed builds can exceed the target. These labels use the existing directory response and add no requests.
+
 Added a standalone directory at `/afk-lobbies/` linked from the home, BL4 library and Tools pages. It reads public host names, enabled boosts and host-reported loot labels. Listings expire on the supplied deadline. Only the directory requests lobby data. Refreshes slow down on empty results and errors, pause on hidden or idle pages, and switch to manual after the first read with data saver enabled.
 
 ## 2026-11-29 — Borderlands Tools directory
