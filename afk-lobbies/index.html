@@ -493,11 +493,23 @@ function schedule() {
   if (document.hidden || inFlight) return;
   const idleAt=lastActivity+idleLimit;
   const hint=byId('hint');
-  if (Date.now()>=idleAt || (saveData() && lastRead)) {
+  const now=Date.now();
+  if ((now>=idleAt && !rows.length) || (saveData() && lastRead)) {
     hint.textContent=saveData() ? 'Data saver is on. Use Refresh for the latest listings.' : 'Updates paused after five minutes of inactivity. Use Refresh to resume.';
     return;
   }
-  const delay=nextRead-Date.now();
+  // Keep a visible directory current without polling an unattended tab at
+  // the active rate. Check before the earliest lease ends, at most once
+  // per normal polling interval. Only a server reply can extend a lease.
+  if (now>=idleAt) {
+    const firstExpiry=rows.reduce((t,row)=>Math.min(t,row.expiresAt),Infinity);
+    const due=Math.max(nextRead,firstExpiry-20000);
+    if (due<=now) return refresh();
+    hint.textContent='Checking for renewals before listings expire.';
+    timer=setTimeout(schedule,due-now);
+    return;
+  }
+  const delay=nextRead-now;
   if (delay<=0) return refresh();
   hint.textContent=offline ? 'Automatic retries slow down while the directory is unavailable.' :
     rows.length ? 'Checks for updates every 45 seconds.' : 'Checks for hosts every 90 seconds.';
@@ -895,12 +907,17 @@ function pause() {
   inFlight=null;
   refreshButton.disabled=false;
 }
+function resume() {
+  lastActivity=Date.now();
+  render();
+  schedule();
+}
 document.addEventListener('visibilitychange',()=>{
   if (document.hidden) pause();
-  else {render();schedule();}
+  else resume();
 });
 window.addEventListener('pagehide',pause);
-window.addEventListener('pageshow',event=>{if(event.persisted){render();schedule();}});
+window.addEventListener('pageshow',event=>{if(event.persisted)resume();});
 navigator.connection?.addEventListener('change',schedule);
 render();
 schedule();
