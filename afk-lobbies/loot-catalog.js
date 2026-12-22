@@ -64,7 +64,7 @@ function indexItem(item,refs) {
     .filter(Boolean).join(' ').toLowerCase();
   return {name,serial:item.serial,refs,source:refs[0].name,type,manufacturer,level,category,creator,rarity,
     packs,dlc,checked,listing,hero,classMod,typeKey:typeAliases.get(lowerType) || lowerType,
-    votes:Number.isFinite(item.votes) ? item.votes : 0,card:item.card,text,simple:compact(text)};
+    votes:Number.isFinite(item.votes) ? item.votes : 0,card:item.card,gzoCard:item.gzoCard,tackleboxCard:item.tackleboxCard,text,simple:compact(text)};
 }
 function hasDlc(item,wanted) {
   if (wanted==='Base Game') return !item.dlc || item.dlc==='Base Game';
@@ -120,7 +120,7 @@ function safeLink(value) {
 let calculated;
 async function loadCalculated(serial) {
   if (!calculated) {
-    calculated=fetch('./calculated-cards.json',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
+    calculated=fetch('./calculated-cards.json?v=cards70-1',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
       .then(async response=>{
         if (!response.ok) throw Error();
         const data=await response.json();
@@ -133,7 +133,7 @@ async function loadCalculated(serial) {
 
 async function loadCatalog(validCode,signal) {
   if (catalog) return catalog;
-  const response=await fetch('./catalog.json',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
+  const response=await fetch('./catalog.json?v=cards70-1',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
   if (!response.ok) throw Error();
   const data=await response.json();
   if (data.version!==1 || !Array.isArray(data.items)) throw Error();
@@ -231,6 +231,14 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
       selected.add(serial);
     }
     meter();
+    if(!review){
+      const entry=rows.children[index%pageSize],b=entry.querySelector('.itemPick'),picked=selected.has(serial);
+      entry.classList.toggle('picked',picked);
+      b.textContent=picked?'Remove':'+ Add';
+      b.setAttribute('aria-label',(picked?'Remove ':'Add ')+item.name);
+      b.focus({preventScroll:true});
+      return;
+    }
     const top=rows.scrollTop;
     render();
     rows.scrollTop=top;
@@ -249,58 +257,137 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     }
     return refs;
   }
-  function showCard(item,index) {
-    const body=document.getElementById('cardBody'), pick=document.getElementById('cardPick');
-    const url=cardUrl(item.card);
-    document.getElementById('cardTitle').textContent=item.name;
-    document.getElementById('cardSource').textContent=url ?
-      (item.card.source==='Lootlemon'?'Lootlemon · Item image':item.card.source+' · Item card') : 'Catalog details';
-    body.replaceChildren();
-    const unavailable=element('p','No card is available. These details come from the catalog.','note');
-    const needsPreview=!item.card || item.card.source==='Lootlemon';
-    if (needsPreview) {
-      document.getElementById('cardSource').textContent='Catalog details';
-      const slot=element('div','Loading MSBT preview…','note');
-      slot.setAttribute('role','status');
-      body.append(slot);
-      loadCalculated(item.serial).then(result=>{
-        if (!slot.isConnected) return;
-        if (!clean(result?.title) || !Array.isArray(result?.sections)) {
-          const extra=body.querySelector('details');
-          if (extra) {
-            slot.remove();
-            extra.querySelector('summary').textContent='Lootlemon reference image · exact roll unverified';
-            extra.open=true;
-          } else slot.replaceWith(unavailable);
-          return;
-        }
-        const box=element('section',null,'calculated');
-        box.append(element('small','MSBT calculated preview'),element('h3',result.title),
-          element('p','Calculated offline. Unverified in game.','note'));
-        for (const section of result.sections) {
-          const lines=Array.isArray(section?.lines)?section.lines.map(clean).filter(Boolean):[];
-          if (!lines.length) continue;
-          if (clean(section.label)) box.append(element('h4',section.label));
-          for (const line of lines) box.append(element('p',line));
-        }
-        slot.replaceWith(box);
-      });
+  const root='https://save-editor.be/GZO/Borderlands4/codes/cards-26007962-r1/';
+  const digest=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
+  const modes={game:'In-Game',full:'Full Details',original:'User Image',tackle:'Tacklebox',calc:'MSBT preview',reference:'Item image'};
+  let preferred='game';
+  const buttons=byId('Views');
+  const observer=typeof IntersectionObserver==='function' ? new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      observer.unobserve(entry.target);
+      entry.target.loadCard?.();
     }
-    if (url) {
-      const image=element('img');
-      image.alt=item.name+' from '+item.card.source;
-      image.referrerPolicy='no-referrer';
-      image.onerror=()=>image.replaceWith(element('p','The source image could not load.','note'));
-      if (needsPreview) {
-        const extra=element('details');
-        extra.append(element('summary','Lootlemon item image'),image);
-        extra.ontoggle=()=>{if (extra.open && !image.src) image.src=url;};
-        body.append(extra);
-      } else {
-        image.src=url;
-        body.append(image);
-      }
-    } else if (!needsPreview) body.append(unavailable);
+  },{root:rows,rootMargin:'220px 0px'}) : null;
+
+  function viewOptions(item) {
+    const x=item.gzoCard, views={};
+    if(digest(x?.hash)&&digest(x.gameHash)) views.game=[root+'game/'+x.hash+'.png?v='+x.gameHash];
+    if(digest(x?.full)&&!x.missing&&Number.isInteger(x.pages)&&x.pages>=1&&x.pages<=10)
+      views.full=Array.from({length:x.pages},(_,i)=>root+'details/'+x.full+'-'+i+'.png');
+    const url=cardUrl(item.card),tackle=cardUrl(item.tackleboxCard);
+    if(url&&item.card.source!=='Lootlemon')views.original=[url];
+    if(tackle&&tackle!==url)views.tackle=[tackle];
+    if(!Object.keys(views).length)views.calc=[];
+    if(url&&item.card.source==='Lootlemon')views.reference=[url];
+    return views;
+  }
+  function viewButtons(node,choices,select){
+    node.replaceChildren();
+    for(const choice of choices){
+      const b=element('button',modes[choice]);
+      b.type='button';
+      b.dataset.view=choice;
+      b.onclick=()=>select(choice);
+      node.append(b);
+    }
+    return current=>{
+      for(const b of node.children)b.setAttribute('aria-pressed',String(current===b.dataset.view));
+    };
+  }
+  const setPreferred=viewButtons(buttons,['game','full','original'],choice=>{
+    preferred=choice;
+    setPreferred(choice);
+    for(const card of rows.children)card.selectView?.(choice);
+  });
+  setPreferred(preferred);
+  function gallery(parent,item,index,initial,large=false){
+    const options=viewOptions(item), choices=Object.keys(options);
+    const tabs=element('div',null,'cardTabs'),caption=element('div',null,'cardCaption');
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','Card views for '+item.name);
+    const frame=element(large?'div':'button',null,'cardSurface');
+    let current,version=0;
+    if(!large){
+      frame.type='button';
+      frame.setAttribute('aria-label','Enlarge '+item.name);
+      frame.setAttribute('aria-haspopup','dialog');
+      frame.onclick=()=>showCard(item,index,current);
+    } else {
+      frame.onclick=event=>{if(event.target.tagName==='IMG')frame.classList.toggle('zoomed');};
+    }
+    const mark=viewButtons(tabs,choices,select);
+    tabs.hidden=choices.length===1;
+    parent.append(tabs,caption,frame);
+    const x=item.gzoCard;
+    function select(mode){
+      const choice=options[mode]?mode:choices[0];
+      if(choice===current && frame.children.length && !frame.dataset.failed)return;
+      current=choice;mark(current);
+      if(!large)parent.activeView=current;
+      const seq=++version;
+      frame.replaceChildren();
+      frame.classList.remove('zoomed');
+      delete frame.dataset.failed;
+      if(large)parent.scrollTop=0;
+      const upgraded=x?.before>0 && x.before!==item.level && item.level ? ' · Level '+x.before+' → '+item.level : '';
+      caption.textContent=({
+        game:(x?.credit || 'GZO · In-game export')+upgraded+(x?.gameWarnings?' · Check artwork':''),
+        full:'GZO · Full Details · MATTMAB × FUNK'+upgraded,
+        original:item.card?.source+' · Uploaded image. Level and roll may differ.',
+        tackle:'Tacklebox · Original image',
+        calc:'MSBT · Calculated offline. Unverified in game.',
+        reference:'Lootlemon · Reference image. Roll may differ.'
+      })[choice];
+      if(choice==='game' && x.gameLevel && Number(String(x.gameLevel).match(/\d+/)?.[0])!==item.level)
+        caption.textContent+=' · Game displays '+x.gameLevel;
+      const visible=()=>seq===version && frame.isConnected;
+      const fail=()=>{
+        if(!visible()||frame.dataset.failed)return;
+        frame.dataset.failed='true';
+        frame.replaceChildren(element('span','This view is unavailable. Try another view or open the source.','note'));
+      };
+      frame.loadCard=async()=>{
+        if(!visible())return;
+        if(choice==='calc'){
+          const result=await loadCalculated(item.serial);
+          if(!visible())return;
+          if(!clean(result?.title)||!Array.isArray(result?.sections)){
+            if(options.reference)select('reference');else fail();
+            return;
+          }
+          const box=element('section',null,'calculated');
+          box.append(element('h3',result.title));
+          for(const section of result.sections){
+            const lines=Array.isArray(section?.lines)?section.lines.map(clean).filter(Boolean):[];
+            if(!lines.length)continue;
+            if(clean(section.label))box.append(element('h4',section.label));
+            for(const line of lines)box.append(element('p',line));
+          }
+          frame.replaceChildren(box);
+        }else for(const url of options[choice]){
+          const img=element('img');
+          img.referrerPolicy='no-referrer';
+          img.decoding='async';
+          img.alt=item.name+' · '+modes[choice];
+          img.style.minHeight='220px';
+          img.onload=()=>img.style.removeProperty('min-height');
+          img.onerror=fail;
+          img.src=url;
+          frame.append(img);
+        }
+      };
+      if(large||!observer)queueMicrotask(frame.loadCard);
+      else {observer.unobserve(frame);observer.observe(frame);}
+    }
+    if(!large)parent.selectView=select;
+    select(initial);
+  }
+  function showCard(item,index,view) {
+    const body=document.getElementById('cardBody'), pick=document.getElementById('cardPick');
+    document.getElementById('cardTitle').textContent=item.name;
+    document.getElementById('cardSource').textContent=item.source+' · '+(item.level?'Level '+item.level:'Catalog details');
+    body.replaceChildren();
+    gallery(body,item,index,view || rows.children[index%pageSize]?.activeView || preferred,true);
     body.append(renderLinks(item));
     const details=element('dl');
     for (const [label,value] of [['Author / creator',item.creator],['Item type',item.type],
@@ -322,7 +409,7 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     if (item.refs.length) {
       const title=element('button',null,'itemTitle');
       title.type='button';
-      title.append(element('strong',item.name),element('span',item.card && item.card.source!=='Lootlemon'?'View item card':'View details & preview','itemHint'));
+      title.append(element('strong',item.name));
       title.setAttribute('aria-haspopup','dialog');
       title.onclick=()=>showCard(item,index);
       card.onclick=event=>{
@@ -338,13 +425,17 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     }
     const details=element('details');
     details.append(element('summary','View code'),element('code',item.serial));
-    text.append(details);
+    if(item.refs.length)text.querySelector('.lootRefs').append(details);
+    else text.append(details);
     const change=element('button',picked?'Remove':'+ Add');
     change.type='button';
     change.className='itemPick';
     change.setAttribute('aria-label',(picked?'Remove ':'Add ')+item.name);
     change.onclick=()=>toggle(item,index);
-    card.append(text,change);
+    const heading=element('div',null,'lootHeading');
+    heading.append(text,change);
+    card.append(heading);
+    if(item.refs.length)gallery(card,item,index,preferred);
     return card;
   }
   function render() {
@@ -360,11 +451,13 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     showFilters.setAttribute('aria-expanded',String(filtering));
     panel.hidden=!filtering;
     rows.hidden=filtering;
+    byId('Display').hidden=filtering;
     confirm.textContent=filtering ? 'Show '+count.toLocaleString()+' items' : 'Use codes';
     if (filtering) return;
     byId('Page').textContent=(page+1)+' / '+pages;
     byId('Next').disabled=page+1>=pages;
     byId('Prev').disabled=page===0;
+    observer?.disconnect();
     const entries=document.createDocumentFragment();
     const start=page*pageSize;
     for (let i=start;i<Math.min(count,start+pageSize);i++) {
@@ -398,6 +491,9 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     document.getElementById('cardPick').onclick=null;
   });
   on(dialog,'close',()=>{
+    observer?.disconnect();
+    buttons.replaceChildren();
+    byId('Display').hidden=false;
     if (preview.open) preview.close();
     document.getElementById('cardBody').replaceChildren();
     document.getElementById('cardPick').onclick=null;
