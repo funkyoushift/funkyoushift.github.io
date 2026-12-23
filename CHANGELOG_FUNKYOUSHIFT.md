@@ -1,3 +1,13 @@
+## 2026-12-22 — AFK global leaderboard
+
+The AFK directory shows global visitor and host rankings even when no lobbies are active. Names stay private by default. Guests can opt into name permission when requesting a visit, then use the same browser to show their name after a matching visit or withdraw permission. The page links both community Discords and the support page, and uses the FU logo with a still image for reduced motion.
+
+Verified locally in isolated headless Chrome at desktop and mobile widths using mocked APIs. Checked empty and populated rankings, anonymous labels, the unchecked consent default, privacy status/show/withdraw, and page overflow. Site validation passed. A local browser and Worker also passed the full request, grant and withdrawal flow with a second page of visitors. Verified all four production metrics with masked names and confirmed the existing app response still carries names.
+
+## 2026-12-22 — AFK guest selections
+
+The guest form previews character level, UVHM and item level. Loot only switches off optional boosts without removing selected items. Custom codes set the requested quantity automatically when supported. A separately selected build still shares the quantity with the codes. The directory shows the guest code limit separately from the host loot label. Tested with an isolated browser and local Worker. Updated delivery behavior requires hosts running MSBT 3.0.4.
+
 ## 2026-12-21 — Live BL4 AFK lobbies
 
 The guest catalog now starts with Legit listings ordered by votes. Guests can switch to Modded or All listings and filter by source, creator, type, class mod character, rarity, manufacturer, Base Game or DLC, level and check result. Search recognizes MSBT’s class aliases and public item keywords. The export excludes desktop-only custom items and free-form notes.

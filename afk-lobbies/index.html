@@ -216,6 +216,39 @@ li b{color:var(--aqua)}
 .more{display:flex;gap:10px 20px;flex-wrap:wrap;justify-content:center;margin-top:20px;font-size:14px}
 footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
 @media(max-width:475px){.brand{gap:10px}svg{width:38px;height:38px}.tools{gap:8px}.tools select{padding:7px}article{padding:14px}}
+#requestForm .share-name{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
+#websiteConsent{flex:0 0 20px;width:20px;height:20px;min-height:0;margin:1px 0;accent-color:var(--aqua)}
+.community-links a:not(.support-link){font-weight:750;border-color:#6975de;color:#f6f6ff;background:#3745a1}
+.community-links a:hover{border-color:var(--aqua)}
+@media(max-width:560px){
+  .community-links a{width:100%;justify-content:center}
+  .leaderboard>label{display:grid;gap:5px}.leaderboard select{min-width:0;max-width:100%;width:100%}
+  .rank-list li{grid-template-columns:34px minmax(0,1fr);gap:3px 6px}
+  .rank-list .score{grid-column:2;text-align:left;font-size:14px}
+}
+</style>
+<style>
+.brand-logo{width:58px;height:58px;object-fit:contain;flex:none}
+@media(max-width:475px){.brand-logo{width:42px;height:42px}}
+.community-links{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.community-links a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:1px solid #497989;border-radius:9px;background:#142b38;color:var(--aqua);text-decoration:none}
+.community-links a:hover{text-decoration:underline;border-color:var(--aqua)}
+.community-links .support-link{background:transparent;color:var(--soft);border-color:var(--line);font-size:14px}
+.leaderboard{margin-top:28px;padding:clamp(16px,3vw,28px);border:1px solid #365662;border-radius:16px;background:linear-gradient(125deg,#142931,#151d26 65%)}
+.leader-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.leader-head h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.035em;margin:3px 0}
+.leaderboard p{color:var(--soft);font-size:14px}
+.leaderboard .privacy{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#101e29}
+.privacy summary{cursor:pointer;color:var(--aqua);font-weight:700;min-height:30px}
+.privacy label{display:block;margin:9px 0;font-size:14px}
+.privacy input[type=text]{display:block;width:min(100%,340px);padding:10px;background:#08131e;color:var(--ink);border:1px solid #577080;border-radius:7px;font:16px Arial,sans-serif;margin-top:5px}
+.privacy button{min-height:42px;margin:4px 5px 0 0}
+.rank-list{list-style:none;margin:14px 0 0;padding:0;border:0;display:grid;gap:7px}
+.rank-list li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:9px;background:#102132;border:1px solid var(--line);padding:10px;border-radius:9px;font-size:15px;overflow-wrap:anywhere}
+.rank-list .rank{color:var(--orange);font-weight:800}.rank-list .score{color:var(--aqua);text-align:right;font-weight:700}
+.leaderboard [hidden]{display:none!important}
+.leaderboard>label{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--soft)}
+#leaderStatus,#privacyStatus{margin-top:10px}.leader-empty{padding:16px 0}
 </style>
 </head>
 <body>
@@ -225,14 +258,13 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   <a href="/borderlands-resources.html">Tools</a>
   <a href="/community/">BL4 library</a>
   <a href="/borderlands-builds.html">Builds</a>
+  <a href="#leaderboard">Global Leaderboard</a>
   <a href="/borderlands-discord.html">Discord</a>
 </div></nav>
 <main id="main-content">
 <header>
   <div class="brand">
-    <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
-      <path d="M24 2 44 13v22L24 46 4 35V13Z"/><path fill="currentColor" stroke="none" d="m28 7-16 21h10l-3 13 17-22H25Z"/>
-    </svg>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="./fu-face.png"><img class="brand-logo" src="./fu-spin.webp" alt="" width="58" height="58"></picture>
     <div><small>Borderlands 4 · MSBT</small><h1>Live AFK lobbies</h1></div>
   </div>
   <span id="state" role="status">Connecting…</span>
@@ -253,6 +285,26 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
 <p id="hint"></p>
 <noscript>Enable JavaScript to see active lobbies.</noscript>
 <section id="list" aria-label="Available lobbies"></section>
+<div class="community-links" aria-label="Community links">
+  <a href="https://discord.gg/funksbth" target="_blank" rel="noopener noreferrer">Funk’s Trading Hub Discord ↗</a>
+  <a href="https://discord.gg/wgjX48bksj" target="_blank" rel="noopener noreferrer">GameZoneOfficial / GZO Discord ↗</a>
+  <a class="support-link" href="https://buymeacoffee.com/funkyoushift" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
+</div>
+<section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
+  <div class="leader-head"><div><small>AFK community</small><h2 id="leaderTitle">Global Leaderboard</h2></div><button type="button" id="leaderRefresh">Refresh rankings</button></div>
+  <p>Compare the top 25 hosts or find the visitors who joined the most hosts. Names stay hidden here unless players opt in. MSBT still shows display names in the app.</p>
+  <label for="leaderMetric">Ranking <select id="leaderMetric"><option value="joins">Hosts by joins</option><option value="runs">Hosts by saved runs</option><option value="items">Hosts by items submitted</option><option value="visitors">Visitors by hosts visited</option></select></label>
+  <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
+  <ol id="rankList" class="rank-list" hidden></ol>
+  <details class="privacy"><summary>Manage public name</summary>
+    <p>Use this same browser to check your status, show your name after a matching visit, or withdraw it. A matching visit does not verify account ownership. Permission lasts 30 days.</p>
+    <form id="privacyForm" autocomplete="off">
+      <label for="publicName">Exact SHiFT display name<input id="publicName" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button type="button" id="checkName">Check status</button><button type="submit">Show my name</button><button type="button" id="withdrawName">Withdraw public name</button>
+      <p id="privacyStatus" role="status"></p>
+    </form>
+  </details>
+</section>
 <footer>
   <p>Hosts report their own offers. Item legitimacy and open slots are unverified. Ended sessions may remain visible briefly.</p>
   <a href="/borderlands-resources.html#featured-tools">Borderlands 4 tools ↗</a>
@@ -268,7 +320,9 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
       <label>Your exact SHiFT display name
         <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp">
       </label>
-      <p class="note" id="nameHelp">Match capitalization exactly. Names are unverified. This page sends a lobby-specific hash of your name with your choices. Your typed name stays in this browser.</p>
+      <p class="note" id="nameHelp">Match capitalization exactly. Names are unverified. This page sends a lobby-specific hash with your choices. Your name stays in this browser unless you opt into public rankings below.</p>
+      <label class="share-name"><input id="websiteConsent" type="checkbox"> Show my SHiFT name on this website’s host and visitor rankings for 30 days.</label>
+      <p class="note">Optional. If selected, your name is sent privately to the server with a browser secret. After a matching visit, use Manage public name on this page in this browser and click Show my name. You can withdraw anytime.</p>
       <div id="buildFields">
         <label>Vault Hunter<select id="hunter"></select></label>
         <label id="choiceLabel">Build<select id="buildChoice"></select></label>
@@ -278,14 +332,16 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
         <p class="note">Join normally for host defaults. To customize, leave unchanged fields blank or choose any value up to the guest maximum, even if the default is off. Use 0 to skip a boost or loot. Locked host settings still apply.</p>
         <div class="quick">
           <button type="button" id="skipAll">Skip all optional boosts</button>
+          <button type="button" id="lootOnly">Loot only</button>
           <button type="button" id="skipProgress">Skip progression boosts</button>
           <button type="button" id="defaults">Reset to host defaults</button>
         </div>
         <p id="shortcutInfo" class="note" role="status"></p>
         <div id="inputs" class="inputs"></div>
         <p class="note" id="lootHelp" hidden>Loot skipped. This visit will not request a build, item level or custom items. Clear the loot quantity to use the host’s target or enter a positive quantity to enable them.</p>
-        <p class="note" id="uvhmHelp" hidden>Leave UVHM blank for the host’s default or enter 0 to skip it. A lower target may leave your existing higher tier unchanged. Non-UVHM challenges are shared across the lobby.</p>
+        <p class="note" id="uvhmHelp" hidden>UVHM requires main story completion on this character. Leave blank for the host’s default or enter 0 to skip. A lower target may leave your existing higher tier unchanged. Non-UVHM challenges are shared across the lobby.</p>
         <div id="codes"></div>
+        <p class="note" id="visitPreview" aria-live="polite"></p>
       </section>
     </fieldset>
     <p role="status" id="result"></p>
@@ -350,6 +406,7 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
     <button type="button" id="cardPick" class="choose">Add</button>
   </div>
 </dialog>
+<script src="./leaderboard.js" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -420,7 +477,11 @@ function card(row) {
   const host=element('h2');
   host.append(element('bdi',row.hostName));
   box.append(element('small','SHiFT host'),host,element('p',title+' · Host-reported','kind'));
-  if (allowed(row).serials) box.append(element('p','Loot label covers the host pool only. Guest codes may be modded, must pass game validation and may not be delivered.','caution'));
+  const cap=allowed(row).serials;
+  if (cap) {
+    const size=cap==='unlimited'?'128 KiB per visit':'up to '+cap.toLocaleString()+' per visit';
+    box.append(element('p','Automatic loot follows the host label. Pick your own legit or modded items · '+size+'. The game may change or reject items.','caution'));
+  }
   const ids=new Set(row.offers.map(offer=>offer.id));
   if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
     box.append(element('p',ids.has('random_build') ? 'Full random build every visit' : 'Random builds for select classes','build'));
@@ -573,7 +634,7 @@ const canExpand=cap=>cap==='unlimited' || cap>60;
 const validCode=code=>typeof code==='string' && code.length<=1024 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
 function inspectCodes(codes) {
   const cap=current.limits.serials;
-  const quantity=fields.get('loot')?.valueAsNumber;
+  const quantity=hunter.value ? fields.get('loot')?.valueAsNumber : undefined;
   const target=current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
   const limit=Number.isInteger(quantity) ? quantity : canExpand(cap) ? Infinity : target ?? Infinity;
   const max=Math.min(cap==='unlimited' ? Infinity : cap,limit);
@@ -596,7 +657,8 @@ function checkCodes() {
   if (field.disabled) return;
   const state=inspectCodes(field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean));
   const {error,usage}=state;
-  meter.textContent=usage+(error?' · '+error:'');
+  const exact=state.codes.length && !hunter.value;
+  meter.textContent=usage+(error?' · '+error:exact?' · Only your selected items. No host fill.':'');
   meter.classList.toggle('problem',!!error);
   field.setAttribute('aria-invalid',String(!!error));
   return state;
@@ -611,6 +673,7 @@ async function browseLoot(event) {
     browse({codes:checkCodes().codes,validCode,inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');
       checkCodes();
+      previewVisit();
     }});
   } catch {
     if (field.isConnected) message('The catalog is unavailable. Try again or paste your codes manually.',true);
@@ -641,6 +704,7 @@ function configureSettings(row) {
   byId('settings').hidden=Object.keys(limits).length===0;
   byId('skipProgress').hidden=!progression.some(key=>limits[key]);
   byId('skipAll').hidden=!Object.keys(limits).some(key=>key!=='item_level' && key!=='serials');
+  byId('lootOnly').hidden=!limits.loot;
   byId('uvhmHelp').hidden=!limits.uvhm;
   const titles={level:'Character level',spec:'Specialization level',vault_levels:'Vault card level',
     mayhem:'Mayhem rank',uvhm:'UVHM tier',item_level:'Item level',loot:'Loot quantity',serials:'Custom item codes'};
@@ -679,9 +743,7 @@ function configureSettings(row) {
     }
     label.append(field);
     if (key==='serials') {
-      const rule=canExpand(max)
-        ? 'Codes count first. Leave loot quantity blank to raise the host target just enough to fit your codes. Enter a quantity to cap the total.'
-        : 'Codes count toward your loot quantity. A blank quantity uses the host target.';
+      const rule='Your item list replaces the host’s loot. The list sets the quantity. If you also select a build, your codes come first and the quantity caps the combined selection.';
       const info=element('p',rule+' Keep the exact case of each @U code. Each code allows 1,024 characters and the full list allows 128 KiB including formatting.','note');
       info.id='codeInfo';
       const meter=element('p');
@@ -696,6 +758,24 @@ function configureSettings(row) {
     } else byId('inputs').append(label);
   }
 }
+function previewVisit() {
+  if (!current) return;
+  const summary=[];
+  for (const [key,title] of [['level','Character level'],['uvhm','UVHM'],['item_level','Item level']]) {
+    const input=fields.get(key);
+    const offer=current.offers.find(o=>o.id===key);
+    if ((!input && !offer) || input?.disabled) continue;
+    const value=input?.value;
+    const inherited=offer?.value ?? (key==='uvhm' && offer ? 7 : offer ? 'on' : key==='item_level' ? 'original or host override' : 'off');
+    summary.push(title+' '+(value ? (value==='0'?'skipped':value) : inherited+' (host)'));
+  }
+  const field=fields.get('serials');
+  const count=field && !field.disabled ? field.value.split(/\r?\n/).filter(s=>s.trim()).length : 0;
+  if (count && !hunter.value) summary.push(count+' selected items only');
+  else if (skippingLoot()) summary.push('Loot skipped');
+  byId('visitPreview').textContent=summary.join(' · ');
+}
+byId('pickFields').addEventListener('input',previewVisit);
 function preset(skip) {
   for (const [key,field] of fields) {
     field.value=!skip || key==='item_level' || key==='serials' ? '' : field.tagName==='SELECT' ? 'false' : '0';
@@ -703,18 +783,29 @@ function preset(skip) {
   hunter.value='';
   showChoices();
   updateLoot();
+  previewVisit();
   byId('shortcutInfo').textContent=skip ? 'Optional boosts are off. Set just the ones you want. Locked settings still apply.' :
     'Using host defaults. You can close this window and join normally.';
   message('');
 }
 byId('defaults').onclick=()=>preset(false);
 byId('skipAll').onclick=()=>preset(true);
+byId('lootOnly').onclick=()=>{
+  for (const [key,field] of fields) {
+    if (!['loot','item_level','serials'].includes(key)) field.value=field.tagName==='SELECT'?'false':'0';
+  }
+  if (skippingLoot()) fields.get('loot').value='';
+  updateLoot();
+  previewVisit();
+  byId('shortcutInfo').textContent='Optional boosts skipped. Pick items or use the host’s loot. Locked settings still apply.';
+};
 byId('skipProgress').onclick=()=>{
   for (const key of progression) {
     const field=fields.get(key);
     if (field) field.value=key==='sdu'?'false':'0';
   }
   byId('shortcutInfo').textContent='Skipping customizable progression boosts. Other settings are unchanged.';
+  previewVisit();
 };
 function preferences() {
   const values={};
@@ -726,6 +817,12 @@ function preferences() {
       if (error) throw Error(error);
       values.serials=codes;
     } else values[key]=field.valueAsNumber;
+  }
+  if (values.serials && !hunter.value) {
+    // Older hosts count a blank quantity as permission to fill the rest.
+    // Bulk lists above the host target use the existing expansion contract.
+    if (values.serials.length<=current.limits.loot) values.loot=values.serials.length;
+    else delete values.loot;
   }
   if (!hunter.value && !Object.keys(values).length) throw Error('Choose a build or change at least one setting. For all defaults, just join the lobby.');
   return values;
@@ -804,6 +901,7 @@ async function loadChoices() {
 }
 function openPicker(row) {
   current=row;
+  byId('websiteConsent').checked=false;
   completed=false;
   catalog=null;
   configureSettings(row);
@@ -819,11 +917,12 @@ function openPicker(row) {
   byId('pickHost').textContent=row.hostName;
   byId('pickFields').hidden=send.hidden=false;
   picker.showModal();
+  previewVisit();
   picker.scrollTop=0;
   if (hasBuilds) loadChoices();
   else send.disabled=!checkAvailability();
 }
-hunter.onchange=()=>{showChoices();checkAvailability();};
+hunter.onchange=()=>{showChoices();checkCodes();checkAvailability();};
 retry.onclick=loadChoices;
 byId('dismiss').onclick=()=>picker.close();
 picker.onclose=()=>{
@@ -850,6 +949,10 @@ form.onsubmit=async event=>{
   try {prefs=preferences();} catch(error) {message(error.message,true);return;}
   const task=pending={}, lobbyId=current.lobbyId;
   const payload={lobbyId};
+  if (byId('websiteConsent').checked) {
+    try {payload.website=window.leaderboardPrivacy.prepare(name);}
+    catch {message('Browser storage is unavailable. Uncheck public name permission to continue.',true);pending=null;return;}
+  }
   if (!skippingLoot() && hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
   if (Object.keys(prefs).length) payload.preferences=prefs;
   send.disabled=byId('pickFields').disabled=retry.disabled=true;
@@ -866,12 +969,14 @@ form.onsubmit=async event=>{
     if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
     completed=true;
     guest.value='';
+    byId('websiteConsent').checked=false;
     if (fields.has('serials')) fields.get('serials').value='';
     byId('pickFields').hidden=send.hidden=retry.hidden=true;
     const time=new Date(data.expiresAt).toLocaleTimeString();
     const selection=payload.hunter ? ' for '+hunter.value+' · '+choice.selectedOptions[0].textContent : '';
     message('Request received'+selection+'. Join this lobby before '+time+' with the matching name'+
-      (payload.hunter?' and class':'')+'. Otherwise the host’s defaults apply.');
+      (payload.hunter?' and class':'')+'. Otherwise the host’s defaults apply.'+
+      (payload.website?' After joining, open Manage public name below the rankings and select Show my name to confirm.':''));
     byId('dismiss').focus();
   } catch (error) {
     if (pending!==task) return;
