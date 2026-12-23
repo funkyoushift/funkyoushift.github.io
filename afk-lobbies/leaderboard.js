@@ -20,7 +20,13 @@
     }
     return {name, token:entry.token};
   }
-  window.leaderboardPrivacy = {prepare};
+  let pendingUntil=0, lastRead=0;
+  window.leaderboardPrivacy = {prepare, submitted(expiresAt) { pendingUntil=expiresAt+60000; }};
+  // Refresh on return from the game without keeping a poll running.
+  document.addEventListener('visibilitychange',()=>{
+    const now=Date.now();
+    if (!document.hidden && pendingUntil>now && now-lastRead>15000) rankings();
+  });
   async function request(path, options, signal) {
     const response = await fetch(base + path, {credentials:'omit',cache:'no-store',redirect:'error',
       referrerPolicy:'no-referrer',signal,...options});
@@ -38,6 +44,7 @@
   pager.append(prev,pageLabel,next);
   list.after(pager);
   async function rankings() {
+    lastRead=Date.now();
     rankingController?.abort();
     const controller=rankingController=new AbortController();
     const selected=metric.value, requestedPage=page;
@@ -91,7 +98,7 @@
     let entry;
     try { entry=tokens().find(item=>item.name===name); } catch {}
     if (!entry) {
-      privacyStatus.textContent='No permission found in this browser for that exact name. First request a visit with public name permission checked.';
+      privacyStatus.textContent='No permission found in this browser for that exact name. First choose Yes to sharing when requesting a visit.';
       return;
     }
     privacyStatus.textContent='Checking permission…';
@@ -102,18 +109,16 @@
       const until=Number.isFinite(data.expiresAt) ? ' Until '+new Date(data.expiresAt).toLocaleString()+'.' : '';
       const messages={
         pending:'Waiting for a matching visit. Check again after joining.',
-        ready:'Visit matched. Click Show my name to make it public.',
         visible:'Your name is public.',
         hidden:'Your name is hidden.'
       };
       privacyStatus.textContent=(messages[data.state] || 'Permission status unavailable.')+until;
-      if (action==='show' || action==='hide') rankings();
+      if (action==='hide' || data.state==='visible') rankings();
     } catch {
       if (controller===privacyController && !controller.signal.aborted) privacyStatus.textContent='Could not confirm permission. Check status before trying again.';
     }
   }
-  privacyForm.onsubmit=event=>{event.preventDefault();visibility('show');};
-  byId('checkName').onclick=()=>visibility('status');
+  privacyForm.onsubmit=event=>{event.preventDefault();visibility('status');};
   byId('withdrawName').onclick=()=>visibility('hide');
   rankings();
 })();

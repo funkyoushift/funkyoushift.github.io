@@ -301,10 +301,10 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
   <ol id="rankList" class="rank-list" hidden></ol>
   <details class="privacy"><summary>Manage public name</summary>
-    <p>Use this same browser to check your status, show your name after a matching visit, or withdraw it. A matching visit does not verify account ownership. Permission lasts 30 days.</p>
+    <p>Use this same browser to check your status or withdraw your public name. Sharing activates automatically after a matching join and lasts 30 days. A matching visit does not verify account ownership.</p>
     <form id="privacyForm" autocomplete="off">
       <label for="publicName">Exact SHiFT display name<input id="publicName" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
-      <button type="button" id="checkName">Check status</button><button type="submit">Show my name</button><button type="button" id="withdrawName">Withdraw public name</button>
+      <button type="submit" id="checkName">Check status</button><button type="button" id="withdrawName">Withdraw public name</button>
       <p id="privacyStatus" role="status"></p>
     </form>
   </details>
@@ -332,7 +332,7 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
           <button type="button" id="shareYes" aria-pressed="false">Yes, share my name</button>
           <button type="button" id="shareNo" aria-pressed="true">Stay anonymous</button>
         </div>
-        <p class="note">Optional. Sharing covers host and visitor rankings for 30 days. After a matching visit, open Manage public name on this page in the same browser and select Show my name to confirm. You can withdraw there anytime.</p>
+        <p class="note">Choose Yes to show your name wherever you rank for 30 days. Sharing starts when the host matches your visit. You can close this page after sending your request and withdraw later in this browser under Manage public name.</p>
       </div>
       <div id="buildFields">
         <label>Vault Hunter<select id="hunter"></select></label>
@@ -978,7 +978,7 @@ form.onsubmit=async event=>{
   const payload={lobbyId};
   if (sharedName!==name) setSharing(false);
   if (byId('websiteConsent').checked) {
-    try {payload.website=window.leaderboardPrivacy.prepare(name);}
+    try {payload.website={...window.leaderboardPrivacy.prepare(name),auto:true};}
     catch {message('Browser storage is unavailable. Select Stay anonymous to continue.',true);pending=null;return;}
   }
   if (!skippingLoot() && hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
@@ -996,6 +996,7 @@ form.onsubmit=async event=>{
     if (pending!==task) return;
     if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
     completed=true;
+    if (payload.website) window.leaderboardPrivacy?.submitted?.(data.expiresAt);
     guest.value='';
     updateSharePrompt();
     if (fields.has('serials')) fields.get('serials').value='';
@@ -1004,7 +1005,7 @@ form.onsubmit=async event=>{
     const selection=payload.hunter ? ' for '+hunter.value+' · '+choice.selectedOptions[0].textContent : '';
     message('Request received'+selection+'. Join this lobby before '+time+' with the matching name'+
       (payload.hunter?' and class':'')+'. Otherwise the host’s defaults apply.'+
-      (payload.website?' After joining, open Manage public name below the rankings and select Show my name to confirm.':''));
+      (payload.website?' Your name will appear automatically after a matching join. Use Manage public name to check or withdraw it.':''));
     byId('dismiss').focus();
   } catch (error) {
     if (pending!==task) return;

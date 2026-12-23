@@ -1,3 +1,9 @@
+## 2026-12-22 — Automatic AFK leaderboard sharing
+
+An explicit Yes in the visit form now requests automatic public name activation after a matching join. The request includes the browser token and automatic activation flag. Staying anonymous sends no name permission. Manage public name now offers status and withdrawal in the same browser.
+
+Isolated headless Chrome checks at desktop and mobile widths verified mocked opted-in and anonymous request payloads, consent reset, and status/withdrawal. An isolated browser and local Worker verified that closing the form before the visit still activates a matched opt-in. Withdrawing restored the generated nickname. All 81 pages passed site validation.
+
 ## 2026-12-22 — AFK leaderboard name prompt
 
 Anonymous rankings now display the server’s playful pseudonyms, with a ranked fallback when none is supplied. Entering a SHiFT name in the visit form reveals an optional sharing question. Staying anonymous is the default, and editing the name resets the choice. Sharing still requires confirmation after a matching visit in the same browser.
