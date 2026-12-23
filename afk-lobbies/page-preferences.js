@@ -59,7 +59,30 @@
     winter.checked=localStorage.getItem('afkWinter')==='true';
   } catch {}
   language.value=lang;
-  document.body.classList.toggle('winter',winter.checked);
+  const snowfall=document.querySelector('.winter-snow');
+  function applyWinter() {
+    document.body.classList.toggle('winter',winter.checked);
+    if (!snowfall) return;
+    snowfall.replaceChildren();
+    if (!winter.checked) return;
+    const flakes=document.createDocumentFragment();
+    for (let index=0;index<30;index++) {
+      const flake=document.createElement('span');
+      const duration=12+(index*7)%13;
+      const snowflake=index%3===0;
+      flake.className='winter-flake';
+      flake.textContent=snowflake?'❄︎':'•';
+      flake.style.setProperty('--x',((index*37+11)%100)+'%');
+      flake.style.setProperty('--size',(snowflake?9+index%7:5+index%5)+'px');
+      flake.style.setProperty('--opacity',String(.3+(index%5)*.1));
+      flake.style.setProperty('--duration',duration+'s');
+      flake.style.setProperty('--delay',-(index*5%duration)+'s');
+      flake.style.setProperty('--drift',((index*11)%62-31)+'px');
+      flakes.append(flake);
+    }
+    snowfall.append(flakes);
+  }
+  applyWinter();
   // Capture only static controls. Names, build labels and catalog content are
   // supplied by users or services and must retain their original spelling.
   const selectors=[
@@ -92,7 +115,7 @@
     applyLanguage();
   });
   winter.addEventListener('change',()=>{
-    document.body.classList.toggle('winter',winter.checked);
+    applyWinter();
     try {localStorage.setItem('afkWinter',String(winter.checked));} catch {}
   });
   applyLanguage();

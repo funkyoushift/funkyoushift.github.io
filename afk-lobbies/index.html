@@ -255,13 +255,49 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
 #leaderStatus,#privacyStatus{margin-top:10px}.leader-empty{padding:16px 0}
 </style>
 <style>
-body.winter{--aqua:#9ee9ff;--orange:#b6dfff;--line:#426478;background-color:#101a28;background-image:radial-gradient(ellipse at top right,#21465c,transparent 42rem),radial-gradient(circle,#b8dcf044 1px,transparent 2px);background-size:auto,37px 37px;background-attachment:fixed}
+body.winter{--aqua:#9ee9ff;--orange:#b6dfff;--line:#426478;background:radial-gradient(ellipse at top right,#244b63,transparent 44rem),linear-gradient(180deg,#101a28,#263b4a);background-attachment:fixed;isolation:isolate}
+.winter-scene{display:none;pointer-events:none}
+body.winter .winter-scene{display:block}
+body.winter nav,body.winter main{position:relative;z-index:1}
+body.winter main{padding-bottom:clamp(110px,18vh,180px)}
+body.winter .skip{z-index:3}
+.winter-landscape{position:fixed;inset:auto 0 0;height:clamp(85px,17vh,165px);overflow:hidden;z-index:0}
+.winter-bank{position:absolute;border-radius:50% 50% 0 0;background:#a9c5d8}
+.winter-bank.back-left{inset:auto auto -36% -18%;width:92%;height:100%;transform:rotate(5deg)}
+.winter-bank.back-right{inset:auto -14% -42% auto;width:92%;height:100%;background:#b9d1e2;transform:rotate(-5deg)}
+.winter-bank.front{inset:auto auto -65% -10%;width:120%;height:120%;background:#dcecf5;border-radius:52% 45% 0 0;transform:rotate(-1deg)}
+/* Public domain (CC0) clip art, rasterized to transparent WebP for local serving.
+   Snowman by algotruneman: https://openclipart.org/detail/101005
+   Pine in winter by MichaelOpdenacker: https://openclipart.org/detail/181699
+   License: https://openclipart.org/share */
+.winter-tree,.winter-snowman{position:absolute;background:no-repeat center bottom/contain;filter:drop-shadow(0 2px 3px #162d3b45)}
+.winter-tree{background-image:url('./winter-pine.webp');width:clamp(34px,5.2vw,76px);height:68%;bottom:19%}
+.winter-tree.left{left:1%;height:76%}
+.winter-tree.left-inner{left:21%;height:58%;bottom:14%}
+.winter-tree.right-inner{right:22%;height:54%;bottom:22%}
+.winter-tree.right{right:1%;height:88%}
+.winter-snowman{background-image:url('./winter-snowman.webp');width:clamp(48px,7vw,96px);height:66%;left:45%;bottom:12%}
+.winter-snow{position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.winter-flake{position:absolute;top:-2rem;left:var(--x);color:#edf8ff;opacity:var(--opacity);font:var(--size)/1 'Segoe UI Symbol',Arial,sans-serif;animation:winter-fall var(--duration) var(--delay) linear infinite}
+@keyframes winter-fall{to{transform:translate3d(var(--drift),calc(100vh + 3rem),0) rotate(40deg)}}
+@media(min-width:1100px){.winter-snowman{left:auto;right:1%;width:clamp(40px,5.4vw,86px);height:74%;bottom:8%}.winter-tree.right{right:8%}}
+@media(max-width:640px){.winter-landscape{height:88px}.winter-tree.left-inner,.winter-tree.right-inner{display:none}.winter-snowman{left:45%;height:63%}.winter-flake:nth-child(n+17){display:none}}
+@media(prefers-reduced-motion:reduce){.winter-snow{display:none}}
 .page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .page-options select{padding:5px 8px}
 </style>
 </head>
 <body>
+<div class="winter-scene" aria-hidden="true">
+  <div class="winter-landscape">
+    <div class="winter-bank back-left"></div><div class="winter-bank back-right"></div>
+    <div class="winter-tree left"></div><div class="winter-tree left-inner"></div>
+    <div class="winter-tree right-inner"></div><div class="winter-tree right"></div>
+    <div class="winter-bank front"></div><div class="winter-snowman"></div>
+  </div>
+  <div class="winter-snow"></div>
+</div>
 <a class="skip" href="#main-content">Skip to lobbies</a>
 <nav aria-label="Main navigation"><div class="bar">
   <a class="logo" href="/">FUNKYOUSHIFT<span>.</span></a>
@@ -431,7 +467,7 @@ body.winter{--aqua:#9ee9ff;--orange:#b6dfff;--line:#426478;background-color:#101
 <script src="./leaderboard.js" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js" defer></script>
+<script src="./page-preferences.js?v=winter-scene-2" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
