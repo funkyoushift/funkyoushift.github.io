@@ -55,12 +55,13 @@
       if (controller!==rankingController) return;
       if (!Array.isArray(data.rows)) throw Error('Invalid rankings');
       list.replaceChildren();
-      for (const row of data.rows) {
+      const visitors=selected==='visitors';
+      const rows=visitors ? data.rows : data.rows.filter(row=>typeof row.name==='string' && row.name.trim());
+      for (const row of rows) {
         const li=document.createElement('li'), rank=document.createElement('span'), name=document.createElement('span'), score=document.createElement('span');
         rank.className='rank'; rank.textContent='#'+row.place;
-        const alias=typeof row.pseudonym==='string' && row.pseudonym.trim() ? row.pseudonym :
-          (selected==='visitors' ? 'Vault Keeper' : 'Loot Gremlin')+' '+row.place;
-        name.textContent=typeof row.name==='string' && row.name ? row.name : alias;
+        name.textContent=typeof row.name==='string' && row.name ? row.name :
+          (typeof row.pseudonym==='string' && row.pseudonym.trim() ? row.pseudonym : 'Vault Keeper '+row.place);
         score.className='score';
         const value=row[selected];
         score.textContent=selected==='visitors'
@@ -68,9 +69,10 @@
           : value.toLocaleString()+' '+selected;
         li.append(rank,name,score); list.append(li);
       }
-      list.hidden=!data.rows.length;
-      list.style.display=data.rows.length ? '' : 'none';
-      status.textContent=data.rows.length ? 'Rankings updated.' : 'No rankings yet. Activity will appear here when visits are recorded.';
+      list.hidden=!rows.length;
+      list.style.display=rows.length ? '' : 'none';
+      status.textContent=rows.length ? 'Rankings updated.' : visitors ?
+        'No rankings yet. Activity will appear here when visits are recorded.' : 'No hosts have shared their public name in these rankings yet.';
       const paginated=selected==='visitors' && (requestedPage>0 || data.total.names>25);
       pager.hidden=!paginated; pager.style.display=paginated?'flex':'none';
       prev.disabled=requestedPage===0; next.disabled=(requestedPage+1)*25>=data.total.names;

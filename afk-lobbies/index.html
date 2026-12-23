@@ -346,12 +346,12 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 </div>
 <section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
   <div class="leader-head"><div><small>AFK community</small><h2 id="leaderTitle">Global Leaderboard</h2></div><button type="button" id="leaderRefresh">Refresh rankings</button></div>
-  <p>Compare the top 25 hosts or find the visitors who joined the most hosts. Names stay hidden here unless players opt in. MSBT still shows display names in the app.</p>
+  <p>Hosts who have listed a public lobby or chosen to share their leaderboard name appear with their public SHiFT name. Visitors can choose to show their name. Hosts who hide their name can still see their standings in MSBT.</p>
   <label for="leaderMetric">Ranking <select id="leaderMetric"><option value="joins">Hosts by joins</option><option value="runs">Hosts by saved runs</option><option value="items">Hosts by items submitted</option><option value="visitors">Visitors by hosts visited</option></select></label>
   <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
   <ol id="rankList" class="rank-list" hidden></ol>
   <details class="privacy"><summary>Manage public name</summary>
-    <p>Use this same browser to check your status or withdraw your public name. Sharing activates automatically after a matching join and lasts 30 days. A matching visit does not verify account ownership.</p>
+    <p>Visitors can use this same browser to check their status or withdraw their public name. Visitor sharing activates automatically after a matching join and lasts 30 days. Hosts manage their website leaderboard name in MSBT. A matching visit does not verify account ownership.</p>
     <form id="privacyForm" autocomplete="off">
       <label for="publicName">Exact SHiFT display name<input id="publicName" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
       <button type="submit" id="checkName">Check status</button><button type="button" id="withdrawName">Withdraw public name</button>
@@ -468,7 +468,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     <button type="button" id="cardPick" class="choose">Add</button>
   </div>
 </dialog>
-<script src="./leaderboard.js" defer></script>
+<script src="./leaderboard.js?v=public-host-names-1" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
 <script src="./page-preferences.js?v=falling-snow-1" defer></script>
