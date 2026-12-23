@@ -657,7 +657,7 @@ const codeBudget=131072, bodyBudget=135168;
 const serialChars=()=>msbtGuestBuilds.charLimit(current);
 const byteSize=text=>new TextEncoder().encode(text).byteLength;
 const canExpand=cap=>cap==='unlimited' || cap>60;
-const validCode=code=>typeof code==='string' && code.length<=8192 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
+const validCode=code=>typeof code==='string' && code.length<=131068 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
 function codeCountLimit() {
   const cap=current.limits.serials;
   const quantity=fields.get('loot')?.valueAsNumber;
@@ -776,7 +776,9 @@ function configureSettings(row) {
     label.append(field);
     if (key==='serials') {
       const rule='Your item list replaces the host’s loot. Your codes come first if you choose a build. An explicit loot quantity caps the combined selection.';
-      const info=element('p',rule+' Keep the exact case of each @U code. This host allows '+serialChars().toLocaleString()+' characters per code and 128 KiB for the full list including formatting.','note');
+      const limitInfo=serialChars()===131068 ? 'The full list allows 128 KiB including formatting.' :
+        'This host allows up to '+serialChars().toLocaleString()+' characters per code and 128 KiB for the full list including formatting.';
+      const info=element('p',rule+' Keep the exact case of each @U code. '+limitInfo,'note');
       info.id='codeInfo';
       const legacy=element('p','Older hosts may skip class mods for a different class. Match your class to the items you request.','note');
       const meter=element('p');

@@ -10,7 +10,7 @@
   const origin='https://msbt-community-library.screename53.workers.dev';
   function charLimit(row) {
     const n=row?.limits?.serial_chars;
-    return Number.isSafeInteger(n) && n>0 ? Math.min(n,8192) : 1024;
+    return Number.isSafeInteger(n) && n>0 ? Math.min(n,131068) : 1024;
   }
   function reference(row,legacy) {
     if (!row || row.status!=='approved' || !uuid.test(row.id) || !hex.test(row.digest) ||

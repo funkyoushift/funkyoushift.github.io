@@ -21,7 +21,8 @@ test('host compatibility and advertised code lengths',()=>{
   assert.equal(guest.compatible(host,'Vex'),true);
   assert.equal(guest.compatible({...host,limits:{}},'Rafa'),false);
   assert.equal(guest.charLimit({}),1024);
-  assert.equal(guest.charLimit({limits:{serial_chars:9000}}),8192);
+  assert.equal(guest.charLimit({limits:{serial_chars:9000}}),9000);
+  assert.equal(guest.charLimit({limits:{serial_chars:200000}}),131068);
   assert.equal(guest.charLimit({limits:{serial_chars:2048}}),2048);
 });
 test('list pagination and resolve preserve code case, order and duplicates',async()=>{
