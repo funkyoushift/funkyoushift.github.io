@@ -1,3 +1,7 @@
+## 2026-12-22 — AFK leaderboard name prompt
+
+Anonymous rankings now display the server’s playful pseudonyms, with a ranked fallback when none is supplied. Entering a SHiFT name in the visit form reveals an optional sharing question. Staying anonymous is the default, and editing the name resets the choice. Sharing still requires confirmation after a matching visit in the same browser.
+
 ## 2026-12-22 — AFK global leaderboard
 
 The AFK directory shows global visitor and host rankings even when no lobbies are active. Names stay private by default. Guests can opt into name permission when requesting a visit, then use the same browser to show their name after a matching visit or withdraw permission. The page links both community Discords and the support page, and uses the FU logo with a still image for reduced motion.

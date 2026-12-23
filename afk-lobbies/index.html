@@ -218,6 +218,10 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
 @media(max-width:475px){.brand{gap:10px}svg{width:38px;height:38px}.tools{gap:8px}.tools select{padding:7px}article{padding:14px}}
 #requestForm .share-name{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
 #websiteConsent{flex:0 0 20px;width:20px;height:20px;min-height:0;margin:1px 0;accent-color:var(--aqua)}
+.share-prompt{padding:12px;margin:12px 0;border:1px solid #39737a;border-radius:9px;background:#102b36}
+.share-prompt h3{font-size:17px;margin:0 0 8px;overflow-wrap:anywhere}
+.share-prompt .quick{margin-bottom:8px}
+.share-prompt button[aria-pressed=true]{color:var(--aqua);border-color:var(--aqua);background:#17433e}
 .community-links a:not(.support-link){font-weight:750;border-color:#6975de;color:#f6f6ff;background:#3745a1}
 .community-links a:hover{border-color:var(--aqua)}
 @media(max-width:560px){
@@ -321,8 +325,15 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
         <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp">
       </label>
       <p class="note" id="nameHelp">Match capitalization exactly. Names are unverified. This page sends a lobby-specific hash with your choices. Your name stays in this browser unless you opt into public rankings below.</p>
-      <label class="share-name"><input id="websiteConsent" type="checkbox"> Show my SHiFT name on this website’s host and visitor rankings for 30 days.</label>
-      <p class="note">Optional. If selected, your name is sent privately to the server with a browser secret. After a matching visit, use Manage public name on this page in this browser and click Show my name. You can withdraw anytime.</p>
+      <input id="websiteConsent" type="checkbox" hidden>
+      <div class="share-prompt" id="sharePrompt" hidden role="group" aria-labelledby="shareQuestion">
+        <h3 id="shareQuestion">Show <bdi id="shareTypedName"></bdi> on the Global Leaderboard?</h3>
+        <div class="quick">
+          <button type="button" id="shareYes" aria-pressed="false">Yes, share my name</button>
+          <button type="button" id="shareNo" aria-pressed="true">Stay anonymous</button>
+        </div>
+        <p class="note">Optional. Sharing covers host and visitor rankings for 30 days. After a matching visit, open Manage public name on this page in the same browser and select Show my name to confirm. You can withdraw there anytime.</p>
+      </div>
       <div id="buildFields">
         <label>Vault Hunter<select id="hunter"></select></label>
         <label id="choiceLabel">Build<select id="buildChoice"></select></label>
@@ -901,7 +912,7 @@ async function loadChoices() {
 }
 function openPicker(row) {
   current=row;
-  byId('websiteConsent').checked=false;
+  updateSharePrompt();
   completed=false;
   catalog=null;
   configureSettings(row);
@@ -932,10 +943,26 @@ picker.onclose=()=>{
   byId('codes').replaceChildren();
   byId('inputs').replaceChildren();
   guest.value='';
+  updateSharePrompt();
   guest.readOnly=false;
   guest.setCustomValidity('');
 };
-guest.oninput=()=>guest.setCustomValidity('');
+let sharedName='';
+function setSharing(enabled) {
+  sharedName=enabled ? guest.value.trim() : '';
+  byId('websiteConsent').checked=enabled;
+  byId('shareYes').setAttribute('aria-pressed',String(enabled));
+  byId('shareNo').setAttribute('aria-pressed',String(!enabled));
+}
+function updateSharePrompt() {
+  const name=guest.value.trim();
+  setSharing(false);
+  byId('shareTypedName').textContent=name;
+  byId('sharePrompt').hidden=!name;
+}
+byId('shareYes').onclick=()=>setSharing(true);
+byId('shareNo').onclick=()=>setSharing(false);
+guest.oninput=()=>{guest.setCustomValidity('');updateSharePrompt();};
 form.onsubmit=async event=>{
   event.preventDefault();
   if (pending || completed || send.disabled || !checkAvailability()) return;
@@ -949,9 +976,10 @@ form.onsubmit=async event=>{
   try {prefs=preferences();} catch(error) {message(error.message,true);return;}
   const task=pending={}, lobbyId=current.lobbyId;
   const payload={lobbyId};
+  if (sharedName!==name) setSharing(false);
   if (byId('websiteConsent').checked) {
     try {payload.website=window.leaderboardPrivacy.prepare(name);}
-    catch {message('Browser storage is unavailable. Uncheck public name permission to continue.',true);pending=null;return;}
+    catch {message('Browser storage is unavailable. Select Stay anonymous to continue.',true);pending=null;return;}
   }
   if (!skippingLoot() && hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
   if (Object.keys(prefs).length) payload.preferences=prefs;
@@ -969,7 +997,7 @@ form.onsubmit=async event=>{
     if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
     completed=true;
     guest.value='';
-    byId('websiteConsent').checked=false;
+    updateSharePrompt();
     if (fields.has('serials')) fields.get('serials').value='';
     byId('pickFields').hidden=send.hidden=retry.hidden=true;
     const time=new Date(data.expiresAt).toLocaleTimeString();

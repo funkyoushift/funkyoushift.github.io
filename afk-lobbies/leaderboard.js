@@ -51,7 +51,9 @@
       for (const row of data.rows) {
         const li=document.createElement('li'), rank=document.createElement('span'), name=document.createElement('span'), score=document.createElement('span');
         rank.className='rank'; rank.textContent='#'+row.place;
-        name.textContent=typeof row.name==='string' && row.name ? row.name : selected==='visitors' ? 'Private visitor' : 'Private host';
+        const alias=typeof row.pseudonym==='string' && row.pseudonym.trim() ? row.pseudonym :
+          (selected==='visitors' ? 'Vault Keeper' : 'Loot Gremlin')+' '+row.place;
+        name.textContent=typeof row.name==='string' && row.name ? row.name : alias;
         score.className='score';
         const value=row[selected];
         score.textContent=selected==='visitors'
