@@ -120,7 +120,7 @@ function safeLink(value) {
 let calculated;
 async function loadCalculated(serial) {
   if (!calculated) {
-    calculated=fetch('./calculated-cards.json?v=cards70-1',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
+    calculated=fetch('./calculated-cards.json?v=guest-builds-1',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
       .then(async response=>{
         if (!response.ok) throw Error();
         const data=await response.json();
@@ -133,7 +133,7 @@ async function loadCalculated(serial) {
 
 async function loadCatalog(validCode,signal) {
   if (catalog) return catalog;
-  const response=await fetch('./catalog.json?v=cards70-1',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
+  const response=await fetch('./catalog.json?v=guest-builds-1',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
   if (!response.ok) throw Error();
   const data=await response.json();
   if (data.version!==1 || !Array.isArray(data.items)) throw Error();
@@ -159,7 +159,7 @@ async function loadCatalog(validCode,signal) {
   return catalog;
 }
 
-export function browse({codes,validCode,inspectCodes,apply,element}) {
+export function browse({codes,validCode,serialLimit,inspectCodes,apply,element}) {
   const dialog=document.getElementById('lootCatalog');
   const search=byId('Search'), source=byId('Source'), sort=byId('Sort'), rows=byId('Rows');
   const mode=byId('Mode'), clear=byId('Clear'), confirm=byId('Apply'), warning=byId('Alert');
@@ -398,6 +398,8 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     }
     body.append(details,element('code',item.serial));
     pick.textContent=selected.has(item.serial)?'Remove from request':'Add to request';
+    pick.disabled=!selected.has(item.serial) && item.serial.length>serialLimit;
+    if (pick.disabled) pick.textContent='Code exceeds this host’s '+serialLimit.toLocaleString()+' character limit';
     pick.onclick=()=>{preview.close();toggle(item,index);};
     preview.showModal();
     preview.scrollTop=0;
@@ -431,6 +433,11 @@ export function browse({codes,validCode,inspectCodes,apply,element}) {
     change.type='button';
     change.className='itemPick';
     change.setAttribute('aria-label',(picked?'Remove ':'Add ')+item.name);
+    if (!picked && item.serial.length>serialLimit) {
+      change.disabled=true;
+      change.textContent='Code too long';
+      text.append(element('div','This host allows '+serialLimit.toLocaleString()+' characters per code.','note'));
+    }
     change.onclick=()=>toggle(item,index);
     const heading=element('div',null,'lootHeading');
     heading.append(text,change);

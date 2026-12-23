@@ -254,6 +254,12 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
 .leaderboard>label{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--soft)}
 #leaderStatus,#privacyStatus{margin-top:10px}.leader-empty{padding:16px 0}
 </style>
+<style>
+body.winter{--aqua:#9ee9ff;--orange:#b6dfff;--line:#426478;background-color:#101a28;background-image:radial-gradient(ellipse at top right,#21465c,transparent 42rem),radial-gradient(circle,#b8dcf044 1px,transparent 2px);background-size:auto,37px 37px;background-attachment:fixed}
+.page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.page-options select{padding:5px 8px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to lobbies</a>
@@ -273,6 +279,10 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   </div>
   <span id="state" role="status">Connecting…</span>
 </header>
+<div class="page-options" aria-label="Page preferences">
+  <label>Language <select id="pageLanguage"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+  <label><input id="winterTheme" type="checkbox"> Winter theme</label>
+</div>
 <p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
 <div class="tools">
   <strong id="count" aria-live="polite"></strong>
@@ -337,6 +347,7 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
       <div id="buildFields">
         <label>Vault Hunter<select id="hunter"></select></label>
         <label id="choiceLabel">Build<select id="buildChoice"></select></label>
+        <p id="buildHelp" class="note" hidden></p>
       </div>
       <section id="settings" hidden>
         <h3>Customize this visit</h3>
@@ -418,6 +429,9 @@ footer{margin-top:18px;gap:10px}footer p{max-width:75ch}
   </div>
 </dialog>
 <script src="./leaderboard.js" defer></script>
+<script src="./afk-legacy-builds.js"></script>
+<script src="./guest-builds.js"></script>
+<script src="./page-preferences.js" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -474,7 +488,7 @@ function buildPanel(row) {
   const panel=element('div',null,'classes'), classes=element('dl');
   panel.append(element('small','Builds by class'),classes);
   for (const hunter of hunters) {
-    const build=row.builds[hunter];
+    const build=row.builds?.[hunter];
     const fixed=build?.mode==='fixed', random=build?.mode==='random';
     const label=random ? 'Random per visit' : fixed ? build.label || 'Fixed build' : 'No build';
     classes.append(element('dt',hunter),element('dd',label,random?'random':fixed?'':'absent'));
@@ -490,8 +504,8 @@ function card(row) {
   box.append(element('small','SHiFT host'),host,element('p',title+' · Host-reported','kind'));
   const cap=allowed(row).serials;
   if (cap) {
-    const size=cap==='unlimited'?'128 KiB per visit':'up to '+cap.toLocaleString()+' per visit';
-    box.append(element('p','Automatic loot follows the host label. Pick your own legit or modded items · '+size+'. The game may change or reject items.','caution'));
+    const size=cap==='unlimited'?'host-authorized unlimited count, up to 128 KiB per visit':'up to '+cap.toLocaleString()+' per visit';
+    box.append(element('p','Automatic loot follows the host label. Pick your own legit or modded items without a host password · '+size+'. The game may change or reject items.','caution'));
   }
   const ids=new Set(row.offers.map(offer=>offer.id));
   if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
@@ -515,8 +529,8 @@ function card(row) {
   if (customizable) box.append(element('small','Host defaults','defaultLabel'));
   box.append(offers);
   if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
-  if (ids.has('loot') && row.builds && typeof row.builds==='object' && !Array.isArray(row.builds)) box.append(buildPanel(row));
-  const builds=hunters.some(key=>eligible(row,key));
+  if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
+  const builds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
   if (typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId) && (customizable || builds)) {
     const button=element('button',customizable ? (builds ? 'Choose build & settings' : 'Customize my visit') : 'Choose my build','choose');
     button.type='button';
@@ -640,23 +654,28 @@ function skippingLoot() {
   return fields.get('loot')?.valueAsNumber===0;
 }
 const codeBudget=131072, bodyBudget=135168;
+const serialChars=()=>msbtGuestBuilds.charLimit(current);
 const byteSize=text=>new TextEncoder().encode(text).byteLength;
 const canExpand=cap=>cap==='unlimited' || cap>60;
-const validCode=code=>typeof code==='string' && code.length<=1024 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
-function inspectCodes(codes) {
+const validCode=code=>typeof code==='string' && code.length<=8192 && /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_`{/}~]+$/.test(code);
+function codeCountLimit() {
   const cap=current.limits.serials;
-  const quantity=hunter.value ? fields.get('loot')?.valueAsNumber : undefined;
+  const quantity=fields.get('loot')?.valueAsNumber;
   const target=current.offers.find(o=>o.id==='loot')?.value ?? current.limits.loot;
   const limit=Number.isInteger(quantity) ? quantity : canExpand(cap) ? Infinity : target ?? Infinity;
-  const max=Math.min(cap==='unlimited' ? Infinity : cap,limit);
+  return Math.min(cap==='unlimited' ? Infinity : cap,limit);
+}
+function inspectCodes(codes) {
+  const max=codeCountLimit();
   const bytes=codes.length ? byteSize(JSON.stringify(codes)) : 0;
   const count=codes.length.toLocaleString()+(Number.isFinite(max)?' / '+max.toLocaleString():'');
   let error='';
   if (codes.length>max) error='Your loot selection allows at most '+max.toLocaleString()+' custom item codes.';
+  else if (codes.some(code=>code.length>serialChars())) error='This host allows at most '+serialChars().toLocaleString()+' characters per code.';
   else if (bytes>codeBudget) error='Remove some codes to fit the 128 KiB limit.';
   else {
     const bad=codes.findIndex(code=>!validCode(code));
-    if (bad>=0) error='Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to 1,024 characters.';
+    if (bad>=0) error='Check custom code '+(bad+1)+'. Use one complete, case-sensitive @U code per line, up to '+serialChars().toLocaleString()+' characters.';
   }
   return {codes,error,usage:count+(codes.length===1?' code':' codes')+' · '+bytes.toLocaleString()+' / '+codeBudget.toLocaleString()+' bytes'};
 }
@@ -668,7 +687,7 @@ function checkCodes() {
   if (field.disabled) return;
   const state=inspectCodes(field.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean));
   const {error,usage}=state;
-  const exact=state.codes.length && !hunter.value;
+  const exact=state.codes.length && (!hunter.value || choice.selectedOptions[0]?.build?.source==='community');
   meter.textContent=usage+(error?' · '+error:exact?' · Only your selected items. No host fill.':'');
   meter.classList.toggle('problem',!!error);
   field.setAttribute('aria-invalid',String(!!error));
@@ -679,11 +698,12 @@ async function browseLoot(event) {
   button.disabled=true;
   button.textContent='Loading loot catalog…';
   try {
-    const {browse}=await import('./loot-catalog.js?v=cards70-2');
+    const {browse}=await import('./loot-catalog.js?v=guest-builds-1');
     if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
-    browse({codes:checkCodes().codes,validCode,inspectCodes,element,apply(codes) {
+    browse({codes:checkCodes().codes,validCode,serialLimit:serialChars(),inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');
       checkCodes();
+      updateBuildLimits();
       previewVisit();
     }});
   } catch {
@@ -704,6 +724,7 @@ function updateLoot() {
   if (skip) byId('choiceLabel').hidden=true;
   else byId('choiceLabel').hidden=!hunter.value;
   checkCodes();
+  updateBuildLimits();
 }
 function configureSettings(row) {
   fields.clear();
@@ -737,8 +758,8 @@ function configureSettings(row) {
       field.setAttribute('autocorrect','off');
       field.placeholder='One encoded @U code per line';
       field.setAttribute('aria-describedby','codeInfo codeMeter');
-      field.oninput=checkCodes;
-      label.append(' · '+(max==='unlimited' ? 'Unlimited count' : 'Max '+max.toLocaleString()));
+      field.oninput=()=>{checkCodes();updateBuildLimits();};
+      label.append(' · '+(max==='unlimited' ? 'Unlimited count · host authorized' : 'Max '+max.toLocaleString()));
     } else {
       field.type='number';
       field.inputMode='numeric';
@@ -754,9 +775,10 @@ function configureSettings(row) {
     }
     label.append(field);
     if (key==='serials') {
-      const rule='Your item list replaces the host’s loot. The list sets the quantity. If you also select a build, your codes come first and the quantity caps the combined selection.';
-      const info=element('p',rule+' Keep the exact case of each @U code. Each code allows 1,024 characters and the full list allows 128 KiB including formatting.','note');
+      const rule='Your item list replaces the host’s loot. Your codes come first if you choose a build. An explicit loot quantity caps the combined selection.';
+      const info=element('p',rule+' Keep the exact case of each @U code. This host allows '+serialChars().toLocaleString()+' characters per code and 128 KiB for the full list including formatting.','note');
       info.id='codeInfo';
+      const legacy=element('p','Older hosts may skip class mods for a different class. Match your class to the items you request.','note');
       const meter=element('p');
       meter.id='codeMeter';
       meter.setAttribute('role','status');
@@ -765,6 +787,7 @@ function configureSettings(row) {
       browse.id='browseLoot';
       browse.onclick=browseLoot;
       byId('codes').append(browse,element('p','Choosing items only fills this form. Delivery requires a sent request and a matching visit.','note'),label,meter,info,element('p','The server and host receive these codes privately. They are not published. Guest items may be modded, must pass game validation and are not guaranteed delivery.','note'));
+      if (!Object.hasOwn(row.limits || {},'serial_chars')) byId('codes').append(legacy);
       checkCodes();
     } else byId('inputs').append(label);
   }
@@ -782,8 +805,10 @@ function previewVisit() {
   }
   const field=fields.get('serials');
   const count=field && !field.disabled ? field.value.split(/\r?\n/).filter(s=>s.trim()).length : 0;
-  if (count && !hunter.value) summary.push(count+' selected items only');
-  else if (skippingLoot()) summary.push('Loot skipped');
+  const build=choice.selectedOptions[0]?.build;
+  if (skippingLoot()) summary.push('Loot skipped');
+  else if (build?.source==='community') summary.push((count+build.count).toLocaleString()+' selected items only');
+  else if (count && !hunter.value) summary.push(count+' selected items only');
   byId('visitPreview').textContent=summary.join(' · ');
 }
 byId('pickFields').addEventListener('input',previewVisit);
@@ -818,7 +843,7 @@ byId('skipProgress').onclick=()=>{
   byId('shortcutInfo').textContent='Skipping customizable progression boosts. Other settings are unchanged.';
   previewVisit();
 };
-function preferences() {
+function preferences(buildCodes=null) {
   const values={};
   for (const [key,field] of fields) {
     if (field.disabled || !field.value.trim()) continue;
@@ -829,11 +854,17 @@ function preferences() {
       values.serials=codes;
     } else values[key]=field.valueAsNumber;
   }
-  if (values.serials && !hunter.value) {
+  if (buildCodes) {
+    const codes=[...(values.serials || []),...buildCodes];
+    const {error}=inspectCodes(codes);
+    if (error) throw Error(error);
+    values.serials=codes;
+  }
+  if (values.serials && (!hunter.value || buildCodes)) {
     // Older hosts count a blank quantity as permission to fill the rest.
     // Bulk lists above the host target use the existing expansion contract.
-    if (values.serials.length<=current.limits.loot) values.loot=values.serials.length;
-    else delete values.loot;
+    if (values.loot===undefined && Number.isSafeInteger(current.limits.loot) && values.serials.length<=current.limits.loot)
+      values.loot=values.serials.length;
   }
   if (!hunter.value && !Object.keys(values).length) throw Error('Choose a build or change at least one setting. For all defaults, just join the lobby.');
   return values;
@@ -848,8 +879,9 @@ function available() {
 function checkAvailability() {
   const row=available();
   const paused=offline || !row || JSON.stringify(allowed(row))!==JSON.stringify(allowed(current)) ||
+    msbtGuestBuilds.charLimit(row)!==serialChars() ||
     (!fields.size && !hunters.some(h=>eligible(row,h))) ||
-    (!skippingLoot() && hunter.value && !eligible(row,hunter.value));
+    (!skippingLoot() && hunter.value && !(eligible(row,hunter.value) || msbtGuestBuilds.compatible(row,hunter.value)));
   if (paused) {
     send.disabled=true;
     message(offline ? 'Directory offline. Your choices are still here. Wait for the connection to return.' :
@@ -863,7 +895,37 @@ function checkAvailability() {
 function showChoices() {
   choice.replaceChildren();
   byId('choiceLabel').hidden=!hunter.value;
-  for (const item of catalog?.get(hunter.value) || []) choice.add(new Option(item.label,item.id));
+  if (hunter.value) choice.add(new Option('Choose a build',''));
+  for (const item of catalog?.get(hunter.value) || []) {
+    const option=new Option(item.label,item.source==='community' ? 'community:'+item.id : item.id);
+    option.build=item;
+    choice.add(option);
+  }
+  choice.value='';
+  updateBuildLimits();
+  explainBuild();
+}
+function updateBuildLimits() {
+  if (!current || !current.limits?.serials) return;
+  const manual=fields.get('serials')?.value.split(/\r?\n/).filter(s=>s.trim()).length || 0;
+  const max=codeCountLimit();
+  for (const option of choice.options) {
+    const build=option.build;
+    if (build?.source!=='community') continue;
+    const blocked=manual+build.count>max;
+    option.disabled=blocked;
+    option.textContent=build.label+(blocked?' · exceeds '+max.toLocaleString()+' code limit':'');
+  }
+  explainBuild();
+}
+function explainBuild() {
+  const selected=choice.selectedOptions[0]?.build;
+  const help=byId('buildHelp');
+  help.hidden=!hunter.value;
+  help.textContent=selected?.source==='community' ?
+    'This approved build replaces host loot with its exact item list. Join with '+hunter.value+'. Your own codes come first. A quantity or host limit must fit the full list.'+
+      (Object.hasOwn(current.limits || {},'serial_chars')?'':' Older hosts may skip off-class class mods.') :
+    'Choose a build for your class. Join with the matching class to receive it.';
 }
 async function api(path,options={}) {
   const response=await fetch(new URL(path,endpoint),{credentials:'omit',cache:'no-store',
@@ -874,6 +936,7 @@ async function api(path,options={}) {
   return data;
 }
 async function loadChoices() {
+  const priorHunter=hunter.value, priorChoice=choice.value;
   const task=pending={};
   catalog=null;
   retry.hidden=true;
@@ -882,22 +945,34 @@ async function loadChoices() {
   hunter.replaceChildren();choice.replaceChildren();
   message('Loading available builds…');
   try {
-    const data=await api('builds?lobby='+current.lobbyId);
+    const direct=hunters.some(key=>eligible(current,key));
+    const community=hunters.some(key=>msbtGuestBuilds.compatible(current,key));
+    const [directResult,communityResult]=await Promise.allSettled([
+      direct ? api('builds?lobby='+current.lobbyId) : Promise.resolve({builds:{}}),
+      community ? msbtGuestBuilds.list(window.msbtAfkLegacyBuilds) : Promise.resolve([])
+    ]);
     if (pending!==task) return;
     const choices=new Map();
     for (const key of hunters) {
-      const items=data.builds?.[key];
-      if (!eligible(current,key) || !Array.isArray(items)) continue;
-      const valid=items.filter(b=>typeof b?.id==='string' && b.id && typeof b.label==='string' && b.label.trim());
-      if (valid.length) choices.set(key,valid);
+      const items=directResult.status==='fulfilled' ? directResult.value.builds?.[key] : null;
+      const valid=eligible(current,key) && Array.isArray(items) ?
+        items.filter(b=>typeof b?.id==='string' && b.id && typeof b.label==='string' && b.label.trim()).map(b=>({...b,label:'Host build · '+b.label})) : [];
+      const communityItems=communityResult.status==='fulfilled' && msbtGuestBuilds.compatible(current,key) ?
+        communityResult.value.filter(b=>b.hunter===key).map(b=>({...b,label:'Community items · '+b.label+' · '+b.count+' items'})) : [];
+      if (valid.length || communityItems.length) choices.set(key,[...valid,...communityItems]);
     }
     if (!choices.size) throw Error('404');
     catalog=choices;
-    if (fields.size) hunter.add(new Option('Host default · no build request',''));
+    hunter.add(new Option('Host default · no build request',''));
     for (const key of choices.keys()) hunter.add(new Option(key,key));
+    hunter.value=choices.has(priorHunter) ? priorHunter : '';
     showChoices();
+    if (priorChoice && [...choice.options].some(option=>option.value===priorChoice)) choice.value=priorChoice;
+    explainBuild();
     updateLoot();
-    message('');
+    message(priorHunter && (!hunter.value || (priorChoice && !choice.value)) ?
+      'Your previous build is unavailable. Choose another build or use the host default.' :
+      communityResult.status==='rejected' ? 'Community builds are unavailable. Other available settings remain usable.' : '');
     if (checkAvailability()) send.disabled=false;
   } catch (error) {
     if (pending!==task) return;
@@ -916,7 +991,7 @@ function openPicker(row) {
   completed=false;
   catalog=null;
   configureSettings(row);
-  const hasBuilds=hunters.some(key=>eligible(row,key));
+  const hasBuilds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
   byId('pickTitle').textContent=fields.size ? 'Customize my visit' : 'Choose my build';
   byId('buildFields').hidden=!hasBuilds;
   byId('pickFields').disabled=false;
@@ -933,7 +1008,8 @@ function openPicker(row) {
   if (hasBuilds) loadChoices();
   else send.disabled=!checkAvailability();
 }
-hunter.onchange=()=>{showChoices();checkCodes();checkAvailability();};
+hunter.onchange=()=>{showChoices();checkCodes();previewVisit();checkAvailability();};
+choice.onchange=()=>{explainBuild();checkCodes();previewVisit();};
 retry.onclick=loadChoices;
 byId('dismiss').onclick=()=>picker.close();
 picker.onclose=()=>{
@@ -972,8 +1048,8 @@ form.onsubmit=async event=>{
     guest.reportValidity();
     return;
   }
-  let prefs;
-  try {prefs=preferences();} catch(error) {message(error.message,true);return;}
+  const selected=choice.selectedOptions[0]?.build;
+  if (!skippingLoot() && hunter.value && !selected) {message('Choose a build or use the host default.',true);return;}
   const task=pending={}, lobbyId=current.lobbyId;
   const payload={lobbyId};
   if (sharedName!==name) setSharing(false);
@@ -981,11 +1057,21 @@ form.onsubmit=async event=>{
     try {payload.website={...window.leaderboardPrivacy.prepare(name),auto:true};}
     catch {message('Browser storage is unavailable. Select Stay anonymous to continue.',true);pending=null;return;}
   }
-  if (!skippingLoot() && hunter.value && choice.value) Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
-  if (Object.keys(prefs).length) payload.preferences=prefs;
+  if (!skippingLoot() && hunter.value && selected && selected.source!=='community')
+    Object.assign(payload,{hunter:hunter.value,buildId:choice.value});
   send.disabled=byId('pickFields').disabled=retry.disabled=true;
   message('Sending your request…');
   try {
+    if (selected?.source==='community' && !skippingLoot()) {
+      const manual=fields.get('serials')?.value.split(/\r?\n/).filter(s=>s.trim()).length || 0;
+      if (manual+selected.count>codeCountLimit())
+        throw Error('The selected build and your own codes exceed the current quantity or host limit. Adjust your selection.');
+    }
+    const buildCodes=selected?.source==='community' && !skippingLoot() ?
+      await msbtGuestBuilds.resolve(selected,window.msbtAfkLegacyBuilds) : null;
+    if (pending!==task || !checkAvailability()) return;
+    const prefs=preferences(buildCodes);
+    if (Object.keys(prefs).length) payload.preferences=prefs;
     const input=new TextEncoder().encode(lobbyId+'\n'+name);
     const digest=await crypto.subtle.digest('SHA-256',input);
     if (pending!==task || !checkAvailability()) return;
@@ -1002,16 +1088,17 @@ form.onsubmit=async event=>{
     if (fields.has('serials')) fields.get('serials').value='';
     byId('pickFields').hidden=send.hidden=retry.hidden=true;
     const time=new Date(data.expiresAt).toLocaleTimeString();
-    const selection=payload.hunter ? ' for '+hunter.value+' · '+choice.selectedOptions[0].textContent : '';
+    const selection=selected ? ' for '+hunter.value+' · '+choice.selectedOptions[0].textContent : '';
     message('Request received'+selection+'. Join this lobby before '+time+' with the matching name'+
-      (payload.hunter?' and class':'')+'. Otherwise the host’s defaults apply.'+
+      (selected?' and class':'')+'. Otherwise the host’s defaults apply.'+
       (payload.website?' Your name will appear automatically after a matching join. Use Manage public name to check or withdraw it.':''));
     byId('dismiss').focus();
   } catch (error) {
     if (pending!==task) return;
-    retry.hidden=!payload.hunter || !['400','404','409','410','422'].includes(error.message);
+    retry.hidden=!selected || !['400','404','409','410','422'].includes(error.message);
     message(!retry.hidden ? 'This build or lobby may have changed. Reload the available builds.' :
       ['400','404','409','410','422'].includes(error.message) ? 'Request rejected. Check your choices and whether the lobby is still active.' :
+      !/^\d{3}$/.test(error.message) ? error.message :
       error.message==='413' ? 'Your request exceeds 132 KiB. Remove some item codes and try again.' :
       error.message==='429' ? 'Too many requests. Wait a minute before trying again.' :
       'Could not confirm your request. Check your connection before trying again.',true);
