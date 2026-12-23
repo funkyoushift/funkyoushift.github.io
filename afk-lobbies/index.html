@@ -624,7 +624,7 @@ function card(row) {
     view.onclick=async()=>{
       view.disabled=true;
       try {
-        const {openHostGallery}=await import('./host-loot-gallery.js?v=host-gallery-1');
+        const {openHostGallery}=await import('./host-loot-gallery.js?v=host-gallery-2');
         openHostGallery(row,element,view);
       } catch {view.textContent='Gallery unavailable · retry';}
       finally {view.disabled=false;}
@@ -799,7 +799,7 @@ async function browseLoot(event) {
   button.disabled=true;
   button.textContent='Loading loot catalog…';
   try {
-    const {browse}=await import('./loot-catalog.js?v=guest-builds-1');
+    const {browse}=await import('./loot-catalog.js?v=host-gallery-2');
     if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
     browse({codes:checkCodes().codes,validCode,serialLimit:serialChars(),inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');

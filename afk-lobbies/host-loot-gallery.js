@@ -1,4 +1,4 @@
-import {loadCatalog,loadCalculated,viewOptions,defaultView,modes} from './loot-catalog.js?v=host-gallery-1';
+import {loadCatalog,loadCalculated,viewOptions,defaultView,modes} from './loot-catalog.js?v=host-gallery-2';
 
 const origin='https://msbt-community-library.screename53.workers.dev';
 const hunters=new Set(['Amon','C4SH','Harlowe','Loveless','Rafa','Vex']);
