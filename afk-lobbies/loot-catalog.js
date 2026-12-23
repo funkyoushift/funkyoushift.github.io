@@ -118,7 +118,7 @@ function safeLink(value) {
 
 // Only unmatched items use the offline calculator export. Never infer a match by title.
 let calculated;
-async function loadCalculated(serial) {
+export async function loadCalculated(serial) {
   if (!calculated) {
     calculated=fetch('./calculated-cards.json?v=guest-builds-1',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
       .then(async response=>{
@@ -131,7 +131,7 @@ async function loadCalculated(serial) {
   return (await calculated)?.[serial];
 }
 
-async function loadCatalog(validCode,signal) {
+export async function loadCatalog(validCode,signal) {
   if (catalog) return catalog;
   const response=await fetch('./catalog.json?v=guest-builds-1',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
   if (!response.ok) throw Error();
@@ -157,6 +157,22 @@ async function loadCatalog(validCode,signal) {
   catalog={lookup,items,sources:[...sources].sort(collator.compare),options:catalogOptions(items),
     enriched:data.items.some(item=>item?.listing || item?.classification)};
   return catalog;
+}
+
+const root='https://save-editor.be/GZO/Borderlands4/codes/cards-26007962-r1/';
+const digest=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
+export const modes={game:'In-Game',full:'Full Details',original:'User Image',tackle:'Tacklebox',calc:'MSBT preview',reference:'Item image'};
+export function viewOptions(item) {
+  const x=item.gzoCard, views={};
+  if(digest(x?.hash)&&digest(x.gameHash)) views.game=[root+'game/'+x.hash+'.png?v='+x.gameHash];
+  if(digest(x?.full)&&!x.missing&&Number.isInteger(x.pages)&&x.pages>=1&&x.pages<=10)
+    views.full=Array.from({length:x.pages},(_,i)=>root+'details/'+x.full+'-'+i+'.png');
+  const url=cardUrl(item.card),tackle=cardUrl(item.tackleboxCard);
+  if(url&&item.card.source!=='Lootlemon')views.original=[url];
+  if(tackle&&tackle!==url)views.tackle=[tackle];
+  if(!Object.keys(views).length)views.calc=[];
+  if(url&&item.card.source==='Lootlemon')views.reference=[url];
+  return views;
 }
 
 export function browse({codes,validCode,serialLimit,inspectCodes,apply,element}) {
@@ -257,9 +273,6 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     }
     return refs;
   }
-  const root='https://save-editor.be/GZO/Borderlands4/codes/cards-26007962-r1/';
-  const digest=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
-  const modes={game:'In-Game',full:'Full Details',original:'User Image',tackle:'Tacklebox',calc:'MSBT preview',reference:'Item image'};
   let preferred='game';
   const buttons=byId('Views');
   const observer=typeof IntersectionObserver==='function' ? new IntersectionObserver(entries=>{
@@ -269,18 +282,6 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     }
   },{root:rows,rootMargin:'220px 0px'}) : null;
 
-  function viewOptions(item) {
-    const x=item.gzoCard, views={};
-    if(digest(x?.hash)&&digest(x.gameHash)) views.game=[root+'game/'+x.hash+'.png?v='+x.gameHash];
-    if(digest(x?.full)&&!x.missing&&Number.isInteger(x.pages)&&x.pages>=1&&x.pages<=10)
-      views.full=Array.from({length:x.pages},(_,i)=>root+'details/'+x.full+'-'+i+'.png');
-    const url=cardUrl(item.card),tackle=cardUrl(item.tackleboxCard);
-    if(url&&item.card.source!=='Lootlemon')views.original=[url];
-    if(tackle&&tackle!==url)views.tackle=[tackle];
-    if(!Object.keys(views).length)views.calc=[];
-    if(url&&item.card.source==='Lootlemon')views.reference=[url];
-    return views;
-  }
   function viewButtons(node,choices,select){
     node.replaceChildren();
     for(const choice of choices){

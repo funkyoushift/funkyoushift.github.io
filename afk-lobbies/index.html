@@ -468,6 +468,29 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     <button type="button" id="cardPick" class="choose">Add</button>
   </div>
 </dialog>
+<dialog id="hostLootGallery" aria-labelledby="hostLootTitle">
+  <small>Public host offering</small>
+  <h2 id="hostLootTitle">Offered loot</h2>
+  <p id="hostLootInfo" class="note"></p>
+  <div id="hostLootBody"></div>
+  <div class="actions">
+    <button type="button" id="hostLootPrev">Previous</button>
+    <span id="hostLootPage" role="status"></span>
+    <button type="button" id="hostLootNext">Next</button>
+    <button type="button" id="hostLootClose" autofocus>Close</button>
+  </div>
+</dialog>
+<style>
+#hostLootGallery{width:min(760px,96vw);max-width:96vw}
+.hostLootRow{border-top:1px solid var(--line);padding:12px 0;min-width:0}
+.hostLootRow h3{margin:0 0 5px;overflow-wrap:anywhere}
+.hostLootRow .cardSurface{margin:8px 0}
+.hostLootRow .cardSurface img{max-width:100%;height:auto}
+.hostLootRow .calculated{padding:12px}
+.hostLootRow details code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}
+#hostLootPage{align-self:center;font-size:13px}
+#hostLootGallery .actions{margin-top:12px}
+</style>
 <script src="./leaderboard.js?v=public-host-names-1" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
@@ -535,6 +558,28 @@ function buildPanel(row) {
   }
   return panel;
 }
+function hostLinks(row) {
+  const links=element('div',null,'lootRefs');
+  const seen=new Set();
+  for (const value of Array.isArray(row.links) ? row.links.slice(0,8) : []) {
+    if (typeof value!=='string' || value.length>2048) continue;
+    let url;
+    try {url=new URL(value);} catch {continue;}
+    if (url.protocol!=='https:' || url.username || url.password || url.port ||
+        !url.hostname.includes('.') || seen.has(url.href)) continue;
+    seen.add(url.href);
+    const domain=url.hostname.toLowerCase();
+    const label=domain==='discord.gg' || (['discord.com','www.discord.com','discordapp.com','www.discordapp.com'].includes(domain) && url.pathname.startsWith('/invite/')) ?
+      'Discord invite' : ['twitch.tv','www.twitch.tv'].includes(domain) ? 'Twitch' :
+      ['youtube.com','www.youtube.com','youtu.be'].includes(domain) ? 'YouTube' :
+      ['instagram.com','www.instagram.com'].includes(domain) ? 'Instagram' :
+      ['x.com','www.x.com','twitter.com','www.twitter.com'].includes(domain) ? 'X' : domain;
+    const link=element('a',label+' ↗');
+    link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+    links.append(link);
+  }
+  return links.children.length ? links : null;
+}
 function card(row) {
   const box=element('article');
   const [title,color]=types.get(typeOf(row));
@@ -542,6 +587,8 @@ function card(row) {
   const host=element('h2');
   host.append(element('bdi',row.hostName));
   box.append(element('small','SHiFT host'),host,element('p',title+' · Host-reported','kind'));
+  const links=hostLinks(row);
+  if (links) box.append(links);
   const cap=allowed(row).serials;
   if (cap) {
     const size=cap==='unlimited'?'host-authorized unlimited count, up to 128 KiB per visit':'up to '+cap.toLocaleString()+' per visit';
@@ -570,6 +617,20 @@ function card(row) {
   box.append(offers);
   if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
   if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
+  if (ids.has('loot') && /^[a-f0-9]{32}$/.test(row.lootPreview?.previewId || '') &&
+      ['all','random'].includes(row.lootPreview?.mode)) {
+    const view=element('button','View offered loot','choose');
+    view.type='button';
+    view.onclick=async()=>{
+      view.disabled=true;
+      try {
+        const {openHostGallery}=await import('./host-loot-gallery.js?v=host-gallery-1');
+        openHostGallery(row,element,view);
+      } catch {view.textContent='Gallery unavailable · retry';}
+      finally {view.disabled=false;}
+    };
+    box.append(view);
+  }
   const builds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
   if (typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId) && (customizable || builds)) {
     const button=element('button',customizable ? (builds ? 'Choose build & settings' : 'Customize my visit') : 'Choose my build','choose');
