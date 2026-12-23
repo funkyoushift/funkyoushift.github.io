@@ -28,6 +28,7 @@ const server=http.createServer(async(req,res)=>{
     const generated=(serial,contentHash='c'.repeat(64))=>({serialHash:createHash('sha256').update(serial).digest('hex'),contentHash});
     const listing={hostName:'Host',offers:[{id:'loot'}],lootType:'mixed',lootSource:'host',
       expiresAt:Date.now()+150000,lootPreview:{previewId,mode:'random',counts:{guaranteed:1,pool:26}},
+      lobbyId:'b'.repeat(32),limits:{loot:10,serials:10},
       links:['https://discord.gg/example','https://twitch.tv/example','javascript:alert(1)','https://user:pass@example.com/']};
     const headers={'Access-Control-Allow-Origin':'*'};
     await page.route('**/*',async route=>{
@@ -60,10 +61,15 @@ const server=http.createServer(async(req,res)=>{
     });
     await page.route('**/afk-lobbies/catalog.json*',route=>{
       catalogCalls++;
-      return route.fulfill({json:{version:1,items:[{name:'Exact GZO',serial:'@Uabc',
+      return route.fulfill({json:{version:1,items:[{name:'Exact GZO',serial:'@Uabc',listing:'Modded',
         sources:[{name:'GZO',url:'https://save-editor.be/GZO/Borderlands4/Codes.html'}],
         gzoCard:{hash:'a'.repeat(64),gameHash:'b'.repeat(64),full:'c'.repeat(64),pages:2},
-        tackleboxCard:{source:'Tacklebox',url:'https://godroll.the-tacklebox.fish/api/images/11111111-1111-4111-8111-111111111111'}}]}});
+        card:{source:'GZO',url:'https://save-editor.be/GZO/Borderlands4/codes/Modded/Creator/original.png'},
+        tackleboxCard:{source:'Tacklebox',url:'https://godroll.the-tacklebox.fish/api/images/11111111-1111-4111-8111-111111111111'}},
+        {name:'Legit GZO',serial:'@U0',listing:'Legit',
+          sources:[{name:'GZO',url:'https://save-editor.be/GZO/Borderlands4/Codes.html'}],
+          card:{source:'GZO',url:'https://save-editor.be/GZO/Borderlands4/codes/Legit/Creator/original.png'},
+          gzoCard:{hash:'d'.repeat(64),gameHash:'e'.repeat(64)}}]}});
     });
     await page.route('**/afk-lobbies/calculated-cards.json*',route=>{
       calcCalls++;return route.fulfill({json:{version:1,cards:{'@Ucustom':{title:'Calculated custom',sections:[{label:'Level',lines:['Lvl 70']}]}}}});
@@ -82,11 +88,15 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(previewCalls,1);assert.equal(catalogCalls,1);
     assert.equal(cardCalls.length,0);
     assert.equal(await page.getByText('Guaranteed · 1 ×').count(),1);
+    assert.match(await page.locator('.hostLootRow').first().locator('img').getAttribute('src'),/codes\/Modded\/Creator\/original\.png/);
+    const legit=page.locator('.hostLootRow').filter({hasText:'Legit GZO'});
+    await legit.scrollIntoViewIfNeeded();
+    assert.match(await legit.locator('img').getAttribute('src'),/\/game\//);
     await page.getByRole('button',{name:'Full Details'}).click();
     assert.equal(await page.locator('.hostLootRow').first().locator('img').count(),2);
     await page.getByRole('button',{name:'Tacklebox'}).click();
     assert.equal(await page.locator('.hostLootRow').first().locator('img').count(),1);
-    assert.equal(await page.getByRole('link',{name:'GZO ↗'}).count(),1);
+    assert.equal(await page.locator('.hostLootRow').first().getByRole('link',{name:'GZO ↗'}).count(),1);
     await page.getByRole('button',{name:'Next'}).click();
     await page.getByText('Random pool · 1 ×').waitFor();
     await page.getByRole('button',{name:'Next'}).click();
@@ -112,6 +122,21 @@ const server=http.createServer(async(req,res)=>{
     assert.equal(cardCalls.length,2);
     await page.getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#hostLootGallery').evaluate(el=>el.open),false);
+    await page.getByRole('button',{name:'Choose build & settings'}).click();
+    await page.getByRole('button',{name:'Browse loot catalog'}).click();
+    await page.getByRole('button',{name:'Filters',exact:true}).click();
+    await page.locator('#catalogListing').selectOption('Modded');
+    await page.getByRole('button',{name:'Filters',exact:true}).click();
+    const mod=page.locator('#catalogRows .lootRow').filter({hasText:'Exact GZO'});
+    await mod.scrollIntoViewIfNeeded();
+    assert.match(await mod.locator('img').getAttribute('src'),/codes\/Modded\/Creator\/original\.png/);
+    await mod.getByRole('button',{name:'In-Game'}).click();
+    assert.match(await mod.locator('img').getAttribute('src'),/\/game\//);
+    await page.locator('#catalogViews').getByRole('button',{name:'Automatic'}).click();
+    await mod.locator('img').waitFor();
+    assert.match(await mod.locator('img').getAttribute('src'),/codes\/Modded\/Creator\/original\.png/);
+    await page.locator('#catalogCancel').click();
+    await page.locator('#dismiss').click();
     assert(calcCalls<=1);
     console.log('Headless host gallery, safe links, pagination and verified build passed.');
   } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}

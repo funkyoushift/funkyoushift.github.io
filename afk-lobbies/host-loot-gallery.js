@@ -1,4 +1,4 @@
-import {loadCatalog,loadCalculated,viewOptions,modes} from './loot-catalog.js?v=host-gallery-1';
+import {loadCatalog,loadCalculated,viewOptions,defaultView,modes} from './loot-catalog.js?v=host-gallery-1';
 
 const origin='https://msbt-community-library.screename53.workers.dev';
 const hunters=new Set(['Amon','C4SH','Harlowe','Loveless','Rafa','Vex']);
@@ -140,13 +140,14 @@ export function openHostGallery(row,element,trigger) {
         }
       }
     }
+    const initial=found ? defaultView(found,views) : choices[0];
     for (const choice of choices) {
       const button=element('button',modes[choice]);button.type='button';button.dataset.view=choice;
-      button.setAttribute('aria-pressed',String(choice===choices[0]));
+      button.setAttribute('aria-pressed',String(choice===initial));
       button.onclick=()=>select(choice);
       tabs.append(button);
     }
-    selected=choices[0];
+    selected=initial;
     if (choices.length>1) node.append(tabs);
     node.append(caption,frame,code);
     if (typeof IntersectionObserver==='function') {

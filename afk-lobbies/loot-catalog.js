@@ -161,18 +161,29 @@ export async function loadCatalog(validCode,signal) {
 
 const root='https://save-editor.be/GZO/Borderlands4/codes/cards-26007962-r1/';
 const digest=s=>typeof s==='string' && /^[0-9a-f]{64}$/.test(s);
-export const modes={game:'In-Game',full:'Full Details',original:'User Image',tackle:'Tacklebox',calc:'MSBT preview',reference:'Item image'};
+export const modes={auto:'Automatic',game:'In-Game',full:'Full Details',original:'Uploaded image',tackle:'Tacklebox',calc:'MSBT preview',reference:'Item image'};
 export function viewOptions(item) {
   const x=item.gzoCard, views={};
   if(digest(x?.hash)&&digest(x.gameHash)) views.game=[root+'game/'+x.hash+'.png?v='+x.gameHash];
   if(digest(x?.full)&&!x.missing&&Number.isInteger(x.pages)&&x.pages>=1&&x.pages<=10)
     views.full=Array.from({length:x.pages},(_,i)=>root+'details/'+x.full+'-'+i+'.png');
   const url=cardUrl(item.card),tackle=cardUrl(item.tackleboxCard);
-  if(url&&item.card.source!=='Lootlemon')views.original=[url];
+  if(url&&item.card.source==='Tacklebox')views.tackle=[url];
+  else if(url&&item.card.source!=='Lootlemon')views.original=[url];
   if(tackle&&tackle!==url)views.tackle=[tackle];
   if(!Object.keys(views).length)views.calc=[];
   if(url&&item.card.source==='Lootlemon')views.reference=[url];
   return views;
+}
+
+// Uploaded artwork is the most useful starting view for custom modded items.
+// Explicit view choices remain available, and legit items retain their game view.
+export function defaultView(item,options=viewOptions(item)) {
+  if (item?.listing==='Modded') {
+    if (options.original) return 'original';
+    if (options.tackle) return 'tackle';
+  }
+  return options.game ? 'game' : Object.keys(options)[0];
 }
 
 export function browse({codes,validCode,serialLimit,inspectCodes,apply,element}) {
@@ -273,7 +284,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     }
     return refs;
   }
-  let preferred='game';
+  let preferred='auto';
   const buttons=byId('Views');
   const observer=typeof IntersectionObserver==='function' ? new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){
@@ -295,7 +306,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
       for(const b of node.children)b.setAttribute('aria-pressed',String(current===b.dataset.view));
     };
   }
-  const setPreferred=viewButtons(buttons,['game','full','original'],choice=>{
+  const setPreferred=viewButtons(buttons,['auto','game','full','original','tackle'],choice=>{
     preferred=choice;
     setPreferred(choice);
     for(const card of rows.children)card.selectView?.(choice);
@@ -321,7 +332,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     parent.append(tabs,caption,frame);
     const x=item.gzoCard;
     function select(mode){
-      const choice=options[mode]?mode:choices[0];
+      const choice=mode==='auto' ? defaultView(item,options) : options[mode]?mode:choices[0];
       if(choice===current && frame.children.length && !frame.dataset.failed)return;
       current=choice;mark(current);
       if(!large)parent.activeView=current;
