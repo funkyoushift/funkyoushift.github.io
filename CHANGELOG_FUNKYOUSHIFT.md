@@ -1,6 +1,10 @@
+## 2026-12-23 — Public host leaderboard names
+
+Host rankings now show the real public name for hosts who have previously listed a lobby or chosen to share their name. Unshared or explicitly hidden host names are omitted and original rank positions are preserved. Visitor display choices and pseudonyms remain available. A headless check covered named and anonymous host rows and visitor rankings.
+
 ## 2026-12-23 — AFK winter scenery
 
-The optional winter theme now includes animated snowfall, snowbanks, snowy pine trees and a snowman. The two locally served WebP illustrations total 21,622 bytes and come from OpenClipart's CC0 collection ([Snowman by algotruneman](https://openclipart.org/detail/101005), [Pine in winter by MichaelOpdenacker](https://openclipart.org/detail/181699)). The scene stays behind the lobby controls and reduced-motion users get static scenery. Headless desktop and mobile checks verified the animation, saved toggle, no winter asset requests with the theme off, and reduced-motion behavior. All 81 HTML pages passed validation.
+The optional winter theme now includes animated snowfall, snowbanks, snowy pine trees and a snowman. The two locally served WebP illustrations total 21,622 bytes and come from OpenClipart's CC0 collection ([Snowman by algotruneman](https://openclipart.org/detail/101005), [Pine in winter by MichaelOpdenacker](https://openclipart.org/detail/181699)). The scenery stays behind the lobby controls. The separate Falling snow checkbox is remembered and starts enabled, and the animation slows for reduced-motion users. Headless desktop and mobile checks verified visible animation, saved preferences, no winter asset requests with the theme off, and reduced-motion behavior. All 81 HTML pages passed validation.
 
 ## 2026-12-22 — Automatic AFK leaderboard sharing
 
