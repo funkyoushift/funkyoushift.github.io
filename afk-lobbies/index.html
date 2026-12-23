@@ -277,14 +277,17 @@ body.winter .skip{z-index:3}
 .winter-tree.right-inner{right:22%;height:54%;bottom:22%}
 .winter-tree.right{right:1%;height:88%}
 .winter-snowman{background-image:url('./winter-snowman.webp');width:clamp(48px,7vw,96px);height:66%;left:45%;bottom:12%}
-.winter-snow{position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
-.winter-flake{position:absolute;top:-2rem;left:var(--x);color:#edf8ff;opacity:var(--opacity);font:var(--size)/1 'Segoe UI Symbol',Arial,sans-serif;animation:winter-fall var(--duration) var(--delay) linear infinite}
-@keyframes winter-fall{to{transform:translate3d(var(--drift),calc(100vh + 3rem),0) rotate(40deg)}}
+.winter-snow{display:none;position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+body.winter.snowfall-enabled .winter-snow{display:block}
+.winter-flake{position:absolute;top:-2rem;left:var(--x);color:#fff;opacity:var(--opacity);font:var(--size)/1 'Segoe UI Symbol',Arial,sans-serif;text-shadow:0 0 3px #c4e9ff,0 1px 2px #577c98;animation:winter-fall var(--duration) var(--delay) linear infinite;will-change:transform}
+.winter-flake.dot{width:var(--size);height:var(--size);border-radius:50%;background:#f4fbff;box-shadow:0 0 3px #bde5ff}
+@keyframes winter-fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--drift),calc(100vh + 4rem),0) rotate(35deg)}}
 @media(min-width:1100px){.winter-snowman{left:auto;right:1%;width:clamp(40px,5.4vw,86px);height:74%;bottom:8%}.winter-tree.right{right:8%}}
-@media(max-width:640px){.winter-landscape{height:88px}.winter-tree.left-inner,.winter-tree.right-inner{display:none}.winter-snowman{left:45%;height:63%}.winter-flake:nth-child(n+17){display:none}}
-@media(prefers-reduced-motion:reduce){.winter-snow{display:none}}
+@media(max-width:640px){.winter-landscape{height:88px}.winter-tree.left-inner,.winter-tree.right-inner{display:none}.winter-snowman{left:45%;height:63%}.winter-flake:nth-child(n+29){display:none}}
+@media(prefers-reduced-motion:reduce){.winter-flake{animation-duration:calc(var(--duration) * 2);animation-delay:calc(var(--delay) * 2);will-change:auto}}
 .page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.page-options [hidden]{display:none}
 .page-options select{padding:5px 8px}
 </style>
 </head>
@@ -318,6 +321,7 @@ body.winter .skip{z-index:3}
 <div class="page-options" aria-label="Page preferences">
   <label>Language <select id="pageLanguage"><option value="en">English</option><option value="de">Deutsch</option></select></label>
   <label><input id="winterTheme" type="checkbox"> Winter theme</label>
+  <label id="snowfallOption" hidden><input id="winterSnowfall" type="checkbox" checked> Falling snow</label>
 </div>
 <p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
 <div class="tools">
@@ -467,7 +471,7 @@ body.winter .skip{z-index:3}
 <script src="./leaderboard.js" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=winter-scene-2" defer></script>
+<script src="./page-preferences.js?v=falling-snow-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';

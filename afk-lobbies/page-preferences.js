@@ -2,7 +2,7 @@
    Catalog item names and community submissions remain in their source language. */
 (() => {
   const de=new Map(Object.entries({
-    'Language':'Sprache','Winter theme':'Winterdesign','Skip to lobbies':'Zu den Lobbys springen',
+    'Language':'Sprache','Winter theme':'Winterdesign','Falling snow':'Fallender Schnee','Skip to lobbies':'Zu den Lobbys springen',
     'Tools':'Werkzeuge','BL4 library':'BL4-Bibliothek','Builds':'Builds','Global Leaderboard':'Globale Rangliste',
     'Discord':'Discord','Live AFK lobbies':'Live-AFK-Lobbys','Connecting…':'Verbindung wird hergestellt …',
     'Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.':'Wähle eine Lobby und suche im Spiel nach dem SHiFT-Namen des Hosts. Prüfe vorher die Boni und den Loot-Typ.',
@@ -53,31 +53,37 @@
     'Checking for renewals before listings expire.':'Prüft vor Ablauf auf Verlängerungen.',
   }));
   const language=document.getElementById('pageLanguage'), winter=document.getElementById('winterTheme');
+  const snowToggle=document.getElementById('winterSnowfall'), snowOption=document.getElementById('snowfallOption');
   let lang='en';
   try {
     lang=localStorage.getItem('afkLanguage')==='de'?'de':'en';
     winter.checked=localStorage.getItem('afkWinter')==='true';
+    snowToggle.checked=localStorage.getItem('afkSnowfall')!=='false';
   } catch {}
   language.value=lang;
   const snowfall=document.querySelector('.winter-snow');
   function applyWinter() {
     document.body.classList.toggle('winter',winter.checked);
+    document.body.classList.toggle('snowfall-enabled',winter.checked && snowToggle.checked);
+    snowOption.hidden=!winter.checked;
     if (!snowfall) return;
     snowfall.replaceChildren();
-    if (!winter.checked) return;
+    if (!winter.checked || !snowToggle.checked) return;
     const flakes=document.createDocumentFragment();
-    for (let index=0;index<30;index++) {
+    const count=56;
+    for (let index=0;index<count;index++) {
       const flake=document.createElement('span');
-      const duration=12+(index*7)%13;
-      const snowflake=index%3===0;
-      flake.className='winter-flake';
-      flake.textContent=snowflake?'❄︎':'•';
+      const duration=9+(index*7)%10;
+      const snowflake=index%4===0;
+      flake.className='winter-flake'+(snowflake?'':' dot');
+      if (snowflake) flake.textContent='❄︎';
       flake.style.setProperty('--x',((index*37+11)%100)+'%');
-      flake.style.setProperty('--size',(snowflake?9+index%7:5+index%5)+'px');
-      flake.style.setProperty('--opacity',String(.3+(index%5)*.1));
+      flake.style.setProperty('--size',(snowflake?16+index%7:4+index%5)+'px');
+      flake.style.setProperty('--opacity',String(.55+(index%5)*.07));
       flake.style.setProperty('--duration',duration+'s');
-      flake.style.setProperty('--delay',-(index*5%duration)+'s');
-      flake.style.setProperty('--drift',((index*11)%62-31)+'px');
+      // Spread the first frame across the viewport immediately.
+      flake.style.setProperty('--delay',-(index/count*duration)+'s');
+      flake.style.setProperty('--drift',((index*11)%90-45)+'px');
       flakes.append(flake);
     }
     snowfall.append(flakes);
@@ -117,6 +123,10 @@
   winter.addEventListener('change',()=>{
     applyWinter();
     try {localStorage.setItem('afkWinter',String(winter.checked));} catch {}
+  });
+  snowToggle.addEventListener('change',()=>{
+    applyWinter();
+    try {localStorage.setItem('afkSnowfall',String(snowToggle.checked));} catch {}
   });
   applyLanguage();
 })();
