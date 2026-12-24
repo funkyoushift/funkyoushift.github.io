@@ -44,10 +44,57 @@ export function openHostGallery(row,element,trigger) {
   const dialog=byId('Gallery'), body=byId('Body'), info=byId('Info'), title=byId('Title');
   const prev=byId('Prev'), next=byId('Next'), pageLabel=byId('Page');
   const state={row,remote:0,offset:0,cache:new Map(),build:null,sequence:0,catalog:null};
+  let cardTimer=null, cardFetch=false;
+  const cardRequests=new Map();
+  function scheduleCards(delay=300) {
+    if (cardTimer || cardFetch || active!==state || !dialog.open || !cardRequests.size) return;
+    cardTimer=setTimeout(()=>{cardTimer=null;void fetchCards();},delay);
+  }
+  async function fetchCards() {
+    if (active!==state || !dialog.open) return;
+    for (const [serial,entry] of cardRequests) {
+      entry.listeners=entry.listeners.filter(listener=>listener.live());
+      if (!entry.listeners.length) cardRequests.delete(serial);
+    }
+    const fresh=[...cardRequests].filter(([,entry])=>!entry.submitted);
+    const batch=(fresh.length?fresh:[...cardRequests]).slice(0,8);
+    if (!batch.length) return;
+    cardFetch=true;
+    try {
+      const response=await fetch(origin+'/afk/loot-card-requests',{
+        method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',
+        signal:AbortSignal.timeout(15000),body:JSON.stringify({previewId:preview.previewId,
+          serials:batch.map(([serial])=>serial),...(!fresh.length?{poll:true}:{})})});
+      if (!response.ok) throw Error('Unavailable');
+      const result=await response.json();
+      if (!result?.ok || !Array.isArray(result.cards)) throw Error('Unavailable');
+      for (const [serial,entry] of batch) {
+        const card=result.cards.find(row=>row?.serial===serial);
+        entry.submitted=true;
+        if (card?.pending===true && Date.now()-entry.started<300000) continue;
+        cardRequests.delete(serial);
+        for (const listener of entry.listeners) if (listener.live()) listener.receive(generatedCard(card));
+      }
+    } catch {
+      for (const [serial,entry] of batch) {
+        cardRequests.delete(serial);
+        for (const listener of entry.listeners) if (listener.live()) listener.receive(null);
+      }
+    } finally {
+      cardFetch=false;
+      scheduleCards([...cardRequests.values()].some(entry=>!entry.submitted)?300:30000);
+    }
+  }
+  function requestHostCard(serial,listener) {
+    if (!cardRequests.has(serial)) cardRequests.set(serial,{listeners:[],submitted:false,started:Date.now()});
+    cardRequests.get(serial).listeners.push(listener);
+    // A fresh visible card should not have to wait for a pending poll timer.
+    clearTimeout(cardTimer);cardTimer=null;scheduleCards();
+  }
   active=state;
   const live=seq=>active===state && dialog.open && state.sequence===seq;
   const catalog=loadCatalog(validCode).catch(()=>null);
-  dialog.onclose=()=>{if(active===state) active=null;state.sequence++;trigger?.focus();};
+  dialog.onclose=()=>{if(active===state) active=null;clearTimeout(cardTimer);cardTimer=null;cardRequests.clear();state.sequence++;trigger?.focus();};
   byId('Close').onclick=()=>dialog.close();
   prev.onclick=()=>move(-1);
   next.onclick=()=>move(1);
@@ -88,7 +135,7 @@ export function openHostGallery(row,element,trigger) {
       if (loaded || !node.isConnected) return;
       loaded=true;
       const seq=version, choice=selected;
-      const generated=!found && generatedCard(item);
+      const generated=choice==='calc' && generatedCard(item);
       if (generated) {
         try {
           const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
@@ -115,7 +162,14 @@ export function openHostGallery(row,element,trigger) {
         const result=await loadCalculated(item.serial);
         if (!node.isConnected || seq!==version) return;
         if (!result || typeof result.title!=='string' || !Array.isArray(result.sections)) {
-          caption.textContent='Card unavailable for this exact serial.';return;
+          if (!state.build && state.cache.get(state.remote)?.automaticCards && item.serial.length<=8192) {
+            caption.textContent='Waiting for the host to calculate this card…';
+            requestHostCard(item.serial,{live:()=>node.isConnected && seq===version,receive:card=>{
+              if (!card) {caption.textContent='Card unavailable at the moment.';return;}
+              item.generatedCard=card;loaded=false;void load();
+            }});
+          } else caption.textContent='Card unavailable for this exact serial.';
+          return;
         }
         caption.textContent='MSBT · Calculated offline. Unverified in game.';
         const box=element('div',null,'calculated');
@@ -154,7 +208,7 @@ export function openHostGallery(row,element,trigger) {
       const observer=new IntersectionObserver(entries=>{
         if (entries.some(entry=>entry.isIntersecting)) {observer.disconnect();void load();}
         else if (!node.isConnected) observer.disconnect();
-      },{root:dialog,rootMargin:!found && generatedCard(item) ? '0px' : '200px'});
+      },{root:dialog,rootMargin:!found ? '0px' : '200px'});
       observer.observe(node);
     } else queueMicrotask(()=>void load());
     return node;

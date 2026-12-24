@@ -24,7 +24,7 @@ const server=http.createServer(async(req,res)=>{
     const digest=createHash('sha256').update(JSON.stringify(folder)).digest('hex');
     const build={hunter:'Vex',mode:'fixed',id:folderId,digest};
     let previewCalls=0,folderCalls=0,catalogCalls=0,calcCalls=0;
-    const cardCalls=[];
+    const cardCalls=[], cardRequests=[];
     const generated=(serial,contentHash='c'.repeat(64))=>({serialHash:createHash('sha256').update(serial).digest('hex'),contentHash});
     const listing={hostName:'Host',offers:[{id:'loot'}],lootType:'mixed',lootSource:'host',
       expiresAt:Date.now()+150000,lootPreview:{previewId,mode:'random',counts:{guaranteed:1,pool:26}},
@@ -46,12 +46,19 @@ const server=http.createServer(async(req,res)=>{
           ...Array.from({length:24},(_,i)=>({section:'pool',serial:'@U'+i,count:1}))] :
           [{section:'pool',serial:'@Ugenerated',count:1,generatedCard:generated('@Ugenerated')},
             {section:'pool',serial:'@Ufailed',count:1,generatedCard:generated('@Ufailed','f'.repeat(64))},
-            {section:'pool',serial:'@Ucustom',count:1}];
+            {section:'pool',serial:'@Ucustom',count:1}, {section:'pool',serial:'@Uautomatic',count:1}];
         return json({ok:true,version:1,previewId,mode:'random',counts:listing.lootPreview.counts,
-          page:n,pages:2,items,builds:[build]});
+          page:n,pages:2,items,builds:[build],automaticCards:n===1});
       }
       if (url.pathname==='/folders/'+folderId) {
         folderCalls++;return json({ok:true,id:folderId,digest,status:'approved',folder});
+      }
+      if (url.pathname==='/afk/loot-card-requests') {
+        if (route.request().method()==='OPTIONS') return route.fulfill({status:204,headers:{...headers,'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type'}});
+        const data=route.request().postDataJSON();cardRequests.push(data);
+        assert.equal(data.previewId,previewId);
+        assert.deepEqual(data.serials,['@Uautomatic']);
+        return json({ok:true,cards:[{serial:'@Uautomatic',generatedCard:generated('@Uautomatic')}]});
       }
       if (url.pathname==='/afk/loot-card') {
         cardCalls.push(url);
@@ -121,12 +128,17 @@ const server=http.createServer(async(req,res)=>{
     await failedRow.getByText('@Ufailed').waitFor();
     await page.locator('.hostLootRow').filter({hasText:'@Ucustom'}).scrollIntoViewIfNeeded();
     await page.getByRole('heading',{name:'Calculated custom'}).waitFor();
+    const autoRow=page.locator('.hostLootRow').filter({hasText:'@Uautomatic'});
+    await autoRow.scrollIntoViewIfNeeded();
+    await autoRow.getByText('Host · Calculated card. Unverified in game.').waitFor();
+    await autoRow.locator('img').evaluate(img=>img.decode());
+    assert.equal(cardRequests.length,1);
     await page.getByRole('button',{name:'Vex · Fixed build'}).click();
     await page.getByText('Verified build · 1 items').waitFor();
     assert.equal(folderCalls,1);
     await page.getByRole('button',{name:'Back to offered loot'}).click();
     await page.getByRole('heading',{name:'Custom item'}).first().waitFor();
-    assert.equal(cardCalls.length,2);
+    assert.equal(cardCalls.length,3);
     await page.getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#hostLootGallery').evaluate(el=>el.open),false);
     await page.getByRole('button',{name:'Choose build & settings'}).click();

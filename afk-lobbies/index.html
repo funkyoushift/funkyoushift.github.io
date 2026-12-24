@@ -625,7 +625,7 @@ function card(row) {
     view.onclick=async()=>{
       view.disabled=true;
       try {
-        const {openHostGallery}=await import('./host-loot-gallery.js?v=host-gallery-2');
+        const {openHostGallery}=await import('./host-loot-gallery.js?v=auto-host-cards-1');
         openHostGallery(row,element,view);
       } catch {view.textContent='Gallery unavailable · retry';}
       finally {view.disabled=false;}
