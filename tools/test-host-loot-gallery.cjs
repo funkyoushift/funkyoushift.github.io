@@ -28,7 +28,7 @@ const server=http.createServer(async(req,res)=>{
     const generated=(serial,contentHash='c'.repeat(64))=>({serialHash:createHash('sha256').update(serial).digest('hex'),contentHash});
     const listing={hostName:'Host',offers:[{id:'loot'}],lootType:'mixed',lootSource:'host',
       expiresAt:Date.now()+150000,lootPreview:{previewId,mode:'random',counts:{guaranteed:1,pool:26}},
-      lobbyId:'b'.repeat(32),limits:{loot:10,serials:10},
+      lobbyId:'b'.repeat(32),limits:{loot:10,serials:10,vault_levels:9999},
       links:['https://discord.gg/example','https://twitch.tv/example','javascript:alert(1)','https://user:pass@example.com/']};
     const headers={'Access-Control-Allow-Origin':'*'};
     await page.route('**/*',async route=>{
@@ -37,6 +37,8 @@ const server=http.createServer(async(req,res)=>{
       const json=body=>route.fulfill({json:body,headers});
       if (url.pathname==='/afk/lobbies') return json({ok:true,lobbies:[listing,
         {hostName:'Private preview absent',offers:[],expiresAt:listing.expiresAt}]});
+      if (url.pathname==='/afk/global') return json({ok:true,total:{hosts:4},rows:[
+        {place:3,name:'Public host A',joins:100},{place:4,name:'Public host B',joins:50}]});
       if (url.pathname==='/afk/loot-preview') {
         previewCalls++;
         const n=Number(url.searchParams.get('page'));
@@ -78,6 +80,11 @@ const server=http.createServer(async(req,res)=>{
       body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX2kAAAAASUVORK5CYII=','base64')}));
     await page.goto('http://127.0.0.1:'+server.address().port+'/afk-lobbies/');
     await page.getByRole('button',{name:'View offered loot'}).waitFor();
+    await page.getByText('Showing 2 of 4 ranked hosts with public names.').waitFor();
+    assert.equal(await page.locator('#rankList li').count(),2);
+    assert.match(await page.locator('#rankList').innerText(),/#3/);
+    assert.equal(await page.getByText('Manage visitor name',{exact:true}).count(),1);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
     assert.equal(previewCalls,0);assert.equal(catalogCalls,0);
     assert.equal(await page.getByRole('link',{name:'Discord invite ↗'}).count(),1);
     assert.equal(await page.getByRole('link',{name:'Twitch ↗'}).count(),1);
@@ -123,6 +130,7 @@ const server=http.createServer(async(req,res)=>{
     await page.getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#hostLootGallery').evaluate(el=>el.open),false);
     await page.getByRole('button',{name:'Choose build & settings'}).click();
+    await page.getByLabel('Active Vault Card level').waitFor();
     await page.getByRole('button',{name:'Browse loot catalog'}).click();
     await page.getByRole('button',{name:'Filters',exact:true}).click();
     await page.locator('#catalogListing').selectOption('Modded');

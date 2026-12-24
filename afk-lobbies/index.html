@@ -346,12 +346,13 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 </div>
 <section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
   <div class="leader-head"><div><small>AFK community</small><h2 id="leaderTitle">Global Leaderboard</h2></div><button type="button" id="leaderRefresh">Refresh rankings</button></div>
-  <p>Hosts who have listed a public lobby or chosen to share their leaderboard name appear with their public SHiFT name. Visitors can choose to show their name. Hosts who hide their name can still see their standings in MSBT.</p>
+  <p>Hosts appear here once their ranking is linked to a public SHiFT name. Hidden or unlinked names are omitted, so rank numbers may skip. Hosts can still see their standings in MSBT.</p>
   <label for="leaderMetric">Ranking <select id="leaderMetric"><option value="joins">Hosts by joins</option><option value="runs">Hosts by saved runs</option><option value="items">Hosts by items submitted</option><option value="visitors">Visitors by hosts visited</option></select></label>
   <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
   <ol id="rankList" class="rank-list" hidden></ol>
-  <details class="privacy"><summary>Manage public name</summary>
-    <p>Visitors can use this same browser to check their status or withdraw their public name. Visitor sharing activates automatically after a matching join and lasts 30 days. Hosts manage their website leaderboard name in MSBT. A matching visit does not verify account ownership.</p>
+  <p>Hosting? On the PC, open AFK Lobby, set your public SHiFT name if it differs from your platform name, then open Global Leaderboard and choose Show until hidden. Listing a public lobby can also link your name. An explicit hide choice stays in effect.</p>
+  <details class="privacy"><summary>Manage visitor name</summary>
+    <p>Visitors can use this same browser to check or withdraw their public name. Sharing activates after a matching join and lasts 30 days. A matching visit does not verify account ownership.</p>
     <form id="privacyForm" autocomplete="off">
       <label for="publicName">Exact SHiFT display name<input id="publicName" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
       <button type="submit" id="checkName">Check status</button><button type="button" id="withdrawName">Withdraw public name</button>
@@ -491,16 +492,16 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 #hostLootPage{align-self:center;font-size:13px}
 #hostLootGallery .actions{margin-top:12px}
 </style>
-<script src="./leaderboard.js?v=public-host-names-1" defer></script>
+<script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=falling-snow-1" defer></script>
+<script src="./page-preferences.js?v=public-host-names-2" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
 const labels=new Map(Object.entries({
   level:'Level target',spec:'Specialization',sdu:'Max SDUs',cash:'Cash',eridium:'Eridium',
-  keys:'Keys per card',vault_levels:'Vault card level',challenges:'Challenges',uvhm:'UVHM',
+  keys:'Keys per card',vault_levels:'Active Vault Card level',challenges:'Challenges',uvhm:'UVHM',
   mayhem:'Mayhem',cosmetics:'Cosmetics & vehicle skins',loot:'Loot'
 }));
 const types=new Map([
@@ -839,7 +840,7 @@ function configureSettings(row) {
   byId('skipAll').hidden=!Object.keys(limits).some(key=>key!=='item_level' && key!=='serials');
   byId('lootOnly').hidden=!limits.loot;
   byId('uvhmHelp').hidden=!limits.uvhm;
-  const titles={level:'Character level',spec:'Specialization level',vault_levels:'Vault card level',
+  const titles={level:'Character level',spec:'Specialization level',vault_levels:'Active Vault Card level',
     mayhem:'Mayhem rank',uvhm:'UVHM tier',item_level:'Item level',loot:'Loot quantity',serials:'Custom item codes'};
   for (const [key,max] of Object.entries(limits)) {
     const label=element('label',titles[key] || labels.get(key));

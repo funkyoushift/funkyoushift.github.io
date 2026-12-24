@@ -71,8 +71,12 @@
       }
       list.hidden=!rows.length;
       list.style.display=rows.length ? '' : 'none';
-      status.textContent=rows.length ? 'Rankings updated.' : visitors ?
-        'No rankings yet. Activity will appear here when visits are recorded.' : 'No hosts have shared their public name in these rankings yet.';
+      if (visitors) {
+        status.textContent=rows.length ? 'Rankings updated.' : 'No rankings yet. Activity will appear here when visits are recorded.';
+      } else {
+        const total=Number.isSafeInteger(data.total?.hosts) ? Math.min(25,data.total.hosts) : rows.length;
+        status.textContent=total ? 'Showing '+rows.length.toLocaleString()+' of '+total.toLocaleString()+' ranked hosts with public names.' : 'No hosts have joined the rankings yet.';
+      }
       const paginated=selected==='visitors' && (requestedPage>0 || data.total.names>25);
       pager.hidden=!paginated; pager.style.display=paginated?'flex':'none';
       prev.disabled=requestedPage===0; next.disabled=(requestedPage+1)*25>=data.total.names;
@@ -100,7 +104,7 @@
     let entry;
     try { entry=tokens().find(item=>item.name===name); } catch {}
     if (!entry) {
-      privacyStatus.textContent='No permission found in this browser for that exact name. First choose Yes to sharing when requesting a visit.';
+      privacyStatus.textContent='No visitor permission found in this browser for that exact name. Visitors must choose Yes to sharing when requesting a visit. Hosts manage their name on the PC in MSBT.';
       return;
     }
     privacyStatus.textContent='Checking permission…';
