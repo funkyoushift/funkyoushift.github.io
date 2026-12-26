@@ -5,6 +5,9 @@
     'Language':'Sprache','Winter theme':'Winterdesign','Falling snow':'Fallender Schnee','Skip to lobbies':'Zu den Lobbys springen',
     'Tools':'Werkzeuge','BL4 library':'BL4-Bibliothek','Builds':'Builds','Global Leaderboard':'Globale Rangliste',
     'Discord':'Discord','Live AFK lobbies':'Live-AFK-Lobbys','Connecting…':'Verbindung wird hergestellt …',
+    'Lobby page visitors':'Besucher der Lobbyseite','Visitors who customized a visit':'Besucher mit angepasstem Besuch',
+    'Counts unavailable':'Zahlen nicht verfügbar','How we count':'So zählen wir',
+    'Since December 26, 2026, we count each browser once using a random ID saved on this device. Your first accepted build or settings request counts even if you never join the lobby. We skip browsers that block storage or opt out of tracking. The counters store no names or choices.':'Seit dem 26. Dezember 2026 erfassen wir jeden Browser einmal über eine zufällige ID auf diesem Gerät. Die erste angenommene Anfrage für einen Build oder eigene Einstellungen zählt als Anpassung, auch ohne Lobbybeitritt. Browser mit gesperrtem Speicher oder aktivem Tracking-Widerspruch werden nicht mitgezählt. Die Zähler speichern weder Namen noch gewählte Optionen.',
     'Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.':'Wähle eine Lobby und suche im Spiel nach dem SHiFT-Namen des Hosts. Prüfe vorher die Boni und den Loot-Typ.',
     'Loot':'Loot','All lobbies':'Alle Lobbys','Legit':'Legit','Modded':'Modifiziert','Mixed':'Gemischt',
     'Unverified':'Ungeprüft','No loot':'Kein Loot','Refresh':'Aktualisieren',
@@ -95,7 +98,7 @@
   // Capture only static controls. Names, build labels and catalog content are
   // supplied by users or services and must retain their original spelling.
   const selectors=[
-    '.page-options label','.skip','nav .bar a:not(.logo)','header h1','.intro',
+    '.page-options label','.activity dt','.activity summary','.activity p','.skip','nav .bar a:not(.logo)','header h1','.intro',
     '.tools label','#filter option','#refresh','#hintStatic',
     '.leader-head small','.leader-head h2','#leaderRefresh',
     'label[for="leaderMetric"]','#leaderMetric option','#leaderboard > p','.privacy summary','.privacy > p',

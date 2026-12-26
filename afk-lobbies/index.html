@@ -285,10 +285,30 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 @media(min-width:1100px){.winter-snowman{left:auto;right:1%;width:clamp(40px,5.4vw,86px);height:74%;bottom:8%}.winter-tree.right{right:8%}}
 @media(max-width:640px){.winter-landscape{height:88px}.winter-tree.left-inner,.winter-tree.right-inner{display:none}.winter-snowman{left:45%;height:63%}.winter-flake:nth-child(n+29){display:none}}
 @media(prefers-reduced-motion:reduce){.winter-flake{animation-duration:calc(var(--duration) * 2);animation-delay:calc(var(--delay) * 2);will-change:auto}}
-.page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .page-options [hidden]{display:none}
 .page-options select{padding:5px 8px}
+.activity{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(105deg,#132d34,#112130 65%)}
+.activity dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 500px;margin:0}
+.activity dl div{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:0 14px}
+.activity dl div+div{border-left:1px solid var(--line);padding-left:clamp(14px,4vw,48px)}
+.activity dt{color:var(--soft);font-size:14px;font-weight:600;grid-column:2;grid-row:2}
+.activity dd{display:contents;margin:0}
+.activity svg{grid-row:1/3;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.activity strong{grid-column:2;grid-row:1;font-size:clamp(24px,3vw,32px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.activity dl div:first-child svg,.activity summary{color:var(--aqua)}
+.activity details,.activity>p{font-size:13px;color:var(--soft)}
+.activity summary{cursor:pointer;font-weight:600}
+.activity details[open]{flex-basis:100%}
+.activity details p{margin-top:6px;max-width:84ch}
+@media(max-width:600px){
+  .activity{padding:14px;gap:10px}
+  .activity dl div{display:flex;flex-direction:column-reverse;align-items:start;justify-content:flex-end;gap:4px;padding-right:6px}
+  .activity dt{font-size:13px;line-height:1.3}
+  .activity dd{display:flex;align-items:center;gap:7px;max-width:100%}
+  .activity svg{width:20px;height:20px}
+}
 </style>
 </head>
 <body>
@@ -323,6 +343,29 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   <label><input id="winterTheme" type="checkbox"> Winter theme</label>
   <label id="snowfallOption" hidden><input id="winterSnowfall" type="checkbox" checked> Falling snow</label>
 </div>
+<section class="activity" aria-label="AFK lobby activity">
+  <dl aria-live="polite" aria-atomic="true">
+    <div>
+      <dt>Lobby page visitors</dt>
+      <dd>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5q4 1 4 5.5"/></svg>
+        <strong id="pageVisitors">…</strong>
+      </dd>
+    </div>
+    <div>
+      <dt>Visitors who customized a visit</dt>
+      <dd>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+        <strong id="customVisitors">…</strong>
+      </dd>
+    </div>
+  </dl>
+  <p id="activityError" role="status" hidden>Counts unavailable</p>
+  <details>
+    <summary>How we count</summary>
+    <p>Since December 26, 2026, we count each browser once using a random ID saved on this device. Your first accepted build or settings request counts even if you never join the lobby. We skip browsers that block storage or opt out of tracking. The counters store no names or choices.</p>
+  </details>
+</section>
 <p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
 <div class="tools">
   <strong id="count" aria-live="polite"></strong>
@@ -495,7 +538,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=public-host-names-2" defer></script>
+<script src="./page-preferences.js?v=activity-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -705,6 +748,7 @@ function schedule() {
 }
 async function refresh() {
   if (document.hidden || inFlight) return;
+  if (Date.now()>=nextActivityRead) refreshActivity();
   clearTimeout(timer);
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000);
@@ -1039,6 +1083,55 @@ async function api(path,options={}) {
   if (!data.ok) throw Error('Unavailable');
   return data;
 }
+function activityId() {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack==='1') return;
+  try {
+    const key='afkPageVisitor';
+    let id=localStorage.getItem(key);
+    if (!/^[a-f0-9]{32}$/.test(id)) {
+      id=crypto.randomUUID().replaceAll('-','');
+      localStorage.setItem(key,id);
+    }
+    return id;
+  } catch {return undefined;}
+}
+let nextActivityRead=0, registeredVisitor, lastCounts;
+function showActivity(counts) {
+  const {visitors,customized}=counts||{};
+  if (!Number.isSafeInteger(visitors) || !Number.isSafeInteger(customized) ||
+      customized<0 || customized>visitors) return false;
+  // An older background read can arrive after an accepted customization.
+  if (lastCounts && (visitors<lastCounts.visitors || customized<lastCounts.customized)) return true;
+  lastCounts=counts;
+  byId('activityError').hidden=true;
+  for (const [id,value] of [['pageVisitors',visitors],['customVisitors',customized]]) {
+    const text=value.toLocaleString(byId('pageLanguage').value);
+    if (byId(id).textContent!==text) byId(id).textContent=text;
+  }
+  return true;
+}
+async function refreshActivity() {
+  nextActivityRead=Date.now()+300000;
+  let visitorId;
+  try {
+    // Serialize first-time ID creation when the directory opens in multiple tabs.
+    if (!registeredVisitor) visitorId=navigator.locks ?
+      await navigator.locks.request('afkPageVisitor',activityId) : activityId();
+    const data=await api('activity',visitorId ? {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({visitorId})} : {});
+    if (!showActivity(data.activity)) throw Error('Invalid counts');
+    if (visitorId) registeredVisitor=visitorId;
+  } catch {
+    if (lastCounts) return;
+    // A rate-limited registration can still use the read-only totals.
+    if (visitorId) {
+      try {if (showActivity((await api('activity')).activity)) return;} catch {}
+    }
+    byId('pageVisitors').textContent=byId('customVisitors').textContent='—';
+    byId('activityError').hidden=false;
+  }
+}
+byId('pageLanguage').addEventListener('change',()=>showActivity(lastCounts));
 async function loadChoices() {
   const priorHunter=hunter.value, priorChoice=choice.value;
   const task=pending={};
@@ -1180,9 +1273,11 @@ form.onsubmit=async event=>{
     const digest=await crypto.subtle.digest('SHA-256',input);
     if (pending!==task || !checkAvailability()) return;
     const nameHash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
-    const body=JSON.stringify({...payload,nameHash});
+    let body=JSON.stringify({...payload,nameHash,visitorId:registeredVisitor});
+    if (registeredVisitor && byteSize(body)>bodyBudget) body=JSON.stringify({...payload,nameHash});
     if (byteSize(body)>bodyBudget) throw Error('413');
     const data=await api('requests',{method:'POST',headers:{'Content-Type':'application/json'},body});
+    if (data.activity) showActivity(data.activity);
     if (pending!==task) return;
     if (!Number.isFinite(data.expiresAt) || data.expiresAt<=Date.now()) throw Error('410');
     completed=true;
@@ -1224,7 +1319,7 @@ function activity() {
 for (const event of ['pointerdown','keydown','wheel','touchstart']) {
   document.addEventListener(event,activity,{passive:true});
 }
-refreshButton.onclick=()=>{lastActivity=Date.now();refresh();};
+refreshButton.onclick=()=>{lastActivity=Date.now();nextActivityRead=0;refresh();};
 function pause() {
   clearTimeout(timer);
   clearTimeout(expiryTimer);
