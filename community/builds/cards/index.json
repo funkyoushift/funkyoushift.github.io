@@ -4009,12 +4009,24 @@
   ]
  },
  "masochist-rafa": {
-  "digest": "bc087a0b2b5b9b4fa2c30c2196b9078de27a37486804f94c2e6b4fb9f057aa54",
+  "digest": "43e755f624e617a07ffc0b31adec0f54e6159988c7b5c260869e9ac289284ab1",
   "cards": [
    [
-    "b642c59d9d0bb27eca071c7d",
+    "64ac29f98b20263123ee81e1",
     "weapon",
-    "Synchrotron Synodic Mantra",
+    "Charged Sesquiquadrate Mantra",
+    "Lvl 70"
+   ],
+   [
+    "75c3098fcf65f003e9d24a5b",
+    "weapon",
+    "Churned Scabrous Prince Harming",
+    "Lvl 1"
+   ],
+   [
+    "ac2400c63851233bd4a38f3c",
+    "weapon",
+    "Synchrotron Sublunar Mantra",
     "Lvl 70"
    ],
    [
@@ -4024,9 +4036,27 @@
     "Lvl 70"
    ],
    [
-    "64ac29f98b20263123ee81e1",
-    "weapon",
-    "Charged Sesquiquadrate Mantra",
+    "0996da9cd18b94b5c2384ad9",
+    "repair_kit",
+    "Mini Adrenalized Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "04ed64f2b68b86f294b2efc8",
+    "classmod",
+    "Tenacious Masochist",
+    "Lvl 70"
+   ],
+   [
+    "a38c28c8c6ade6dc27069035",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "bd08a08fe204bb13e4c1ff0c",
+    "enhancement",
+    "Alacritous Hefty Slammer",
     "Lvl 70"
    ],
    [
@@ -4036,40 +4066,10 @@
     "Lvl 2"
    ],
    [
-    "5d986174adb2c3003d7e9ed2",
-    "gadget",
-    "Ancient Jelly",
-    "Lvl 70"
-   ],
-   [
-    "03f60431e00ee689c522fa9b",
-    "gadget",
-    "Ancient Jelly",
-    "Lvl 2"
-   ],
-   [
     "d5177bb5ba1f7d0cd80b7dd8",
     "gadget",
     "Rapid Jelly",
     "Lvl 1"
-   ],
-   [
-    "a38c28c8c6ade6dc27069035",
-    "shield",
-    "Watts 4 Dinner",
-    "Lvl 70"
-   ],
-   [
-    "0996da9cd18b94b5c2384ad9",
-    "repair_kit",
-    "Mini Adrenalized Triple Bypass",
-    "Lvl 70"
-   ],
-   [
-    "bd08a08fe204bb13e4c1ff0c",
-    "enhancement",
-    "Alacritous Hefty Slammer",
-    "Lvl 70"
    ],
    [
     "13a72f2554caadc9789457fb",
@@ -4082,11 +4082,29 @@
     "enhancement",
     "Disgorging Prestidigital Widowmaker",
     "Lvl 70"
+   ],
+   [
+    "b642c59d9d0bb27eca071c7d",
+    "weapon",
+    "Synchrotron Synodic Mantra",
+    "Lvl 70"
+   ],
+   [
+    "5d986174adb2c3003d7e9ed2",
+    "gadget",
+    "Ancient Jelly",
+    "Lvl 70"
+   ],
+   [
+    "03f60431e00ee689c522fa9b",
+    "gadget",
+    "Ancient Jelly",
+    "Lvl 2"
    ]
   ]
  },
  "wyrm-queen-loveless": {
-  "digest": "e662408a79cd3c784e10ee06ccb5ef0db6d74af343eb6bf078e1ebccbbd9ba00",
+  "digest": "f325e62bf3002159fd6e58ab4ed294deba6b336f27328c50d7aabe6d368ee7f2",
   "cards": [
    [
     "38dad6a076d31d77a6a58806",
@@ -4122,6 +4140,12 @@
     "9183ebe066cc973c1732fe6b",
     "classmod",
     "Insatiable Devourer",
+    "Lvl 70"
+   ],
+   [
+    "2e4d27b779e3cd5f2252db76",
+    "weapon",
+    "Scornful Goremaster",
     "Lvl 70"
    ],
    [
@@ -4210,7 +4234,7 @@
   ]
  },
  "vpn-melee-loveless": {
-  "digest": "40e263dd605671d25bee31edd749f95313c793c5fa060d5ba425f4d745ddce7f",
+  "digest": "04b707e3865542f63071e5e7ee1a855c7ed7daafa78ced8768eb9ca59c7cfe42",
   "cards": [
    [
     "3f8627dabb8b8926ca1f460a",
@@ -4269,18 +4293,60 @@
   ]
  },
  "tediore-rafa-peashooter": {
-  "digest": "a6f6422c62284da7681be6ea8e0d813098a20d56004c58e30d7e38c2295b4436",
+  "digest": "d2abb5f2d9ce256533d2b0c047133110d6d1f3186ae13b6c743cad19b0e44345",
   "cards": [
    [
     "a925e2d7f5634d2ab4ce9847",
     "weapon",
-    "Hungry Scraping Astonisher",
+    "Hungry Scraping Astonisher - Corrosive",
+    "Lvl 70"
+   ],
+   [
+    "d73cda5a248d73401a24fd5c",
+    "weapon",
+    "Hungry Scraping Astonisher - Shock",
+    "Lvl 70"
+   ],
+   [
+    "acae80d22937720069ee9c00",
+    "weapon",
+    "Rogue Pre-Emptive Raiden",
     "Lvl 70"
    ],
    [
     "79e9a356b8e3f18565506fa4",
     "weapon",
     "Scraping Astonisher",
+    "Lvl 70"
+   ],
+   [
+    "359a27f6ffbc54a8031f395b",
+    "repair_kit",
+    "Standard Font of Life - Speed",
+    "Lvl 70"
+   ],
+   [
+    "752d81dcf354acaf4f6ae6a6",
+    "gadget",
+    "Sacrificial Draupner",
+    "Lvl 70"
+   ],
+   [
+    "c5d56b5185a04191ebe51965",
+    "enhancement",
+    "Cyclopean Hefty Autophage",
+    "Lvl 70"
+   ],
+   [
+    "1ef18c4b3502cbc36966cb57",
+    "shield",
+    "Watts 4 Dinner - Siphon / Daed-dy O'",
+    "Lvl 70"
+   ],
+   [
+    "decae633c08daeb142e27a79",
+    "classmod",
+    "Devastating Dancer",
     "Lvl 70"
    ],
    [
@@ -4296,30 +4362,6 @@
     "Lvl 70"
    ],
    [
-    "c5d56b5185a04191ebe51965",
-    "enhancement",
-    "Cyclopean Hefty Autophage",
-    "Lvl 70"
-   ],
-   [
-    "decae633c08daeb142e27a79",
-    "classmod",
-    "Devastating Dancer",
-    "Lvl 70"
-   ],
-   [
-    "752d81dcf354acaf4f6ae6a6",
-    "gadget",
-    "Sacrificial Draupner",
-    "Lvl 70"
-   ],
-   [
-    "359a27f6ffbc54a8031f395b",
-    "repair_kit",
-    "Standard Font of Life - Speed",
-    "Lvl 70"
-   ],
-   [
     "a8a4799dbecde3f905585e65",
     "repair_kit",
     "Standard Font of Life - Enrage",
@@ -4329,12 +4371,6 @@
     "24591b38320d99455e1cb1de",
     "repair_kit",
     "Standard Font of Life - Leech",
-    "Lvl 70"
-   ],
-   [
-    "1ef18c4b3502cbc36966cb57",
-    "shield",
-    "Watts 4 Dinner - Siphon / Daed-dy O'",
     "Lvl 70"
    ],
    [
@@ -4589,12 +4625,18 @@
   ]
  },
  "drone-amon-vokunplays": {
-  "digest": "3ebb35f4216421ebd3481d8d306fb473e46fe1594173ba55e9eceeda21ea74b1",
+  "digest": "13fb2244a2237e30eba648168911b4fbae7dcc5efc834161e69eb7c46f555fa9",
   "cards": [
    [
     "8eeab9bc9cad8cd8b5fb8493",
     "weapon",
     "Rusted Globalist Tempered Essence",
+    "Lvl 70"
+   ],
+   [
+    "e1b43bede2cc281237ab829d",
+    "weapon",
+    "Insurgent Exhibition",
     "Lvl 70"
    ],
    [
