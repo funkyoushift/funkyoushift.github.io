@@ -3452,5 +3452,641 @@
     "Lvl 60"
    ]
   ]
+ },
+ "uninstaller-loveless": {
+  "digest": "5149fb8649be776a293506a9f4eea7671d2705da12628eeae19f6c9dbf5abcc4",
+  "cards": [
+   [
+    "bc9e55ba60de8599e0b4fdbd",
+    "weapon",
+    "Looming Wind Skimmer",
+    "Lvl 70"
+   ],
+   [
+    "67f8b2d14294d57781a6d407",
+    "weapon",
+    "Extolled Solar Temper - Incendiary Override",
+    "Lvl 70"
+   ],
+   [
+    "3f90803319f5c3947d9164fa",
+    "weapon",
+    "Extolled Solar Temper - Shock Override",
+    "Lvl 70"
+   ],
+   [
+    "035542041321e06fc7667b23",
+    "weapon",
+    "Boomslang",
+    "Lvl 70"
+   ],
+   [
+    "ab432b163bb617089ca3210c",
+    "weapon",
+    "Memetic Extolled Fisheye",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "cyber-girl-loveless": {
+  "digest": "908db4b7ebd3df1a7371f0c49b8d4414b63224ec481dce29777ab8233713d0ef",
+  "cards": [
+   [
+    "38dad6a076d31d77a6a58806",
+    "weapon",
+    "Scabrous Enumeration",
+    "Lvl 70"
+   ],
+   [
+    "7f370c51be9b826fb0b336f7",
+    "weapon",
+    "Accelerated Converging Mantra",
+    "Lvl 70"
+   ],
+   [
+    "35748fb5261f0fb501f897ba",
+    "weapon",
+    "Accelerated Numinous Mantra",
+    "Lvl 70"
+   ],
+   [
+    "a971cd22213761463a554c72",
+    "weapon",
+    "Forceful Captured Darkbeast",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "hammon-amon": {
+  "digest": "509064a1f6b35183489dd6bca16a1a277dc76bf6e60b1c6ee305b3efc8fa3db7",
+  "cards": [
+   [
+    "b1b4aa7495a7e51adffe4996",
+    "weapon",
+    "Looming Dullahan - Slot 1",
+    "Lvl 70"
+   ],
+   [
+    "e01320881e5909bc2f0bd69d",
+    "weapon",
+    "Synchrotron Synodic Mantra",
+    "Lvl 30"
+   ],
+   [
+    "b1b4aa7495a7e51adffe4996",
+    "weapon",
+    "Looming Dullahan - Slot 3",
+    "Lvl 70"
+   ],
+   [
+    "5b82bc7992018a63193d7d4c",
+    "weapon",
+    "Looming Hippo Gun",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "symbshot-loveless": {
+  "digest": "acb6681fbee29da2ebd0366177593e86b0c7147a03a3e9ea108205330855a8bd",
+  "cards": [
+   [
+    "e2d9566d9baedacd3d0e214b",
+    "weapon",
+    "Frangible Pre-Emptive Swan Song",
+    "Lvl 70"
+   ],
+   [
+    "b1b4aa7495a7e51adffe4996",
+    "weapon",
+    "Looming Dullahan",
+    "Lvl 70"
+   ],
+   [
+    "71a7023b32d74b701abf803d",
+    "weapon",
+    "Flared Quincunx Decompiler",
+    "Lvl 70"
+   ],
+   [
+    "edd552b6939516342d6ded1d",
+    "weapon",
+    "Ricocheting Pre-Emptive Acey May",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "wyrm-loveless-peashooter": {
+  "digest": "3199c1080ac3083b4b11f6817d7116d62a2ff86ca5e348bdfce0327cb8945fcd",
+  "cards": [
+   [
+    "ef7e8d7349ac0860e3d1ab1e",
+    "weapon",
+    "Slutty Gripping AeroDramatic",
+    "Lvl 70"
+   ],
+   [
+    "b9d73e6b68a7588a8f0dba8a",
+    "weapon",
+    "Looming Wind Skimmer",
+    "Lvl 70"
+   ],
+   [
+    "03331a9cc934268dd0e867b8",
+    "weapon",
+    "Looming Constable",
+    "Lvl 70"
+   ],
+   [
+    "b4c209c029f841b77a217f87",
+    "weapon",
+    "Extolled Crow-Sourced",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "vpn-super-shot-loveless": {
+  "digest": "679e3dcc996c62b87e44f14bc217f799f4b16724f765caf8851db2f7d37303b4",
+  "cards": [
+   [
+    "a0bb88f3d22c46a71f74678a",
+    "weapon",
+    "Looming Constable",
+    "Lvl 70"
+   ],
+   [
+    "0a0c3be59cea536451befdbc",
+    "weapon",
+    "Affixed Deep State Buzzymuzz",
+    "Lvl 70"
+   ],
+   [
+    "061f503d078b17c155bdbe18",
+    "weapon",
+    "Infused Anaretic Marshall's Claw",
+    "Lvl 70"
+   ],
+   [
+    "8c7408cd4c411ab4a02e0ab1",
+    "weapon",
+    "Infused Anaretic Marshall's Claw - Incendiary",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "system-failure-loveless": {
+  "digest": "cfc26f5450a3498f47042af5a5069e20f4bd00826ca844d6a1e3850544c6c331",
+  "cards": [
+   [
+    "3d022d13e3aabf097e17f5db",
+    "weapon",
+    "Accelerated Converging Kickballer",
+    "Lvl 70"
+   ],
+   [
+    "306f6ca24ff4af691e84c6ed",
+    "weapon",
+    "Hungry Putrefying Jail-Broken Gatling",
+    "Lvl 70"
+   ],
+   [
+    "0799bac8dd035cb7c78dc9df",
+    "weapon",
+    "Looming Rainbow Vomit",
+    "Lvl 70"
+   ],
+   [
+    "3ca718c6f23c6b0fb87f2ca2",
+    "weapon",
+    "Quincunx Decompiler",
+    "Lvl 70"
+   ],
+   [
+    "0c5ce804a3be387ee1d6f737",
+    "shield",
+    "Barrage Sidestepping Firewerks",
+    "Lvl 70"
+   ],
+   [
+    "52ee62f8b2ad7e3cface8d3c",
+    "enhancement",
+    "Torrential Messy Trendsetter",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "astonisher-vex": {
+  "digest": "ccb2f8faa753e5d3afb0e352162e900d31ee098f0273bb2599910b03bed4db5c",
+  "cards": [
+   [
+    "c148b16e6c34817f25eb4331",
+    "weapon",
+    "Hungry Scraping Astonisher - Corrosive",
+    "Lvl 70"
+   ],
+   [
+    "c1d8e8f7cd8cd18afb7455b9",
+    "weapon",
+    "Hungry Scraping Astonisher - Incendiary",
+    "Lvl 70"
+   ],
+   [
+    "bd54618075b46eafe78c172e",
+    "weapon",
+    "Storming First Impression",
+    "Lvl 50"
+   ],
+   [
+    "1b7caccddce534365050dad8",
+    "weapon",
+    "Scattering Quincunx Stellium",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "visual-overload-loveless": {
+  "digest": "f1af684bf9b7ba2eba9abb205f735d1679cf9df5fd0ef5a16b6c98b56050d652",
+  "cards": [
+   [
+    "6d72d780ea54ca27083c0cb0",
+    "weapon",
+    "Accelerated Nadir Clarity - Radiation / Shotgun ammo",
+    "Lvl 70"
+   ],
+   [
+    "48233a542635806e6a01bca7",
+    "weapon",
+    "Accelerated Nadir Clarity - Radiation / SMG ammo",
+    "Lvl 70"
+   ],
+   [
+    "cfb0de11922d8081f071357f",
+    "weapon",
+    "Accelerated Nadir Clarity - Incendiary / SMG ammo",
+    "Lvl 70"
+   ],
+   [
+    "3303cacc4925f886d6109cff",
+    "weapon",
+    "Accelerated Nadir Clarity - Corrosive / SMG ammo",
+    "Lvl 70"
+   ],
+   [
+    "6b455c4da3bc1a44508c9dd8",
+    "weapon",
+    "Striking First Impression",
+    "Lvl 60"
+   ]
+  ]
+ },
+ "masochist-rafa": {
+  "digest": "fa815baa417e27993ab46bd0c16dd15d185f7b00cc46ad16320b9455c611673f",
+  "cards": [
+   [
+    "b642c59d9d0bb27eca071c7d",
+    "weapon",
+    "Synchrotron Synodic Mantra",
+    "Lvl 70"
+   ],
+   [
+    "b1b4aa7495a7e51adffe4996",
+    "weapon",
+    "Looming Dullahan",
+    "Lvl 70"
+   ],
+   [
+    "921c644a3014ba32c56923eb",
+    "weapon",
+    "Charged Sesquiquadrate Mantra",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "wyrm-queen-loveless": {
+  "digest": "3b8a943fd41bd893f5094d1fd69a7e85b50caf75f11f0f3d4585776c216db8fe",
+  "cards": [
+   [
+    "38dad6a076d31d77a6a58806",
+    "weapon",
+    "Scabrous Enumeration",
+    "Lvl 70"
+   ],
+   [
+    "3ca718c6f23c6b0fb87f2ca2",
+    "weapon",
+    "Quincunx Decompiler",
+    "Lvl 70"
+   ],
+   [
+    "57a0fed2fac818ff4d186a88",
+    "weapon",
+    "Jobbed Playful Critical Decay",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "vpn-tediore-loveless": {
+  "digest": "8644da82eec302ad49b75c5c4e4d876b1b97282fefa035318310f90f53abdcb0",
+  "cards": [
+   [
+    "4f096ffc6f6e188c24c8ee14",
+    "weapon",
+    "Thrown Healthy Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "9af77ace0e3b5e193c17e3fe",
+    "weapon",
+    "Sent Bulk-Order Ruby's Grasp",
+    "Lvl 70"
+   ],
+   [
+    "f6833b306035b54ac8b6276e",
+    "weapon",
+    "Sent Bulk-Order Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "6d4eaaa3936e27cce782919c",
+    "weapon",
+    "Sent Bulk-Order Laser Disker - Shock",
+    "Lvl 70"
+   ],
+   [
+    "6a4926072b5968c0cacd1363",
+    "weapon",
+    "Thrown Nutritious Laser Disker",
+    "Lvl 70"
+   ],
+   [
+    "6f92c862a29ced6b0c88b5d2",
+    "repair_kit",
+    "Mini Adrenalized Triple Bypass",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "vpn-melee-loveless": {
+  "digest": "2d7bde6c95db410837ead73997af39404efb32ffc813ffb43978fd7adb408684",
+  "cards": [
+   [
+    "3f8627dabb8b8926ca1f460a",
+    "weapon",
+    "Pre-Emptive Pragmate",
+    "Lvl 70"
+   ],
+   [
+    "cc180dc0c5bfb33f16031258",
+    "weapon",
+    "Installed Totalitarian Tempered Essence",
+    "Lvl 70"
+   ],
+   [
+    "c5a532915f04b63b1d2c47a5",
+    "weapon",
+    "Storming Shield Overflow",
+    "Lvl 70"
+   ],
+   [
+    "651b2487bd1f7f6cb5edae95",
+    "repair_kit",
+    "Mega Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "922f94c99c5221ee4d765dd8",
+    "gadget",
+    "Killshot Vivisecting Throwing Knife",
+    "Lvl 60"
+   ],
+   [
+    "4f9b54252a71f9ac212bbea4",
+    "classmod",
+    "Built-In Defragger",
+    "Lvl 58"
+   ],
+   [
+    "adfbaebc46ae8a253c0816d4",
+    "shield",
+    "Barrage Vigorous Undershield",
+    "Lvl 70"
+   ],
+   [
+    "f175a3df5c9c19a96b48729c",
+    "shield",
+    "Manueverable Heavyweight",
+    "Lvl 70"
+   ],
+   [
+    "213439252e80c036c6574e56",
+    "enhancement",
+    "Sloppy Dog Movement",
+    "Lvl 69"
+   ]
+  ]
+ },
+ "tediore-rafa-peashooter": {
+  "digest": "4ed46b039d54ca6240b2ddec671da59025181d1a6b3aaec89949da44a9e82b3d",
+  "cards": [
+   [
+    "a925e2d7f5634d2ab4ce9847",
+    "weapon",
+    "Hungry Scraping Astonisher",
+    "Lvl 70"
+   ],
+   [
+    "79e9a356b8e3f18565506fa4",
+    "weapon",
+    "Scraping Astonisher",
+    "Lvl 70"
+   ],
+   [
+    "9fd5a92550e1f99335b3fb52",
+    "shield",
+    "Tortoise Hopscotch",
+    "Lvl 70"
+   ],
+   [
+    "7398365f9dec62cbbc9407df",
+    "repair_kit",
+    "Mini Adrenalized Triple Bypass",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "specter-devourer-vex": {
+  "digest": "a24b651afa9c63078df0094310a48af96d6942d48f0649131e8a59fd502b9cfa",
+  "cards": [
+   [
+    "84911eeb91478f372f291a32",
+    "weapon",
+    "Accelerated Nadir Katagawa's Revenge",
+    "Lvl 70"
+   ],
+   [
+    "f3ffdb1e488eeb814fcb22e3",
+    "weapon",
+    "Scattering Quincunx Stellium",
+    "Lvl 70"
+   ],
+   [
+    "b9fcf197532c55f825942078",
+    "weapon",
+    "Churned Seeping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "5ad39e7559d8b6a4e6084784",
+    "weapon",
+    "Extolled Crow-Sourced",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "shuriken-loveless": {
+  "digest": "02d50361e832a5f6b158cb9561f09262a45e0bcafa2a3d7efe00d516902a4527",
+  "cards": [
+   [
+    "0ea3acf9bb4e56a11dd977eb",
+    "weapon",
+    "Charged Vestigial Stealth & Seek",
+    "Lvl 70"
+   ],
+   [
+    "b2bc172196064fdf99c4a72d",
+    "weapon",
+    "Seeping Devourer",
+    "Lvl 70"
+   ],
+   [
+    "b329dde6d0a1dac02c5c9cec",
+    "weapon",
+    "Scattering Quincunx Stellium",
+    "Lvl 70"
+   ],
+   [
+    "d146b0a77208d9769703abd4",
+    "weapon",
+    "Looming Hippo Gun",
+    "Lvl 70"
+   ],
+   [
+    "c06df97fe67ea45685e8b57d",
+    "weapon",
+    "Quincunx Ohm I Got",
+    "Lvl 70"
+   ],
+   [
+    "b145745539eb1beef6cdb300",
+    "classmod",
+    "Expert Puppetmaster",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "absolute-unit-amon": {
+  "digest": "a13a300573cfe57a8004bf6b4a41394cb04866ef0f312f591376b8ac4ee0cfae",
+  "cards": [
+   [
+    "382bf19e66a2bff883b54fe4",
+    "weapon",
+    "Accelerated Oblique Juliet's Sparkle",
+    "Lvl 70"
+   ],
+   [
+    "0b7bc0b31b96dc6ed687488c",
+    "weapon",
+    "Gnawing Hellfire",
+    "Lvl 70"
+   ],
+   [
+    "ef518c4d832b77249236aa6e",
+    "weapon",
+    "Infused Synodic Flash Cyclone",
+    "Lvl 70"
+   ],
+   [
+    "62a1b537dfd552fdb40622f6",
+    "weapon",
+    "Revelling Strong Ripple",
+    "Lvl 70"
+   ],
+   [
+    "35748fb5261f0fb501f897ba",
+    "weapon",
+    "Accelerated Numinous Mantra",
+    "Lvl 70"
+   ],
+   [
+    "e31b4a244ff0d06ea4c50709",
+    "weapon",
+    "Infused Numinous Vertex",
+    "Lvl 70"
+   ],
+   [
+    "0fa9de290dd392de76423ace",
+    "weapon",
+    "Put Ambushing Balor",
+    "Lvl 70"
+   ],
+   [
+    "faa795aff2471950fec4a5ac",
+    "shield",
+    "High-Capacity Calming Pandoran Memento",
+    "Lvl 70"
+   ]
+  ]
+ },
+ "drone-amon-vokunplays": {
+  "digest": "ab931787e605d45e4cb7dd63967a89cbfd7186dd717423926d3488824f1b06fa",
+  "cards": [
+   [
+    "b89fea55c91ea059c4d8506e",
+    "weapon",
+    "Rusted Globalist Tempered Essence",
+    "Lvl 70"
+   ],
+   [
+    "205ef6c240bb3fb45b5535df",
+    "repair_kit",
+    "Standard Font of Life",
+    "Lvl 70"
+   ],
+   [
+    "922f94c99c5221ee4d765dd8",
+    "gadget",
+    "Killshot Vivisecting Throwing Knife",
+    "Lvl 60"
+   ],
+   [
+    "f2febdfbc9d0d6cf59a3a1c4",
+    "gadget",
+    "Booming Ruinous Reaver Grenade",
+    "Lvl 70"
+   ],
+   [
+    "e17f252efcd1be195663c790",
+    "classmod",
+    "Ember Blacksmith",
+    "Lvl 60"
+   ],
+   [
+    "a8b6a1e6e4a1fc714015fc71",
+    "classmod",
+    "Glacial Blacksmith",
+    "Lvl 70"
+   ],
+   [
+    "a22083d665eded605c8daa8a",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "73204ae277e94ece0b76843e",
+    "enhancement",
+    "Torrential Fast-Handed Genesis",
+    "Lvl 68"
+   ]
+  ]
  }
 }
