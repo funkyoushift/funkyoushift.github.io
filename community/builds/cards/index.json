@@ -4631,7 +4631,7 @@
   ]
  },
  "drone-amon-vokunplays": {
-  "digest": "13fb2244a2237e30eba648168911b4fbae7dcc5efc834161e69eb7c46f555fa9",
+  "digest": "eb355b706b9b1ae7eb5e37d3e3edf9fa7efe58b3ad7b369112633fee1e1e6e4e",
   "cards": [
    [
     "8eeab9bc9cad8cd8b5fb8493",
@@ -4643,6 +4643,18 @@
     "e1b43bede2cc281237ab829d",
     "weapon",
     "Insurgent Exhibition",
+    "Lvl 70"
+   ],
+   [
+    "7f960ba9bd31c9e399d3e844",
+    "weapon",
+    "Looming Gomie (Optional)",
+    "Lvl 70"
+   ],
+   [
+    "0fa9de290dd392de76423ace",
+    "weapon",
+    "Put Ambushing Balor (Optional)",
     "Lvl 70"
    ],
    [
