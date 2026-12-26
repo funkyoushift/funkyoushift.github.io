@@ -35,7 +35,6 @@ main > .note { margin-top: 1.6rem }
 .bar { margin: 2rem 0 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line) }
 #directory { font-size: .93rem; color: var(--muted) }
 #directory strong { color: var(--accent) }
-#mode, #demo { color: var(--warning); margin-bottom: 1.1rem }
 button, input, textarea, select { border-radius: .6rem; color: inherit; border: 1px solid var(--line); font: inherit }
 button {
   display: inline-flex; gap: .4rem; justify-content: center; align-items: center; flex-shrink: 0;

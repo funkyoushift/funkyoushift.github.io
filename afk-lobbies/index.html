@@ -427,7 +427,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 <section id="api" aria-labelledby="apiTitle">
   <small>For developers</small>
   <h2 id="apiTitle">Public lobby API</h2>
-  <p>Show live BL4 AFK lobbies in your Discord bot or website. This read-only JSON feed needs no account or API key.</p>
+  <p>List live BL4 AFK lobbies in your Discord bot or website with this JSON feed. Use AFK Player below to let guests customize a visit. Both are open to everyone.</p>
   <div class="api-endpoint">
     <b>GET</b>
     <a id="apiEndpoint" href="https://msbt-community-library.screename53.workers.dev/afk/lobbies" target="_blank" rel="noopener noreferrer">https://msbt-community-library.screename53.workers.dev/afk/lobbies</a>
@@ -447,7 +447,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     <p>Wait at least 45 seconds between automatic checks, or 90 seconds when the list is empty. Share one read across channels. Back off on HTTP 429 and show an unavailable message if a read fails.</p>
   </details>
   <h3 id="afk-player">AFK Player for your website</h3>
-  <p>Keep players on your own domain. Both downloads work without an iframe, branding or a link back.</p>
+  <p>Both downloads run on your own website. No approval, API key, backend, iframe or backlink is required.</p>
   <div class="kits">
     <article>
       <h4>Self-hosted controller</h4>
@@ -461,25 +461,20 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     </article>
   </div>
   <details id="afk-setup">
-    <summary>Set up either download and enable requests</summary>
+    <summary>Set up the controller or SDK</summary>
     <ol class="setup">
-      <li><strong>Preview locally</strong>
-        <p>Extract the ZIP into a private folder. Use Node.js 22 or newer. Run the following command there, then open http://127.0.0.1:3000/ to browse live lobbies without a key.</p>
-        <pre><code>node server.mjs</code></pre>
+      <li><strong>Publish the files</strong>
+        <p>Extract either ZIP and upload the contents of public/ to a folder on your HTTPS site. Keep the files together. Open index.html to browse lobbies and send guest requests.</p>
       </li>
-      <li><strong>Choose your layout</strong>
-        <p>For the controller, customize the files under public/. For the SDK, start with public/example.js. Public reads also work on static sites using just afk-player.js.</p>
+      <li><strong>Customize your interface</strong>
+        <p>Edit index.html, controller.css and controller.js for the full controller. For your own interface, import afk-player.js and use example.js as a starting point.</p>
       </li>
-      <li><strong>Connect your server</strong>
-        <p>To accept guest requests, replace the example with your HTTPS origin. Run this once in the private folder. Keep the generated .env file on the server and outside the public folder.</p>
-        <pre><code>node keygen.mjs https://lobbies.example.org</code></pre>
-        <p>Restart the included server behind HTTPS. Route your domain to it or follow README.md to connect an existing site. Check that /.well-known/afk-player.txt displays your public fingerprint.</p>
-      </li>
-      <li><strong>Request approval</strong>
-        <p>Send only your HTTPS origin and public fingerprint to the AFK admin in <a href="https://discord.gg/funksbth" target="_blank" rel="noopener noreferrer">Funk’s Trading Hub</a>.</p>
-        <p>Keep your private key secret. Once approved, /api/afk/status reports ready and you can reload the page to accept requests.</p>
+      <li><strong>Test locally (optional)</strong>
+        <p>With Python installed, run this command in the extracted folder and open http://127.0.0.1:8000/. The example uses live lobbies. Only send a request if you intend to join.</p>
+        <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory public</code></pre>
       </li>
     </ol>
+    <p>Upgrading from the first release? Replace the old public files with the new ones. You can retire the old proxy and its private configuration.</p>
   </details>
   <details id="afk-sdk">
     <summary>SDK calls and guest settings</summary>
@@ -506,9 +501,11 @@ async function requestLevel(row, shiftName, level) {
       <dt>api.builds(lobbyId)</dt><dd>Load selectable builds for the chosen host. Pass hunter and buildId together when submitting a build.</dd>
       <dt>api.communityBuilds(hunter)</dt><dd>Choose community gear when the host accepts item codes. Use api.communityCodes(build) to verify and load the selected set.</dd>
       <dt>api.lootPreview(previewId, page)</dt><dd>Read the host’s loot preview on demand. Use lootPreview.previewId and start at page zero.</dd>
-      <dt>api.submit(selection)</dt><dd>Omit settings for host defaults. Zero skips a boost. The SDK hashes the exact SHiFT name locally and sends the choices to your server.</dd>
+      <dt>api.submit(selection)</dt><dd>Omit settings for host defaults. Zero skips a boost. The SDK hashes the SHiFT name in the browser and sends the choices directly to the guest API.</dd>
     </dl>
-    <p>Allow up to six attempts per minute per site and server IP. Each accepted request is valid once for five minutes. Players still join the host in game.</p>
+    <p>Each site and each IP address can submit up to six attempts per minute. Respect the host’s limits. Each accepted request is valid once for five minutes. Players still join in game.</p>
+    <pre tabindex="0"><code>POST https://msbt-community-library.screename53.workers.dev/afk/partners/requests
+Content-Type: application/json</code></pre>
   </details>
   <details>
     <summary>Add !lobbies to a Discord.js bot</summary>
@@ -719,7 +716,7 @@ client.on('messageCreate', async msg =&gt; {
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=afk-player-1" defer></script>
+<script src="./page-preferences.js?v=afk-player-open-2" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';

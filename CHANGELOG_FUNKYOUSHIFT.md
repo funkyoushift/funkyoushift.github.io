@@ -1,8 +1,8 @@
-## 2026-12-26 — AFK Player website downloads
+## 2026-12-26 — Open AFK Player downloads
 
-The [lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) now offers a self-hosted controller and a JavaScript SDK with a level picker example. Both ZIPs include a Node server, private key generator and installation guide. The controller supports host settings, build choices, verified community gear and loot previews. Players stay on the partner domain. Public reads work immediately. New sites must verify their fingerprint and receive approval before accepting guest requests.
+The [lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) offers a self-hosted controller and a JavaScript SDK with a level picker example. Both ZIPs now use direct browser requests. Upload the contents of `public/` to any HTTPS site. No registration, keys or backend are needed. The controller supports host settings, build choices, verified community gear and loot previews. Limits remain at six attempts per minute per site and per IP. Host restrictions still apply.
 
-Rebuild both ZIPs with `python tools/afk-partners/package.py`. Run `node --test tools/afk-partners/test-sdk.mjs` and `python validate_site.py`. Both extracted packages passed mobile Chrome checks with public reads and isolated guest submissions. The service counted each accepted customization without adding a visit to the directory. Server routes and site administration are documented in the service's AFK_LOBBIES_API.md.
+Rebuild both ZIPs with `python tools/afk-partners/package.py`. Run `node --test tools/afk-partners/test-sdk.mjs` and `python validate_site.py`. Both extracted packages passed mobile Chrome checks with isolated guest submissions. The service counted each accepted customization without adding a visit to the directory. The guest API is documented in the service's AFK_LOBBIES_API.md.
 
 ## 2026-12-26 — Public lobby API guide
 

@@ -11,7 +11,6 @@ async function showLobbies() {
   const {lobbies} = await api.lobbies();
   const rows = lobbies.filter(row => row.expiresAt > Date.now());
   const eligible = rows.filter(row => row.lobbyId && row.limits?.level > 0);
-  const ready = await fetch('/api/afk/status').then(r => r.json()).then(r => r.ready === true).catch(() => false);
 
   function render() {
     const current = host.value;
@@ -24,9 +23,8 @@ async function showLobbies() {
     host.replaceChildren(...eligible.filter(row => row.expiresAt > Date.now())
       .map(row => new Option(row.hostName, row.lobbyId)));
     if (current) host.value = current;
-    form.hidden = !ready || !host.options.length;
+    form.hidden = !host.options.length;
     el('status').textContent = !active.length ? 'No current listings. Reload to check again.'
-      : !ready ? 'Read-only preview. See README.md to enable requests.'
       : !host.options.length ? 'No current host offers level selection.' : 'Choose a host and level below.';
     host.onchange();
     const expiry = Math.min(...active.map(row => row.expiresAt));

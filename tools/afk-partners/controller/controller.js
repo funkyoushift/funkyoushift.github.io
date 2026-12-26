@@ -16,7 +16,7 @@ const customizable = row => idPattern.test(row.lobbyId) &&
 const hasPreview = row => idPattern.test(row.lootPreview?.previewId);
 const clock = time => new Date(time).toLocaleTimeString();
 const fields = new Map();
-let lobbies = [], active, lastRead, nextRead = 0, timer, reading = false, ready = false;
+let lobbies = [], active, lastRead, nextRead = 0, timer, reading = false;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -56,7 +56,7 @@ function lobbyCard(row) {
   if (!list.children.length) list.append(element('li', 'No default boosts'));
   card.append(list);
   if (customizable(row) || hasPreview(row)) {
-    const label = customizable(row) ? (ready ? 'Customize visit' : 'View settings') : 'View loot';
+    const label = customizable(row) ? 'Customize visit' : 'View loot';
     const open = element('button', label, 'primary open');
     open.type = 'button';
     open.onclick = () => openVisit(row);
@@ -70,7 +70,6 @@ function render() {
   const now = Date.now();
   lobbies = lobbies.filter(row => row.expiresAt > now);
   $('lobbies').replaceChildren(...lobbies.map(lobbyCard));
-  $('mode').hidden = ready || !lobbies.length;
   const count = lobbies.length;
   if (!lastRead) $('directory').textContent = 'Could not check lobbies. Refresh to try again.';
   else if (count) $('directory').replaceChildren(element('strong', count + (count === 1 ? ' open lobby' : ' open lobbies')),
@@ -83,22 +82,14 @@ function render() {
   }
 }
 
-async function checkServer() {
-  try {
-    const res = await fetch('/api/afk/status', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-    return res.ok && (await res.json()).ready === true;
-  } catch { return false; }
-}
-
 async function refresh() {
   if (reading || document.hidden) return;
   clearTimeout(timer);
   reading = $('refresh').disabled = true;
   try {
-    const [data, enabled] = await Promise.all([api.lobbies(), checkServer()]);
+    const data = await api.lobbies();
     lobbies = data.lobbies.filter(row => typeof row?.hostName === 'string' && Array.isArray(row.offers)
       && Number.isFinite(row.expiresAt) && row.expiresAt > Date.now());
-    ready = enabled;
     lastRead = Date.now();
   } catch {
     lobbies = [];
@@ -121,7 +112,7 @@ function checkVisit() {
   const current = lobbies.find(r => r.hostName === row.hostName && r.lobbyId === row.lobbyId &&
     r.lootPreview?.previewId === row.lootPreview?.previewId && r.expiresAt > Date.now());
   const options = r => JSON.stringify([r.offers, r.limits, r.builds]);
-  if (!current || options(row) !== options(current) || ready !== active.ready) {
+  if (!current || options(row) !== options(current)) {
     active.stale = true;
     $('options').disabled = $('submit').disabled = true;
     $('preview').hidden = true;
@@ -336,14 +327,12 @@ $('addSet').onclick = async () => {
 };
 
 function openVisit(row) {
-  active = { row, ready };
+  active = { row };
   resetCommunity();
   const canCustomize = !!customizable(row);
-  const canSend = canCustomize && ready;
   $('host').textContent = row.hostName;
-  $('demo').hidden = !canCustomize || ready;
   $('options').hidden = !canCustomize;
-  $('identity').hidden = $('guestName').disabled = $('submit').disabled = !canSend;
+  $('identity').hidden = $('guestName').disabled = $('submit').disabled = !canCustomize;
   $('guestName').value = '';
   $('options').disabled = false;
   $('preview').hidden = !hasPreview(row);

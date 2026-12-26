@@ -69,9 +69,10 @@ test('submit sends the exact lobby-bound hash, preserves zero, flags, serial ord
   assert.deepEqual(await api.submit({...user, preferences, ...build}), confirmation);
   assert.equal(calls.length, 1);
   const [call] = calls;
-  assert.equal(call.url, '/api/afk/requests');
+  assert.equal(call.url, base + 'partners/requests');
   assert.equal(call.method, 'POST');
-  assert.equal(call.mode, 'same-origin');
+  assert.equal(call.mode, 'cors');
+  assert.equal(call.referrerPolicy, 'no-referrer');
   assert.equal(call.redirect, 'error');
   assert.equal(call.credentials, 'omit');
   assert.deepEqual(call.headers, {'Content-Type':'application/json'});

@@ -68,7 +68,7 @@ async function guestBody(input) {
 
 /**
  * Create a browser client. The optional fetchImpl lets tests supply fixture responses.
- * Public reads need no key. Submit through the included same-origin server only.
+ * Read lobbies and submit guest choices directly from any HTTPS site or localhost.
  * Lobby methods return the complete JSON response or throw an Error.
  * Use error.status for HTTP failures. A network failure can leave delivery uncertain.
  *
@@ -76,15 +76,16 @@ async function guestBody(input) {
  */
 export function createAfkClient({fetchImpl = (...args) => globalThis.fetch(...args)} = {}) {
   async function request(path, body, root = base) {
-    const response = await fetchImpl(body ? '/api/afk/requests' : root + path, {
+    const response = await fetchImpl(root + path, {
       cache: 'no-store',
       credentials: 'omit',
+      mode: 'cors',
+      referrerPolicy: 'no-referrer',
       redirect: 'error',
       ...(globalThis.AbortSignal?.timeout ? {signal: AbortSignal.timeout(20000)} : {}),
       ...(body
-        ? {method: 'POST', mode: 'same-origin', referrerPolicy: 'strict-origin',
-           headers: {'Content-Type': 'application/json'}, body}
-        : {method: 'GET', mode: 'cors', referrerPolicy: 'no-referrer'})
+        ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body}
+        : {method: 'GET'})
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || data?.ok !== true) {
@@ -166,7 +167,7 @@ export function createAfkClient({fetchImpl = (...args) => globalThis.fetch(...ar
      * @returns {Promise<{ok:true,expiresAt:number}>} Join before expiresAt (Unix milliseconds).
      */
     async submit(selection) {
-      return request('requests', await guestBody(selection));
+      return request('partners/requests', await guestBody(selection));
     }
   };
 }
