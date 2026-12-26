@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live AFK lobbies · SDK example</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="./index.html">
+  <script type="module" src="./example.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Live AFK lobbies</h1>
+    <p>This example lists open hosts and lets you choose a level where the host allows it.</p>
+    <p id="status" role="status">Loading lobbies…</p>
+    <ul id="hosts"></ul>
+    <form id="level-request" hidden>
+      <label>Host <select id="host" required></select></label>
+      <label>Level <input id="level" type="number" min="0" required></label>
+      <label>Exact SHiFT name <input id="guest" autocomplete="off" required></label>
+      <p>Zero skips the level boost. Only a lobby-specific hash of your name leaves this page.</p>
+      <button>Send my request</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+</body>
+</html>

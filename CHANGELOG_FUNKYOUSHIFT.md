@@ -1,3 +1,9 @@
+## 2026-12-26 — AFK Player website downloads
+
+The [lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) now offers a self-hosted controller and a JavaScript SDK with a level picker example. Both ZIPs include a Node server, private key generator and installation guide. The controller supports host settings, build choices, verified community gear and loot previews. Players stay on the partner domain. Public reads work immediately. New sites must verify their fingerprint and receive approval before accepting guest requests.
+
+Rebuild both ZIPs with `python tools/afk-partners/package.py`. Run `node --test tools/afk-partners/test-sdk.mjs` and `python validate_site.py`. Both extracted packages passed mobile Chrome checks with public reads and isolated guest submissions. The service counted each accepted customization without adding a visit to the directory. Server routes and site administration are documented in the service's AFK_LOBBIES_API.md.
+
 ## 2026-12-26 — Public lobby API guide
 
 The [Lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) adds a shareable link, a copyable JSON endpoint and a Discord.js `!lobbies` example. The English and German instructions cover host-reported loot, expiration, refresh timing and Discord permissions. The example shares cached reads across channels, filters expired listings and disables mentions. Chrome checks covered both copy controls, the manual copy fallback, mobile layout and the direct link. The example was tested with live listings and simulated Discord messages. The service and bot are unchanged.

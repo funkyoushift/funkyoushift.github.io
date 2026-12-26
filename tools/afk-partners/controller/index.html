@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFK lobbies · Borderlands 4</title>
+  <meta name="description" content="Find active Borderlands 4 AFK hosts and customize your next visit.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="./index.html">
+  <link rel="stylesheet" href="./controller.css">
+  <script type="module" src="./controller.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="signal" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5">
+          <circle cx="90" cy="70" r="66" stroke-dasharray="1 5"/>
+          <circle cx="90" cy="70" r="48"/>
+          <circle cx="90" cy="70" r="29"/>
+          <path d="M0 70h180M90 0v140" stroke-dasharray="3 6"/>
+          <path d="M90 70 134 21A66 66 0 0 1 156 70Z" fill="currentColor" fill-opacity=".1"/>
+        </g>
+        <g fill="currentColor"><circle cx="90" cy="70" r="6"/><circle cx="53" cy="39" r="4"/><circle cx="113" cy="88" r="3"/></g>
+      </svg>
+      <div class="eyebrow">Borderlands 4</div>
+      <h1>AFK lobbies</h1>
+      <p>Find a host by their SHiFT name in game. Join for the defaults or send your choices before you join.</p>
+    </header>
+    <div class="row bar">
+      <div id="directory" role="status">Checking for lobbies…</div>
+      <button id="refresh" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 10a8 8 0 1 0-.3 5M20 4v6h-6"/>
+        </svg>Refresh
+      </button>
+    </div>
+    <p id="mode" hidden>Browse only. You can still join in game with the host’s defaults.</p>
+    <noscript>Enable JavaScript to load the lobby list.</noscript>
+    <div id="lobbies"></div>
+    <p class="note">Hosts report their own loot and boosts. Availability and open slots can change.</p>
+  </main>
+  <dialog id="visit" aria-labelledby="host">
+    <div class="row heading">
+      <div><span class="eyebrow">SHiFT host</span><h2 id="host" dir="auto"></h2></div>
+      <button id="close" type="button" autofocus>Close</button>
+    </div>
+    <p id="demo" hidden>Browse only. Custom requests are unavailable on this site.</p>
+    <p id="buildInfo" hidden></p>
+    <form id="request" autocomplete="off">
+      <fieldset id="options">
+        <legend>Customize your visit</legend>
+        <section id="settings">
+          <p>Leave a field blank to keep the host’s default. Use 0 to skip a boost or loot. Locked settings still apply.</p>
+          <div class="actions">
+            <button id="lootOnly" type="button">Loot only</button>
+            <button id="reset" type="button">Reset choices</button>
+          </div>
+          <div class="grid" id="fields"></div>
+          <p id="uvhm" class="note" hidden>UVHM requires story completion on this character.</p>
+        </section>
+        <div id="builds" hidden>
+          <h3>Host builds</h3>
+          <p id="buildStatus" role="status"></p>
+          <div class="grid">
+            <label>Vault Hunter<select id="hunter"></select></label>
+            <label>Build<select id="buildChoice"></select></label>
+          </div>
+        </div>
+        <div id="codes" hidden>
+          <details id="community">
+            <summary>Add gear from a community build</summary>
+            <label>Hunter
+              <select id="classChoice">
+                <option value="">Choose a hunter</option>
+                <option>Amon</option><option>C4SH</option><option>Harlowe</option>
+                <option>Loveless</option><option>Rafa</option><option>Vex</option>
+              </select>
+            </label>
+            <label>Community build<select id="folder" disabled></select></label>
+            <button type="button" id="addSet" disabled>Add item codes</button>
+            <p class="note" role="status" id="folderStatus"></p>
+          </details>
+          <label>Custom item codes
+            <textarea id="pref-serials" rows="3" placeholder="One @U code per line" autocapitalize="none"
+              spellcheck="false" aria-describedby="codeHelp meter"></textarea>
+          </label>
+          <p id="codeHelp" class="note">Keep the exact case. Codes replace the host pool and come before build items. A loot quantity caps the combined list.</p>
+          <p id="meter" class="note" role="status"></p>
+        </div>
+      </fieldset>
+      <details id="preview" hidden>
+        <summary>Browse host loot</summary>
+        <p id="previewStatus" role="status"></p>
+        <div id="items"></div>
+        <div class="row" id="pages">
+          <button type="button" id="previous">Previous</button>
+          <span id="page"></span>
+          <button type="button" id="next">Next</button>
+        </div>
+      </details>
+      <div id="identity" hidden>
+        <label>Your exact SHiFT display name
+          <input id="guestName" required type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="privacy">
+        </label>
+        <p id="privacy" class="note">Match capitalization exactly. Your browser sends a lobby-specific hash and keeps your name on this device.</p>
+        <button id="submit" type="submit" class="primary">Send request</button>
+      </div>
+      <p id="result" role="status" tabindex="-1"></p>
+    </form>
+  </dialog>
+</body>
+</html>

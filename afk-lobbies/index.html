@@ -307,6 +307,19 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 #api [role=status]{color:var(--aqua);font-size:14px}
 #api [role=status]:empty{display:none}
 #api .copy-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#api .kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:16px 0 18px}
+#api .kits article{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:12px;background:#0b1822;padding:18px}
+#api .kits a{margin-top:auto;display:inline-flex;align-items:center;gap:9px;min-height:44px;background:var(--aqua);color:#08232a;padding:8px 15px;border-radius:8px;text-decoration:none;font-size:15px}
+#api .kits a::before{content:"↓";font-size:20px;line-height:1}
+#api .kits a:hover{text-decoration:underline}
+#api h3{font-size:20px;margin:24px 0 5px}
+#api h4{font-size:18px;margin:0}
+#api .kits p{margin:0 0 8px}
+#api .setup{margin:0;padding:0 0 0 1.4rem;overflow-wrap:anywhere}
+#api .setup li::marker{font-weight:700;color:var(--aqua)}
+#api .setup p{margin:3px 0 12px}
+#api .setup pre,#api #sdkExample{margin:6px 0 14px}
+#api dt{overflow-wrap:anywhere}
 @media(max-width:560px){
   #api dl{grid-template-columns:1fr;gap:4px}
   #api dd{margin-bottom:8px}
@@ -428,10 +441,74 @@ body.winter.snowfall-enabled .winter-snow{display:block}
       <dt>hostName</dt><dd>The host’s SHiFT name. Display it as plain text and disable Discord mentions.</dd>
       <dt>offers</dt><dd>Default boosts and loot targets. An empty list can still allow custom requests.</dd>
       <dt>lootType</dt><dd>Host-reported loot type, when available. Treat missing or unknown labels as unverified.</dd>
-      <dt>builds · limits</dt><dd>Optional build choices and allowed guest settings. Send guests to this page to customize their visit.</dd>
+      <dt>builds · limits</dt><dd>Optional builds and guest settings. Use the AFK Player SDK to customize visits on your own site.</dd>
       <dt>expiresAt</dt><dd>Expiry time in Unix milliseconds. Hide expired rows before displaying the list.</dd>
     </dl>
     <p>Wait at least 45 seconds between automatic checks, or 90 seconds when the list is empty. Share one read across channels. Back off on HTTP 429 and show an unavailable message if a read fails.</p>
+  </details>
+  <h3 id="afk-player">AFK Player for your website</h3>
+  <p>Keep players on your own domain. Both downloads work without an iframe, branding or a link back.</p>
+  <div class="kits">
+    <article>
+      <h4>Self-hosted controller</h4>
+      <p>Use the complete lobby list, loot preview and visit form. Edit the HTML, CSS and JavaScript to match your site.</p>
+      <a href="./downloads/afk-player-controller.zip" download>Download controller ZIP</a>
+    </article>
+    <article>
+      <h4>JavaScript SDK</h4>
+      <p>Build your own controls with a browser module. Includes a working example that lets players choose a level.</p>
+      <a href="./downloads/afk-player-sdk.zip" download>Download SDK ZIP</a>
+    </article>
+  </div>
+  <details id="afk-setup">
+    <summary>Set up either download and enable requests</summary>
+    <ol class="setup">
+      <li><strong>Preview locally</strong>
+        <p>Extract the ZIP into a private folder. Use Node.js 22 or newer. Run the following command there, then open http://127.0.0.1:3000/ to browse live lobbies without a key.</p>
+        <pre><code>node server.mjs</code></pre>
+      </li>
+      <li><strong>Choose your layout</strong>
+        <p>For the controller, customize the files under public/. For the SDK, start with public/example.js. Public reads also work on static sites using just afk-player.js.</p>
+      </li>
+      <li><strong>Connect your server</strong>
+        <p>To accept guest requests, replace the example with your HTTPS origin. Run this once in the private folder. Keep the generated .env file on the server and outside the public folder.</p>
+        <pre><code>node keygen.mjs https://lobbies.example.org</code></pre>
+        <p>Restart the included server behind HTTPS. Route your domain to it or follow README.md to connect an existing site. Check that /.well-known/afk-player.txt displays your public fingerprint.</p>
+      </li>
+      <li><strong>Request approval</strong>
+        <p>Send only your HTTPS origin and public fingerprint to the AFK admin in <a href="https://discord.gg/funksbth" target="_blank" rel="noopener noreferrer">Funk’s Trading Hub</a>.</p>
+        <p>Keep your private key secret. Once approved, /api/afk/status reports ready and you can reload the page to accept requests.</p>
+      </li>
+    </ol>
+  </details>
+  <details id="afk-sdk">
+    <summary>SDK calls and guest settings</summary>
+    <p>Import the module from your own site. Use the selected host’s limits and only submit after a player confirms.</p>
+    <div class="copy-row">
+      <button type="button" data-copy="sdkExample">Copy SDK code</button>
+      <span role="status"></span>
+    </div>
+    <pre tabindex="0"><code id="sdkExample">import {createAfkClient} from './afk-player.js';
+const api = createAfkClient();
+const {lobbies} = await api.lobbies();
+const open = lobbies.filter(row =&gt; row.expiresAt &gt; Date.now());
+
+async function requestLevel(row, shiftName, level) {
+  if (!row.lobbyId || row.expiresAt &lt;= Date.now() ||
+      !row.limits?.level || !Number.isInteger(level) ||
+      level &lt; 0 || level &gt; row.limits.level) {
+    throw Error('Choose an available host and level.');
+  }
+  return api.submit({lobbyId:row.lobbyId, shiftName,
+    preferences:{level}});
+}</code></pre>
+    <dl>
+      <dt>api.builds(lobbyId)</dt><dd>Load selectable builds for the chosen host. Pass hunter and buildId together when submitting a build.</dd>
+      <dt>api.communityBuilds(hunter)</dt><dd>Choose community gear when the host accepts item codes. Use api.communityCodes(build) to verify and load the selected set.</dd>
+      <dt>api.lootPreview(previewId, page)</dt><dd>Read the host’s loot preview on demand. Use lootPreview.previewId and start at page zero.</dd>
+      <dt>api.submit(selection)</dt><dd>Omit settings for host defaults. Zero skips a boost. The SDK hashes the exact SHiFT name locally and sends the choices to your server.</dd>
+    </dl>
+    <p>Allow up to six attempts per minute per site and server IP. Each accepted request is valid once for five minutes. Players still join the host in game.</p>
   </details>
   <details>
     <summary>Add !lobbies to a Discord.js bot</summary>
@@ -642,7 +719,7 @@ client.on('messageCreate', async msg =&gt; {
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=lobby-api-1" defer></script>
+<script src="./page-preferences.js?v=afk-player-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
