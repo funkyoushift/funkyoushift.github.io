@@ -77,7 +77,11 @@ def coverage(b):
         if unused + g['weapons'] != 4 or missing or label != 'As equipped':
             raise ValueError('Incorrect source slots for '+b['slug'])
         included.append(f'{unused} weapon slot' + ('s' if unused > 1 else '') + ' empty in the video')
-    if g['weapons'] + unused < 4:
+    if label == 'One-gun build':
+        if g['weapons'] != 1 or missing or unused:
+            raise ValueError('Incorrect one-gun coverage for '+b['slug'])
+        included[0] = '1 required weapon (3 slots optional)'
+    elif g['weapons'] + unused < 4:
         count = 4-g['weapons']-unused
         missing.insert(0, f'{count} weapon slot' + ('s' if count > 1 else ''))
     lines = f'<p class="gear-slots"><b>Included</b> · {", ".join(included)}'
@@ -242,7 +246,7 @@ def render(records):
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
 <form hidden id="guide-filters">{controls(records)}</form>
 <p id="guide-count" role="status"></p>
-<p class="gear-key">Complete builds cover four weapon slots and five support slots. As equipped covers every filled slot when the creator leaves a slot empty. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
+<p class="gear-key">Complete builds cover four weapon slots and five support slots. One-gun builds include the single weapon required by the creator and all five support slots. As equipped covers every filled slot when the creator leaves a slot empty. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
 <script defer src="{BASE}filters.js"></script>
 {chr(10).join(sections)}"""
     files['index.html'] = page('', title, desc, body, {
