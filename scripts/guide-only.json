@@ -53,7 +53,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/7cd8db35-801f-4b83-9d39-f71a8e116aa9"
     ],
     "summary": "VokunPlays focuses on elemental damage with Loveless for a Siren-style playthrough.",
-    "tip": "Compare the written skill tree with the weapons used in the demonstration before choosing your elemental loadout.",
+    "tip": "Start with Kickballer. Wide Net expands its area of effect, making it easier to hit groups with elemental damage.",
     "type": "Elemental"
   },
   {
@@ -64,10 +64,11 @@
       "VokunPlays"
     ],
     "guides": [
-      "https://www.youtube.com/watch?v=hIYgQdyL99s"
+      "https://www.youtube.com/watch?v=hIYgQdyL99s",
+      "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/2896ab4e-0b95-451d-9dec-6dc227c1f63f"
     ],
     "summary": "Uninstaller turns Loveless into a dedicated sniper. VokunPlays connects the skill choices to the equipment used for precision kills.",
-    "tip": "Start with the sniper recommendations in the equipment section before spending your remaining skill points.",
+    "tip": "VokunPlays recommends Wind Skimmer. Its four projectiles can push Stack Overflow past the desired count, even when fired into the air.",
     "type": "Sniper"
   },
   {
@@ -82,7 +83,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/32a38d1a-3cee-42fa-9a95-cd24cec21720"
     ],
     "summary": "VokunPlays builds Amon to survive sustained damage while continuing to attack. This is the third version of Absolute Unit.",
-    "tip": "Follow the defensive gear and skill choices together when updating an older tank build.",
+    "tip": "Use the Wastelander setup in the equipment section. VokunPlays recommends an incendiary Juliet’s Sparkle and marks the original setup as outdated.",
     "type": "Tank"
   },
   {
@@ -97,7 +98,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/f855ccb0-f42a-4307-949b-6cc8e2ecf38b"
     ],
     "summary": "Cyber Girl uses Visual Paradox Nexus to keep the Kusarigama laser whip active through extended fights.",
-    "tip": "Watch how VokunPlays moves between targets. The setup relies on continued combat to keep the whip available.",
+    "tip": "For groups, pair Enumeration with a Ripper enhancement. Keep moving between targets to keep the whip available.",
     "type": "Melee"
   },
   {
@@ -112,7 +113,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/5eddeba6-f749-40de-b90a-0e25c5f259ab"
     ],
     "summary": "VokunPlays revisits drone-based Amon at level 70. The guide shows how to let drones handle targets while Amon stays in the fight.",
-    "tip": "Use the updated level 70 skill tree when moving over from the earlier version.",
+    "tip": "Tempered Essence is optional. Prioritize the Forgedrone setup before spending time farming a specific gun.",
     "type": "Drones"
   },
   {
@@ -127,7 +128,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/4ffa4511-1f8d-40ad-98c9-df170ea65d33"
     ],
     "summary": "Wyrm Queen combines the Devourer class mod with Symbiosis to increase radiation damage.",
-    "tip": "Compare the Symbiosis skills against the written tree. See Unknown Peashooter’s later Wyrm guide for changes after the balance update.",
+    "tip": "Try Enumeration against groups. Its low recoil helps land repeated critical hits. For later balance changes, see Unknown Peashooter’s Wyrm guide.",
     "type": "Radiation"
   },
   {
@@ -142,7 +143,7 @@
       "https://mobalytics.gg/borderlands-4/profile/deadly-flower-18izds/builds/6c2a262c-51c2-431e-8a40-b89428470eeb"
     ],
     "summary": "VokunPlays focuses on melee attacks during Visual Paradox Nexus in this early Loveless guide.",
-    "tip": "Use the linked skill tree to plan your melee setup. See Cyber Girl for a variant focused on keeping the whip active.",
+    "tip": "Equip Pragmate for its melee passive. See Cyber Girl for an alternative focused on keeping the whip active.",
     "type": "Melee"
   },
   {
