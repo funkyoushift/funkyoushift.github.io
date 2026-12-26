@@ -4234,7 +4234,7 @@
   ]
  },
  "vpn-melee-loveless": {
-  "digest": "04b707e3865542f63071e5e7ee1a855c7ed7daafa78ced8768eb9ca59c7cfe42",
+  "digest": "bd9c7659a7e44982f45e05657b21ebfb7161fe6bdb81e04e7edec29b61183cb7",
   "cards": [
    [
     "3f8627dabb8b8926ca1f460a",
@@ -4252,6 +4252,12 @@
     "c5a532915f04b63b1d2c47a5",
     "weapon",
     "Storming Shield Overflow",
+    "Lvl 70"
+   ],
+   [
+    "1e914a2749754a0b46cc26c5",
+    "weapon",
+    "Looming Hellwalker",
     "Lvl 70"
    ],
    [
