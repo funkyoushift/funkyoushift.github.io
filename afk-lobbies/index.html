@@ -289,6 +289,29 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 .page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .page-options [hidden]{display:none}
 .page-options select{padding:5px 8px}
+#api{scroll-margin-top:16px;margin-top:24px;padding:clamp(16px,3vw,26px);border:1px solid #365662;border-radius:16px;background:linear-gradient(115deg,#132b32,#131d27 70%)}
+#api h2{margin:3px 0 6px;font-size:clamp(22px,3.3vw,30px);letter-spacing:-.025em}
+#api p{font-size:15px;color:var(--soft)}
+#api .api-endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;margin:16px 0;background:#09151f;border:1px solid var(--line);border-radius:10px}
+#api .api-endpoint b{font:bold 14px monospace;color:var(--aqua)}
+#apiEndpoint{flex:1 1 280px;font:14px/1.6 monospace;color:var(--ink);overflow-wrap:anywhere}
+#api button{min-height:42px;font-size:14px;color:var(--aqua)}
+#api details{border-top:1px solid var(--line)}
+#api summary{padding:13px 0;cursor:pointer;font-weight:700;color:var(--aqua)}
+#api details:last-child:not([open]) summary{padding-bottom:0}
+#api details p{margin-bottom:12px;max-width:84ch}
+#api dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:0 0 18px;font-size:14px}
+#api dt{font-family:monospace;color:var(--orange)}
+#api dd{margin:0;color:var(--soft)}
+#api pre{margin:12px 0 0;max-height:26rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:9px;background:#08131c;font:13px/1.6 monospace}
+#api [role=status]{color:var(--aqua);font-size:14px}
+#api [role=status]:empty{display:none}
+#api .copy-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:560px){
+  #api dl{grid-template-columns:1fr;gap:4px}
+  #api dd{margin-bottom:8px}
+  #apiEndpoint{flex-basis:100%}
+}
 .activity{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(105deg,#132d34,#112130 65%)}
 .activity dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 500px;margin:0}
 .activity dl div{display:grid;align-items:center;grid-template-columns:auto 1fr;gap:0 14px}
@@ -328,6 +351,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   <a href="/community/">BL4 library</a>
   <a href="/borderlands-builds.html">Builds</a>
   <a href="#leaderboard">Global Leaderboard</a>
+  <a href="#api">Lobby API</a>
   <a href="/borderlands-discord.html">Discord</a>
 </div></nav>
 <main id="main-content">
@@ -387,6 +411,86 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   <a href="https://discord.gg/wgjX48bksj" target="_blank" rel="noopener noreferrer">GameZoneOfficial / GZO Discord ↗</a>
   <a class="support-link" href="https://buymeacoffee.com/funkyoushift" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
 </div>
+<section id="api" aria-labelledby="apiTitle">
+  <small>For developers</small>
+  <h2 id="apiTitle">Public lobby API</h2>
+  <p>Show live BL4 AFK lobbies in your Discord bot or website. This read-only JSON feed needs no account or API key.</p>
+  <div class="api-endpoint">
+    <b>GET</b>
+    <a id="apiEndpoint" href="https://msbt-community-library.screename53.workers.dev/afk/lobbies" target="_blank" rel="noopener noreferrer">https://msbt-community-library.screename53.workers.dev/afk/lobbies</a>
+    <button type="button" data-copy="apiEndpoint">Copy URL</button>
+    <span role="status"></span>
+  </div>
+  <details>
+    <summary>Response fields and refresh timing</summary>
+    <p>A successful response includes <code>ok: true</code> and the array <code>lobbies</code>. An empty array means no public lobbies are listed.</p>
+    <dl>
+      <dt>hostName</dt><dd>The host’s SHiFT name. Display it as plain text and disable Discord mentions.</dd>
+      <dt>offers</dt><dd>Default boosts and loot targets. An empty list can still allow custom requests.</dd>
+      <dt>lootType</dt><dd>Host-reported loot type, when available. Treat missing or unknown labels as unverified.</dd>
+      <dt>builds · limits</dt><dd>Optional build choices and allowed guest settings. Send guests to this page to customize their visit.</dd>
+      <dt>expiresAt</dt><dd>Expiry time in Unix milliseconds. Hide expired rows before displaying the list.</dd>
+    </dl>
+    <p>Wait at least 45 seconds between automatic checks, or 90 seconds when the list is empty. Share one read across channels. Back off on HTTP 429 and show an unavailable message if a read fails.</p>
+  </details>
+  <details>
+    <summary>Add !lobbies to a Discord.js bot</summary>
+    <p>Enable Message Content Intent in the Discord Developer Portal. Include Guilds, GuildMessages and MessageContent in your client intents. Give the bot permission to view the channel and send messages.</p>
+    <p><a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">Discord Developer Portal ↗</a> · <a href="https://docs.discord.com/developers/events/gateway#privileged-intents" target="_blank" rel="noopener noreferrer">Discord Gateway intents ↗</a></p>
+    <p>Add this code after creating your Discord.js client named <code>client</code>. Then restart your bot and type <code>!lobbies</code> in a server channel. Use a Node.js version supported by your Discord.js release with built-in fetch.</p>
+    <div class="copy-row">
+      <button type="button" data-copy="apiExample">Copy example</button>
+      <span role="status"></span>
+    </div>
+    <pre tabindex="0"><code id="apiExample">const lobbyURL = 'https://msbt-community-library.screename53.workers.dev/afk/lobbies';
+let cachedLobbies;
+let refreshAt = 0;
+
+async function openLobbies() {
+  if (Date.now() &gt;= refreshAt) {
+    refreshAt = Date.now() + 90_000;
+    cachedLobbies = fetch(lobbyURL, { signal: AbortSignal.timeout(8000) })
+      .then(async response =&gt; {
+        if (!response.ok) throw Error('Lobby API unavailable');
+        const data = await response.json();
+        if (!data.ok || !Array.isArray(data.lobbies)) throw Error('Invalid response');
+        if (data.lobbies.length) refreshAt = Date.now() + 45_000;
+        return data.lobbies;
+      });
+  }
+  const rows = await cachedLobbies;
+  return rows.filter(row =&gt; row.expiresAt &gt; Date.now());
+}
+
+client.on('messageCreate', async msg =&gt; {
+  if (!msg.inGuild() || msg.author.bot || msg.webhookId) return;
+  if (msg.content.trim().toLowerCase() !== '!lobbies') return;
+
+  let content;
+  try {
+    const rows = await openLobbies();
+    content = rows.length ? '**Open BL4 AFK lobbies**' : 'No public lobbies are open right now.';
+    for (const row of rows) {
+      const host = row.hostName.replace(/[`\p{C}\p{Zl}\p{Zp}]/gu, ' ').trim();
+      const label = ['legit', 'modded', 'mixed'].includes(row.lootType)
+        ? ' · ' + row.lootType + ' loot (host-reported)' : '';
+      const line = '\n• `' + host + '`' + label;
+      if (content.length + line.length &gt; 1800) {
+        content += '\nSee the full list below.';
+        break;
+      }
+      content += line;
+    }
+  } catch {
+    content = 'Could not check the lobby list. Try again shortly.';
+  }
+  await msg.channel.send({
+    content: content + '\nhttps://www.funkyoushift.com/afk-lobbies/',
+    allowedMentions: { parse: [] }
+  }).catch(() =&gt; console.warn('Could not send the lobby list.'));
+});</code></pre>
+  </details>
+</section>
 <section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
   <div class="leader-head"><div><small>AFK community</small><h2 id="leaderTitle">Global Leaderboard</h2></div><button type="button" id="leaderRefresh">Refresh rankings</button></div>
   <p>Hosts appear here once their ranking is linked to a public SHiFT name. Hidden or unlinked names are omitted, so rank numbers may skip. Hosts can still see their standings in MSBT.</p>
@@ -538,7 +642,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=activity-2" defer></script>
+<script src="./page-preferences.js?v=lobby-api-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -553,6 +657,26 @@ const types=new Map([
   ['none',['No loot','#b5c7d7']]
 ]);
 const byId=id=>document.getElementById(id);
+for (const button of document.querySelectorAll('#api [data-copy]')) {
+  byId('pageLanguage').addEventListener('change',()=>{button.nextElementSibling.textContent='';});
+  button.addEventListener('click',async()=>{
+    const source=byId(button.dataset.copy),status=button.nextElementSibling;
+    const german=byId('pageLanguage').value==='de';
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent=german?'Kopiert':'Copied';
+    } catch {
+      const range=document.createRange();
+      range.selectNodeContents(source);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent=german?'Markiert – bitte manuell kopieren.':'Selected. Use your device’s Copy command.';
+    }
+    clearTimeout(button.copyTimer);
+    button.copyTimer=setTimeout(()=>{status.textContent='';},4000);
+  });
+}
 const list=byId('list'), filter=byId('filter'), state=byId('state'), refreshButton=byId('refresh');
 let rows=[], expiryTimer, timer, received=false, offline=false, inFlight;
 let lastActivity=Date.now(), nextRead=0, failures=0, lastRead=0;

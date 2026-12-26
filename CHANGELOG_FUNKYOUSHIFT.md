@@ -1,3 +1,7 @@
+## 2026-12-26 — Public lobby API guide
+
+The [Lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) adds a shareable link, a copyable JSON endpoint and a Discord.js `!lobbies` example. The English and German instructions cover host-reported loot, expiration, refresh timing and Discord permissions. The example shares cached reads across channels, filters expired listings and disables mentions. Chrome checks covered both copy controls, the manual copy fallback, mobile layout and the direct link. The example was tested with live listings and simulated Discord messages. The service and bot are unchanged.
+
 ## 2026-12-23 — Public host leaderboard names
 
 Host rankings now show the real public name for hosts who have previously listed a lobby or chosen to share their name. Unshared or explicitly hidden host names are omitted and original rank positions are preserved. Visitor display choices and pseudonyms remain available. A headless check covered named and anonymous host rows and visitor rankings.
