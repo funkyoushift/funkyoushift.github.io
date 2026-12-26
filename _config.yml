@@ -1,11 +1,15 @@
 # Keep the machine-readable discovery mirror in the published static site.
 include:
   - .well-known
+  # The two curated distribution files are exceptions to the ZIP exclusion.
+  - afk-lobbies/downloads/afk-player-controller.zip
+  - afk-lobbies/downloads/afk-player-sdk.zip
 
 exclude:
   - community/review
   - codes/cloudflare
   - tools/server
+  - tools/afk-partners
   - "*.md"
   - "*.py"
   - "*.zip"
