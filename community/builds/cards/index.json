@@ -3454,7 +3454,7 @@
   ]
  },
  "uninstaller-loveless": {
-  "digest": "5149fb8649be776a293506a9f4eea7671d2705da12628eeae19f6c9dbf5abcc4",
+  "digest": "cab9416f26e29e551e84bb54462ca0e064c579738d093b5c458668603eb485b8",
   "cards": [
    [
     "bc9e55ba60de8599e0b4fdbd",
@@ -3485,11 +3485,41 @@
     "weapon",
     "Memetic Extolled Fisheye",
     "Lvl 70"
+   ],
+   [
+    "6a3ed1166f945f36724cfed5",
+    "repair_kit",
+    "Large Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "68fccb7a04430d000c869868",
+    "gadget",
+    "Ancient Potent EXPLODER",
+    "Lvl 70"
+   ],
+   [
+    "5a5eeb7c3baea8920e270fd2",
+    "classmod",
+    "Flashy Montage Maker",
+    "Lvl 70"
+   ],
+   [
+    "a943fd150f43be2b8405209e",
+    "shield",
+    "Amp Racking Guardian Angel",
+    "Lvl 70"
+   ],
+   [
+    "236a717feace20d48a8a550e",
+    "enhancement",
+    "Vindictive Keen Leap Year",
+    "Lvl 70"
    ]
   ]
  },
  "cyber-girl-loveless": {
-  "digest": "908db4b7ebd3df1a7371f0c49b8d4414b63224ec481dce29777ab8233713d0ef",
+  "digest": "09b0872242633bd3d5f973796617425622ea71253c33ac1ab6817a0aa8c1e2d6",
   "cards": [
    [
     "38dad6a076d31d77a6a58806",
@@ -3514,11 +3544,41 @@
     "weapon",
     "Forceful Captured Darkbeast",
     "Lvl 70"
+   ],
+   [
+    "5046a9d050acf7d57eb662c8",
+    "repair_kit",
+    "Standard Font of Life",
+    "Lvl 70"
+   ],
+   [
+    "b0d123b4d00d398b97b57747",
+    "gadget",
+    "Bullseye Destructo Disco",
+    "Lvl 70"
+   ],
+   [
+    "901a2cf42cb8a46b131c0442",
+    "classmod",
+    "Barely Functional Human",
+    "Lvl 70"
+   ],
+   [
+    "43de203677668055ee6856ea",
+    "shield",
+    "Berserkr Dodgy Elpis Star",
+    "Lvl 70"
+   ],
+   [
+    "d8eec04404f39ebc51deac27",
+    "enhancement",
+    "Torrential Glutton",
+    "Lvl 70"
    ]
   ]
  },
  "hammon-amon": {
-  "digest": "509064a1f6b35183489dd6bca16a1a277dc76bf6e60b1c6ee305b3efc8fa3db7",
+  "digest": "67ab986b8dd2f02513f865cac21344ff728049198c9dd2ec6491478952a22138",
   "cards": [
    [
     "b1b4aa7495a7e51adffe4996",
@@ -3543,11 +3603,41 @@
     "weapon",
     "Looming Hippo Gun",
     "Lvl 70"
+   ],
+   [
+    "47bfb67c3dd60d7f221a9226",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "92caf25264cda49367d70172",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "d766b3ea3c73688801ebf03d",
+    "enhancement",
+    "Dangerous Hazardous Pounder",
+    "Lvl 70"
+   ],
+   [
+    "beaed1b4cab14178201d6fdc",
+    "shield",
+    "Nova Chitinous Protean Cell",
+    "Lvl 70"
+   ],
+   [
+    "e834539098914c717167eaff",
+    "classmod",
+    "Foreboding Wastelander",
+    "Lvl 70"
    ]
   ]
  },
  "symbshot-loveless": {
-  "digest": "acb6681fbee29da2ebd0366177593e86b0c7147a03a3e9ea108205330855a8bd",
+  "digest": "45b115760c879fb97e0359c1fc51c7a512d59dcfefd6d6f57aa7df4872294479",
   "cards": [
    [
     "e2d9566d9baedacd3d0e214b",
@@ -3572,11 +3662,41 @@
     "weapon",
     "Ricocheting Pre-Emptive Acey May",
     "Lvl 70"
+   ],
+   [
+    "0f8e61703b46c85de9dd9075",
+    "repair_kit",
+    "Mega Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "c1b4da873eca68a096a954ae",
+    "gadget",
+    "Atomic Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "1b7af26011bb38528a3f38f0",
+    "enhancement",
+    "Messy Pumper",
+    "Lvl 70"
+   ],
+   [
+    "833a790c06f530799395b608",
+    "shield",
+    "Vagabond Super Soldier",
+    "Lvl 70"
+   ],
+   [
+    "7686968a3a3a419a2039fc71",
+    "classmod",
+    "Expert Puppetmaster",
+    "Lvl 70"
    ]
   ]
  },
  "wyrm-loveless-peashooter": {
-  "digest": "3199c1080ac3083b4b11f6817d7116d62a2ff86ca5e348bdfce0327cb8945fcd",
+  "digest": "1762cdf33f83816aab8c0b3a6e85404f612971fe1143013ba3bd4f2fb1153798",
   "cards": [
    [
     "ef7e8d7349ac0860e3d1ab1e",
@@ -3601,11 +3721,41 @@
     "weapon",
     "Extolled Crow-Sourced",
     "Lvl 70"
+   ],
+   [
+    "f2f50600f479bd2a9a171034",
+    "repair_kit",
+    "Mini Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "f603191085034da647b49774",
+    "gadget",
+    "Fully Loaded Bismuth-Tipped Dagger",
+    "Lvl 70"
+   ],
+   [
+    "7a4c7f0730e66d558500c8e4",
+    "enhancement",
+    "Torrential Hefty Inheritor",
+    "Lvl 70"
+   ],
+   [
+    "401b8d91c96552646ddb3e85",
+    "shield",
+    "Tortoise Hopscotch",
+    "Lvl 70"
+   ],
+   [
+    "65b7bd07104ee2b8f132b004",
+    "classmod",
+    "Insatiable Devourer",
+    "Lvl 70"
    ]
   ]
  },
  "vpn-super-shot-loveless": {
-  "digest": "679e3dcc996c62b87e44f14bc217f799f4b16724f765caf8851db2f7d37303b4",
+  "digest": "6f901c71a01d59f2c72e27353b43ba1c7cffc81efdf77c0afcc08735d28145c5",
   "cards": [
    [
     "a0bb88f3d22c46a71f74678a",
@@ -3630,11 +3780,41 @@
     "weapon",
     "Infused Anaretic Marshall's Claw - Incendiary",
     "Lvl 70"
+   ],
+   [
+    "524f98a94980e107c560ef31",
+    "repair_kit",
+    "Mega Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "f8727961afc93781e5fee322",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "a4aeea4dce513b1f1febcf86",
+    "enhancement",
+    "Blurred Hefty Value Mag",
+    "Lvl 70"
+   ],
+   [
+    "98456c6aa808cf3dc9a36088",
+    "shield",
+    "Tortoise Hopscotch",
+    "Lvl 70"
+   ],
+   [
+    "00814510325d1cf5b2353cb7",
+    "classmod",
+    "Pilfering Memory Hoarder",
+    "Lvl 70"
    ]
   ]
  },
  "system-failure-loveless": {
-  "digest": "cfc26f5450a3498f47042af5a5069e20f4bd00826ca844d6a1e3850544c6c331",
+  "digest": "6a09c717ed09eeebc2035d789183415298ecc68275b1b41ae51f8e4557a10de5",
   "cards": [
    [
     "3d022d13e3aabf097e17f5db",
@@ -3661,21 +3841,45 @@
     "Lvl 70"
    ],
    [
-    "0c5ce804a3be387ee1d6f737",
+    "90a621658667c2152e75d9b5",
     "shield",
     "Barrage Sidestepping Firewerks",
     "Lvl 70"
    ],
    [
-    "52ee62f8b2ad7e3cface8d3c",
+    "c01068403bdbda5d5d73bcea",
     "enhancement",
     "Torrential Messy Trendsetter",
+    "Lvl 70"
+   ],
+   [
+    "17544ae24439f2564b36d306",
+    "classmod",
+    "Infamous Plague Engineer",
+    "Lvl 70"
+   ],
+   [
+    "110333d2bebeca5355b49843",
+    "repair_kit",
+    "Standard Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "91128823661635862f243080",
+    "gadget",
+    "Fully Loaded Alignment",
+    "Lvl 70"
+   ],
+   [
+    "a92761357f47a2f123ca8be4",
+    "enhancement",
+    "Dangerous Hefty Widowmaker",
     "Lvl 70"
    ]
   ]
  },
  "astonisher-vex": {
-  "digest": "ccb2f8faa753e5d3afb0e352162e900d31ee098f0273bb2599910b03bed4db5c",
+  "digest": "6dd3a9eccf128fdc7e7fe36bc7ca2aafab8ef84998e4040ddd419d33dd503610",
   "cards": [
    [
     "c148b16e6c34817f25eb4331",
@@ -3700,11 +3904,41 @@
     "weapon",
     "Scattering Quincunx Stellium",
     "Lvl 70"
+   ],
+   [
+    "f41bcdd9ee7cb91400e11b24",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "92caf25264cda49367d70172",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "c34df47cc69c7c2ae9a603de",
+    "enhancement",
+    "Hefty Quintain",
+    "Lvl 70"
+   ],
+   [
+    "70850bdcda7fecab413e625e",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "8b8dfac843a16e8839e64df8",
+    "classmod",
+    "Sadistic Teen Witch",
+    "Lvl 70"
    ]
   ]
  },
  "visual-overload-loveless": {
-  "digest": "f1af684bf9b7ba2eba9abb205f735d1679cf9df5fd0ef5a16b6c98b56050d652",
+  "digest": "c024a09c6707897bb9ade8ece527bb86fcf3a6a7c4400c3aad79cfd2dad4cee8",
   "cards": [
    [
     "6d72d780ea54ca27083c0cb0",
@@ -3735,11 +3969,47 @@
     "weapon",
     "Striking First Impression",
     "Lvl 60"
+   ],
+   [
+    "7686968a3a3a419a2039fc71",
+    "classmod",
+    "Expert Puppetmaster",
+    "Lvl 70"
+   ],
+   [
+    "7bb439a163b41b57a325afd2",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "c1b4da873eca68a096a954ae",
+    "gadget",
+    "Atomic Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "d803b300cdce4b26578f1715",
+    "enhancement",
+    "Hefty Scion",
+    "Lvl 70"
+   ],
+   [
+    "f89bed1892d27f48ed87109a",
+    "shield",
+    "Boxer Swarming Little Sister",
+    "Lvl 70"
+   ],
+   [
+    "c83328c424a730c80f8cb4c4",
+    "classmod",
+    "Collecting Memory Hoarder",
+    "Lvl 70"
    ]
   ]
  },
  "masochist-rafa": {
-  "digest": "fa815baa417e27993ab46bd0c16dd15d185f7b00cc46ad16320b9455c611673f",
+  "digest": "bc087a0b2b5b9b4fa2c30c2196b9078de27a37486804f94c2e6b4fb9f057aa54",
   "cards": [
    [
     "b642c59d9d0bb27eca071c7d",
@@ -3758,11 +4028,65 @@
     "weapon",
     "Charged Sesquiquadrate Mantra",
     "Lvl 70"
+   ],
+   [
+    "5dc24e5a49374137d27f5b28",
+    "gadget",
+    "Ancient Pressure Kettle",
+    "Lvl 2"
+   ],
+   [
+    "5d986174adb2c3003d7e9ed2",
+    "gadget",
+    "Ancient Jelly",
+    "Lvl 70"
+   ],
+   [
+    "03f60431e00ee689c522fa9b",
+    "gadget",
+    "Ancient Jelly",
+    "Lvl 2"
+   ],
+   [
+    "d5177bb5ba1f7d0cd80b7dd8",
+    "gadget",
+    "Rapid Jelly",
+    "Lvl 1"
+   ],
+   [
+    "a38c28c8c6ade6dc27069035",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "0996da9cd18b94b5c2384ad9",
+    "repair_kit",
+    "Mini Adrenalized Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "bd08a08fe204bb13e4c1ff0c",
+    "enhancement",
+    "Alacritous Hefty Slammer",
+    "Lvl 70"
+   ],
+   [
+    "13a72f2554caadc9789457fb",
+    "enhancement",
+    "Alacritous Hefty Glutton",
+    "Lvl 70"
+   ],
+   [
+    "3bd9b9dffd4fadaf2522b996",
+    "enhancement",
+    "Disgorging Prestidigital Widowmaker",
+    "Lvl 70"
    ]
   ]
  },
  "wyrm-queen-loveless": {
-  "digest": "3b8a943fd41bd893f5094d1fd69a7e85b50caf75f11f0f3d4585776c216db8fe",
+  "digest": "e662408a79cd3c784e10ee06ccb5ef0db6d74af343eb6bf078e1ebccbbd9ba00",
   "cards": [
    [
     "38dad6a076d31d77a6a58806",
@@ -3781,11 +4105,41 @@
     "weapon",
     "Jobbed Playful Critical Decay",
     "Lvl 70"
+   ],
+   [
+    "c1c2f44e68c32f6130b4163e",
+    "repair_kit",
+    "Shiny War Paint",
+    "Lvl 70"
+   ],
+   [
+    "187acb334e79fbf5d23251ed",
+    "gadget",
+    "Chosen Draupner",
+    "Lvl 70"
+   ],
+   [
+    "9183ebe066cc973c1732fe6b",
+    "classmod",
+    "Insatiable Devourer",
+    "Lvl 70"
+   ],
+   [
+    "6c3775298ad3b7059057a360",
+    "shield",
+    "Turtle Anxious Sparky Shield",
+    "Lvl 70"
+   ],
+   [
+    "72f456bb25c24a2576b4031a",
+    "enhancement",
+    "Torrential Brutal Cherry Popper",
+    "Lvl 70"
    ]
   ]
  },
  "vpn-tediore-loveless": {
-  "digest": "8644da82eec302ad49b75c5c4e4d876b1b97282fefa035318310f90f53abdcb0",
+  "digest": "1b65ab68c96740f16965fb0767045e41f52131dd0da262f16ec4f5a945076a24",
   "cards": [
    [
     "4f096ffc6f6e188c24c8ee14",
@@ -3822,11 +4176,41 @@
     "repair_kit",
     "Mini Adrenalized Triple Bypass",
     "Lvl 70"
+   ],
+   [
+    "020fcdd86dddae98b1703324",
+    "enhancement",
+    "Hefty Quencher",
+    "Lvl 70"
+   ],
+   [
+    "9ee1e4c8c95309afe8cf64e7",
+    "repair_kit",
+    "Standard Kill Spring",
+    "Lvl 70"
+   ],
+   [
+    "02650292b1e3bde8e1617176",
+    "gadget",
+    "Atomic Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "c9525af1032573c848c7a986",
+    "classmod",
+    "Pilfering Memory Hoarder",
+    "Lvl 70"
+   ],
+   [
+    "0b08eac604c5446238d8b2f9",
+    "shield",
+    "Turtle Meandering Honey Badger",
+    "Lvl 70"
    ]
   ]
  },
  "vpn-melee-loveless": {
-  "digest": "2d7bde6c95db410837ead73997af39404efb32ffc813ffb43978fd7adb408684",
+  "digest": "40e263dd605671d25bee31edd749f95313c793c5fa060d5ba425f4d745ddce7f",
   "cards": [
    [
     "3f8627dabb8b8926ca1f460a",
@@ -3847,25 +4231,25 @@
     "Lvl 70"
    ],
    [
-    "651b2487bd1f7f6cb5edae95",
+    "6d74d3d0b770e4dc6de75965",
     "repair_kit",
     "Mega Triple Bypass",
     "Lvl 70"
    ],
    [
-    "922f94c99c5221ee4d765dd8",
+    "52bbccf97420b13e511eca27",
     "gadget",
     "Killshot Vivisecting Throwing Knife",
     "Lvl 60"
    ],
    [
-    "4f9b54252a71f9ac212bbea4",
+    "2eedffee7c21d8329cf6eb04",
     "classmod",
     "Built-In Defragger",
     "Lvl 58"
    ],
    [
-    "adfbaebc46ae8a253c0816d4",
+    "bf17747d6be57615deb42877",
     "shield",
     "Barrage Vigorous Undershield",
     "Lvl 70"
@@ -3877,7 +4261,7 @@
     "Lvl 70"
    ],
    [
-    "213439252e80c036c6574e56",
+    "47c5345497e859ebf2ca249b",
     "enhancement",
     "Sloppy Dog Movement",
     "Lvl 69"
@@ -3885,7 +4269,7 @@
   ]
  },
  "tediore-rafa-peashooter": {
-  "digest": "4ed46b039d54ca6240b2ddec671da59025181d1a6b3aaec89949da44a9e82b3d",
+  "digest": "a6f6422c62284da7681be6ea8e0d813098a20d56004c58e30d7e38c2295b4436",
   "cards": [
    [
     "a925e2d7f5634d2ab4ce9847",
@@ -3910,11 +4294,65 @@
     "repair_kit",
     "Mini Adrenalized Triple Bypass",
     "Lvl 70"
+   ],
+   [
+    "c5d56b5185a04191ebe51965",
+    "enhancement",
+    "Cyclopean Hefty Autophage",
+    "Lvl 70"
+   ],
+   [
+    "decae633c08daeb142e27a79",
+    "classmod",
+    "Devastating Dancer",
+    "Lvl 70"
+   ],
+   [
+    "752d81dcf354acaf4f6ae6a6",
+    "gadget",
+    "Sacrificial Draupner",
+    "Lvl 70"
+   ],
+   [
+    "359a27f6ffbc54a8031f395b",
+    "repair_kit",
+    "Standard Font of Life - Speed",
+    "Lvl 70"
+   ],
+   [
+    "a8a4799dbecde3f905585e65",
+    "repair_kit",
+    "Standard Font of Life - Enrage",
+    "Lvl 70"
+   ],
+   [
+    "24591b38320d99455e1cb1de",
+    "repair_kit",
+    "Standard Font of Life - Leech",
+    "Lvl 70"
+   ],
+   [
+    "1ef18c4b3502cbc36966cb57",
+    "shield",
+    "Watts 4 Dinner - Siphon / Daed-dy O'",
+    "Lvl 70"
+   ],
+   [
+    "8c1f839b3465d2f44a30383d",
+    "shield",
+    "Watts 4 Dinner - Amp / Daed-dy O'",
+    "Lvl 70"
+   ],
+   [
+    "4a42df708a0a92f09cf2e2d9",
+    "shield",
+    "Watts 4 Dinner - Siphon / Active Fire",
+    "Lvl 70"
    ]
   ]
  },
  "specter-devourer-vex": {
-  "digest": "a24b651afa9c63078df0094310a48af96d6942d48f0649131e8a59fd502b9cfa",
+  "digest": "33dfc22c125113af59542f5ad223cbd462e076f638cb9d193acd0e058385c3a4",
   "cards": [
    [
     "84911eeb91478f372f291a32",
@@ -3939,11 +4377,41 @@
     "weapon",
     "Extolled Crow-Sourced",
     "Lvl 70"
+   ],
+   [
+    "024fd4fc8063ae9046d10e4e",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "ac324e09ccb834b0cf770d41",
+    "classmod",
+    "Gorging GOAT",
+    "Lvl 70"
+   ],
+   [
+    "7e22acc78d2a25a8e40be10c",
+    "shield",
+    "Watts 4 Dinner",
+    "Lvl 70"
+   ],
+   [
+    "265ff5bf3dd6b03ddbb2163a",
+    "enhancement",
+    "Debilitating Prestidigital Houndstooth",
+    "Lvl 70"
+   ],
+   [
+    "45d060ad7329966253323015",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
    ]
   ]
  },
  "shuriken-loveless": {
-  "digest": "02d50361e832a5f6b158cb9561f09262a45e0bcafa2a3d7efe00d516902a4527",
+  "digest": "07bf437bb16e0474cfc1967698dc8e51f9968a44239caf385e71d16d8c0b1b30",
   "cards": [
    [
     "0ea3acf9bb4e56a11dd977eb",
@@ -3980,11 +4448,65 @@
     "classmod",
     "Expert Puppetmaster",
     "Lvl 70"
+   ],
+   [
+    "beda5e4e5046a631372a1730",
+    "repair_kit",
+    "Shiny War Paint - Speed",
+    "Lvl 70"
+   ],
+   [
+    "b0e2040ce2431cf779d56600",
+    "classmod",
+    "Insatiable Devourer",
+    "Lvl 70"
+   ],
+   [
+    "45d060ad7329966253323015",
+    "repair_kit",
+    "Mini Triple Bypass",
+    "Lvl 70"
+   ],
+   [
+    "e5dd947c0c0582326378565c",
+    "repair_kit",
+    "Shiny War Paint - Enrage",
+    "Lvl 70"
+   ],
+   [
+    "92caf25264cda49367d70172",
+    "gadget",
+    "Fully Loaded Vivisecting Throwing Knife",
+    "Lvl 70"
+   ],
+   [
+    "9cdd4cafe763943d12de0dd2",
+    "gadget",
+    "Rapid Anti-Infantry Waterfall",
+    "Lvl 70"
+   ],
+   [
+    "8eedc39f24301f15d2d48686",
+    "shield",
+    "Vagabond Super Soldier",
+    "Lvl 70"
+   ],
+   [
+    "401b8d91c96552646ddb3e85",
+    "shield",
+    "Tortoise Hopscotch",
+    "Lvl 70"
+   ],
+   [
+    "2064eee4eb4314e38da90b0f",
+    "enhancement",
+    "Alacritous Hefty Inheritor",
+    "Lvl 70"
    ]
   ]
  },
  "absolute-unit-amon": {
-  "digest": "a13a300573cfe57a8004bf6b4a41394cb04866ef0f312f591376b8ac4ee0cfae",
+  "digest": "03fc4dcabb7813fa8ce1455e73ad7442f3ec22fc251479b70aad4f96d5585e38",
   "cards": [
    [
     "382bf19e66a2bff883b54fe4",
@@ -4033,11 +4555,41 @@
     "shield",
     "High-Capacity Calming Pandoran Memento",
     "Lvl 70"
+   ],
+   [
+    "11ba1023e8bb57da6af98673",
+    "classmod",
+    "Foreboding Wastelander",
+    "Lvl 70"
+   ],
+   [
+    "2e76976ed35ec12b664ea6af",
+    "repair_kit",
+    "Mega Augmenter AF1000",
+    "Lvl 70"
+   ],
+   [
+    "6e5b5d2d47be494956fa1738",
+    "gadget",
+    "Bullseye Slippy",
+    "Lvl 70"
+   ],
+   [
+    "dedab1905716559f06d9169f",
+    "shield",
+    "Booster Emollient Collector",
+    "Lvl 70"
+   ],
+   [
+    "14e40a29d49b02c683d48a2b",
+    "enhancement",
+    "Torrential Keen Haute Shot",
+    "Lvl 70"
    ]
   ]
  },
  "drone-amon-vokunplays": {
-  "digest": "ab931787e605d45e4cb7dd63967a89cbfd7186dd717423926d3488824f1b06fa",
+  "digest": "3ebb35f4216421ebd3481d8d306fb473e46fe1594173ba55e9eceeda21ea74b1",
   "cards": [
    [
     "8eeab9bc9cad8cd8b5fb8493",
@@ -4046,13 +4598,13 @@
     "Lvl 70"
    ],
    [
-    "205ef6c240bb3fb45b5535df",
+    "5046a9d050acf7d57eb662c8",
     "repair_kit",
     "Standard Font of Life",
     "Lvl 70"
    ],
    [
-    "922f94c99c5221ee4d765dd8",
+    "52bbccf97420b13e511eca27",
     "gadget",
     "Killshot Vivisecting Throwing Knife",
     "Lvl 60"
@@ -4064,7 +4616,7 @@
     "Lvl 70"
    ],
    [
-    "e17f252efcd1be195663c790",
+    "fe9435c438ce378c2a79e437",
     "classmod",
     "Ember Blacksmith",
     "Lvl 60"
@@ -4076,13 +4628,13 @@
     "Lvl 70"
    ],
    [
-    "a22083d665eded605c8daa8a",
+    "04332485b94711367e212a99",
     "shield",
     "Watts 4 Dinner",
     "Lvl 70"
    ],
    [
-    "73204ae277e94ece0b76843e",
+    "addfdd83a0c7bfa217912193",
     "enhancement",
     "Torrential Fast-Handed Genesis",
     "Lvl 68"
