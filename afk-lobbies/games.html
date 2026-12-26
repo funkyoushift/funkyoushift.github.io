@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Live Borderlands 3 AFK lobbies | FunkYouSHiFT</title>
+<meta name="description" content="Find live Borderlands 3 AFK lobbies, check available boosts and loot, customize a visit, and see the host leaderboard.">
+<link rel="canonical" href="https://www.funkyoushift.com/afk-lobbies/games.html">
+<link rel="stylesheet" href="./directory.css">
+<link rel="stylesheet" href="./game-switch.css">
+<link rel="stylesheet" href="./visit.css">
+<script type="module" src="./live/directory.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to lobbies</a>
+<nav aria-label="Main navigation"><div class="bar">
+  <a class="logo" href="/">FUNKYOUSHIFT<span>.</span></a>
+  <span id="visit-nav-label" hidden>AFK Lobbies</span>
+  <a href="#leaderboard" id="game-rankings-link">Leaderboard</a>
+  <a href="/borderlands-resources.html">Tools</a>
+  <a href="/borderlands-discord.html">Discord</a>
+</div></nav>
+<main id="main-content">
+  <div id="directory-view">
+    <header>
+      <div class="brand">
+        <img src="./fu-face.png" alt="" width="58" height="58">
+        <div><small id="game-title">Borderlands 3</small><h1>Live AFK lobbies</h1></div>
+      </div>
+      <span id="state" role="status">Connecting…</span>
+    </header>
+    <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
+      <a href="./games.html?game=bl3" id="bl3-game-link" aria-current="page">Borderlands 3</a>
+      <a href="./">Borderlands 4</a>
+    </div>
+    <section class="empty" id="unsupported-game" hidden>
+      <h2>AFK listings are unavailable for this game</h2>
+      <p>Choose Borderlands 3 or Borderlands 4 above.</p>
+    </section>
+    <div id="game-content">
+      <p class="intro">Choose a lobby and search for the host’s exact SHiFT name in your game. Check the open slots, boosts and loot before joining.</p>
+      <div class="tools">
+        <strong id="count" aria-live="polite"></strong>
+        <label>Loot <select id="filter">
+          <option value="all">All lobbies</option>
+          <option value="legit">Legit</option>
+          <option value="modded">Modded</option>
+          <option value="mixed">Mixed</option>
+          <option value="unverified">Unverified</option>
+          <option value="none">No loot</option>
+        </select></label>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+      <p class="hint" id="copy-status" role="status"></p>
+      <noscript>Enable JavaScript to see active lobbies.</noscript>
+      <section id="list" aria-label="Available lobbies"></section>
+      <section id="leaderboard" class="game-leaderboard" aria-labelledby="game-rankings-heading">
+        <div class="game-rankings-header">
+          <h2 id="game-rankings-heading">AFK leaderboard</h2>
+          <div class="game-rankings-tools">
+            <label for="game-rankings-metric">Rank by</label>
+            <select id="game-rankings-metric">
+              <option value="joins">Guest visits</option>
+              <option value="items">Verified items</option>
+              <option value="runs">Tracked runs</option>
+            </select>
+            <button type="button" id="game-rankings-refresh">Refresh rankings</button>
+          </div>
+        </div>
+        <p>Ranks hosts who opt in when listing a run. Rejoins count as visits. Item totals come from host-reported delivery receipts.</p>
+        <p id="game-rankings-status" role="status">Loading rankings…</p>
+        <table id="game-rankings-table" hidden>
+          <thead><tr><th scope="col">Rank</th><th scope="col">SHiFT host</th><th scope="col">Visits</th><th scope="col">Verified items</th><th scope="col">Runs</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+  <section id="visit-page" aria-labelledby="visit-title" hidden>
+    <aside class="visit-sidebar" aria-label="Selected host">
+      <div class="visit-host-card">
+        <div class="visit-banner" aria-hidden="true">
+          <span id="visit-game"></span>
+          <strong>AFK BOOST</strong>
+        </div>
+        <div class="visit-host-body">
+          <small>Host · SHiFT</small>
+          <div class="visit-host-heading">
+            <h2><bdi id="visit-host"></bdi></h2>
+            <button id="visit-copy" type="button">Copy name</button>
+          </div>
+          <dl id="visit-host-metrics"></dl>
+          <p id="visit-host-details"></p>
+          <button id="visit-focus" class="choose" type="button">Customize my visit ↓</button>
+          <button id="visit-defaults" type="button">Use host defaults</button>
+          <p id="visit-copy-status" role="status"></p>
+        </div>
+      </div>
+      <button id="visit-back" type="button">← Back to lobbies</button>
+    </aside>
+    <div class="visit-main">
+      <small>Guest preferences</small>
+      <h2 id="visit-title" tabindex="-1">Customize my visit</h2>
+      <form id="visit-form" autocomplete="off">
+        <p id="visit-description">Choose your boosts. Uncheck Max to enter a number up to the host limit. Turn off a boost to skip it.</p>
+        <label class="visit-name-label" for="visit-name">Your exact SHiFT display name</label>
+        <input id="visit-name" name="shift" required maxlength="128" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Enter your in-game name">
+        <div class="visit-toolbar">
+          <strong id="visit-count" aria-live="polite"></strong>
+          <div class="visit-controls">
+            <button id="visit-max-all" type="button">All boosts</button>
+            <button id="visit-clear" type="button" title="Keep only locked host offers">Clear optional</button>
+          </div>
+        </div>
+        <div id="visit-options"></div>
+      </form>
+      <section id="visit-confirm" aria-labelledby="visit-confirm-title" hidden>
+        <h2 id="visit-confirm-title" tabindex="-1">Review your visit</h2>
+        <p id="visit-confirm-guest"></p>
+        <div id="visit-summary"></div>
+        <p id="visit-join-note">This request applies to one arrival. Join with the exact SHiFT name shown above.</p>
+      </section>
+      <div class="visit-action-bar">
+        <p id="visit-status" role="status"></p>
+        <div class="visit-controls">
+          <button id="visit-review" class="choose" type="submit" form="visit-form">Review visit</button>
+          <button id="visit-edit" type="button" hidden>Edit selection</button>
+          <button id="visit-submit" class="choose" type="button" hidden>Save preferences</button>
+          <button id="visit-done" class="choose" type="button" hidden>Done</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

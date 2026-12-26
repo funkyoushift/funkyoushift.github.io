@@ -1,0 +1,37 @@
+.game-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.game-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #102435;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.game-switch a:hover {
+  border-color: var(--aqua);
+  text-decoration: underline;
+}
+
+.game-switch a[aria-current="page"] {
+  border-color: var(--aqua);
+  background: #174942;
+  color: var(--aqua);
+}
+
+@media (max-width: 540px) {
+  .game-switch a {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+}

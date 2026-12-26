@@ -1,0 +1,135 @@
+export const API_PATH = '/afk-lobbies/api/v1/lobbies';
+export const LEASE_MS = 90_000;
+export const HEARTBEAT_MS = 30_000;
+export const OBSERVATION_MS = 45_000;
+export const VISIT_MS = 5 * 60_000;
+export const GUEST_KEY = /^[a-f0-9]{64}$/;
+export const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+const M = 2_147_483_647;
+const shared = { loot: ['Items per visit', 10_000], sdus: ['Max SDUs', true], cosmetics: ['Cosmetics', true] };
+export const GAMES = {
+  bl3: {
+    title: 'Borderlands 3',
+    offers: { ...shared, level: ['Level target', 72], cash: ['Cash', M], eridium: ['Eridium', M],
+      mayhem: ['Mayhem', 11], guardian: ['Guardian Rank', M],
+      guardian_tokens: ['Unspent Guardian tokens', M], guardian_stats: ['Max Guardian stats', true],
+      passive: ['Ranks per passive', M], equipment: ['Equipment slots', true],
+      gold_key: ['Golden keys', M], diamond_key: ['Diamond keys', M],
+      vault_card_1: ['Vault Card 1 keys', M], vault_card_2: ['Vault Card 2 keys', M],
+      vault_card_3: ['Vault Card 3 keys', M], skills: ['Skill points', M] },
+  },
+  ttw: {
+    title: "Tiny Tina's Wonderlands",
+    offers: { ...shared, level: ['Level target', 40], gold: ['Gold', M], moon_orbs: ['Moon Orbs', 16_000],
+      lost_souls: ['Lost Souls', M], chaos: ['Chaos tier', 100], hero_stats: ['Spend available Hero Points', true],
+      skills: ['Skill points', M], wallet: ['Gold and Moon Orbs', true], class: ['Level 40 and active class trees', true],
+      equipment: ['Unlock equipment slots', true], myth: ['Myth floor per stat · finish in game', M],
+      backpack: ['Host backpack delivery', true] },
+  },
+};
+export const LOOT_LABELS = {
+  legit: 'Legit loot', modded: 'Modded loot', mixed: 'Mixed loot',
+  unverified: 'Unverified loot', none: 'No loot',
+};
+
+export function validGame(game) {
+  return typeof game === 'string' && Object.hasOwn(GAMES, game);
+}
+
+function normalizeStats(stats) {
+  if (stats === undefined) return undefined;
+  if (typeof stats?.runId !== 'string' || !/^[a-f0-9]{32}$/.test(stats.runId)) throw new TypeError('Invalid tracked run.');
+  const {runId, joins, finished, items} = stats;
+  if (![joins, finished, items].every(value => Number.isSafeInteger(value) && value >= 0) ||
+      joins > 100_000 || finished > joins || items > finished * 2000) {
+    throw new TypeError('Invalid AFK activity totals.');
+  }
+  return {runId, joins, finished, items};
+}
+
+export function normalizeListing(game, input) {
+  if (!validGame(game) || !input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new TypeError('Choose a supported game and provide a listing.');
+  }
+  const { hostName, openSlots, lootType, offers } = input;
+  if (typeof hostName !== 'string' || hostName !== hostName.trim()
+      || !hostName || Array.from(hostName).length > 64 || /[\p{Cc}\p{Cf}]/u.test(hostName)) {
+    throw new TypeError('Provide the exact public SHiFT display name.');
+  }
+  if (!Number.isInteger(openSlots) || openSlots < 0 || openSlots > 3) {
+    throw new TypeError('A listing needs zero to three open guest slots.');
+  }
+  if (!Array.isArray(offers) || offers.length === 0 || offers.length > Object.keys(GAMES[game].offers).length
+      || typeof lootType !== 'string' || !Object.hasOwn(LOOT_LABELS, lootType)) {
+    throw new TypeError('Provide the host offers and loot type.');
+  }
+  const seen = new Set();
+  const publicOffers = offers.map((offer) => {
+    const id = offer?.id;
+    const rules = GAMES[game].offers;
+    if (typeof id !== 'string' || !Object.hasOwn(rules, id) || seen.has(id)) {
+      throw new TypeError('Each offer must be supported by this game and appear once.');
+    }
+    const limit = rules[id][1];
+    const value = offer.value;
+    if (limit === true ? value !== true : !Number.isSafeInteger(value) || value < 1 || value > limit) {
+      throw new TypeError(`Invalid value for ${id}.`);
+    }
+    seen.add(id);
+    return { id, value };
+  });
+  if ((seen.has('loot') || seen.has('backpack')) === (lootType === 'none')) throw new TypeError('Loot type must match the loot offer.');
+  const optional = input.optional ?? [];
+  if (!Array.isArray(optional) || optional.length > seen.size || new Set(optional).size !== optional.length ||
+      optional.some(id => !seen.has(id))) throw new TypeError('Each optional offer must be advertised once.');
+  // Only hosts with a target-aware SDK may advertise adjustable amounts.
+  const adjustable = input.adjustable ?? [];
+  if (!Array.isArray(adjustable) || new Set(adjustable).size !== adjustable.length ||
+      adjustable.some(id => game !== 'bl3' || !optional.includes(id) || ['level', 'mayhem'].includes(id) ||
+        GAMES[game].offers[id][1] === true)) throw new TypeError('Invalid adjustable offers.');
+  const distinct = input.distinctLootCount;
+  const distinctLootCount = game === 'bl3' && seen.has('loot') &&
+    Number.isSafeInteger(distinct) && distinct > 0 && distinct <= GAMES.bl3.offers.loot[1] ? distinct : undefined;
+  const stats = normalizeStats(input.stats);
+  const loot = game === 'bl3' && publicOffers.find(offer => offer.id === 'loot');
+  const guaranteedCount = loot && Number.isSafeInteger(input.guaranteedCount) &&
+    input.guaranteedCount > 0 && input.guaranteedCount <= loot.value ? input.guaranteedCount : undefined;
+  const classMatching = loot && ['all', 'random'].includes(input.classMatching) ? input.classMatching : undefined;
+  return { hostName, openSlots, lootType, offers: publicOffers, ...(adjustable.length ? { adjustable } : {}),
+    ...(optional.length ? { optional } : {}), ...(distinctLootCount ? { distinctLootCount } : {}),
+    ...(guaranteedCount ? { guaranteedCount } : {}), ...(classMatching ? { classMatching } : {}),
+    ...(stats ? { stats } : {}) };
+}
+
+export function normalizeSkip(listing, skip) {
+  if (!Array.isArray(skip) || skip.length === 0 || skip.length > (listing.optional?.length ?? 0) ||
+      new Set(skip).size !== skip.length || skip.some(id => !listing.optional.includes(id))) {
+    throw new TypeError('Choose one or more optional offers to skip.');
+  }
+  return [...skip].sort();
+}
+
+// Validate at submission, claim and desktop receipt. Never substitute host defaults for a bad target.
+export function preferences(listing, skip, targets = {}) {
+  if (!Array.isArray(skip) || !targets || typeof targets !== 'object' || Array.isArray(targets))
+    throw new TypeError('Invalid visit preferences.');
+  const ids = skip.length ? normalizeSkip(listing, skip) : [];
+  const amounts = {};
+  for (const id of Object.keys(targets).sort()) {
+    const value = targets[id];
+    const max = listing.offers.find(offer => offer.id === id)?.value;
+    if (!listing.adjustable?.includes(id) || ids.includes(id) || !Number.isSafeInteger(max) ||
+        !Number.isSafeInteger(value) || value < 1 || value > max) throw new TypeError('Invalid visit amount.');
+    amounts[id] = value;
+  }
+  return { skip: ids, targets: amounts };
+}
+
+export async function visitKey(session, displayName) {
+  if (!SESSION_ID.test(session) || typeof displayName !== 'string' || !displayName ||
+      displayName !== displayName.trim() || Array.from(displayName).length > 64 ||
+      /[\p{Cc}\p{Cf}\p{Cs}]/u.test(displayName)) throw new TypeError('Enter the exact SHiFT display name.');
+  const key = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${session}\n${displayName}`));
+  return Array.from(new Uint8Array(key), byte => byte.toString(16).padStart(2, '0')).join('');
+}
