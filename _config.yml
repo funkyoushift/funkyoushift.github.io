@@ -1,9 +1,9 @@
 # Keep the machine-readable discovery mirror in the published static site.
 include:
   - .well-known
-  # The two curated distribution files are exceptions to the ZIP exclusion.
-  - afk-lobbies/downloads/afk-player-controller.zip
-  - afk-lobbies/downloads/afk-player-sdk.zip
+  # Jekyll tests the entries of each directory against this list by basename.
+  - afk-player-controller.zip
+  - afk-player-sdk.zip
 
 exclude:
   - community/review
