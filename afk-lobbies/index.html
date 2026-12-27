@@ -20,7 +20,7 @@ nav{background:#191e23;border-bottom:1px solid var(--line)}
 .bar .logo{font-size:17px;letter-spacing:.035em;font-weight:900;margin-right:auto}
 .logo span{color:var(--orange)}
 .intro{color:var(--soft);max-width:72ch;margin-top:18px}
-#hint{font-size:13px;color:var(--soft);margin:0 0 10px}
+#hint{font-size:13px;color:var(--soft);margin:10px 0 0}
 .skip{position:absolute;top:-100px;background:#101316;padding:12px;left:12px}.skip:focus{top:4px}
 @media(max-width:640px){.bar .logo{width:100%}.bar{gap:4px 14px}.bar a{font-size:13px}}
 main{max-width:1160px;margin:auto;padding:clamp(14px,3vw,32px)}
@@ -44,8 +44,17 @@ h2{font-size:21px;line-height:1.35;overflow-wrap:anywhere;margin:5px 0 13px}
 bdi{white-space:pre-wrap;user-select:all}
 .kind{color:var(--tone,var(--aqua));font-size:14px;font-weight:700}
 .caution{color:var(--soft);font-size:13px;line-height:1.4;margin-top:7px}
-.build{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px solid #986137;border-radius:8px;background:linear-gradient(110deg,#472b1c,#2d2422);color:#ffe5bc;font-size:17px;font-weight:800;line-height:1.25}
-.build::before{content:"⚄";font:28px/1 system-ui,sans-serif;color:var(--orange);transform:rotate(-12deg)}
+.hostHeading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+#list h2{margin:4px 0;font-size:24px}
+.build{display:flex;align-items:center;gap:8px;color:var(--orange);font-size:15px;font-weight:700;line-height:1.3}
+.build::before{content:"⚄";font:21px/1 system-ui,sans-serif;transform:rotate(-12deg)}
+.hostDetails{margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+.hostDetails summary{cursor:pointer;padding:11px 0;font-weight:bold;color:var(--aqua)}
+.hostDetails summary:focus-visible{outline-offset:0}
+.hostDetails ul{border:none;margin:0;padding:0}
+#list .visitAction{min-height:48px}
+#list .lootAction{color:var(--aqua);border:1px solid var(--line);background:transparent}
+#list .lootAction:hover{border-color:var(--aqua)}
 .classes{margin:16px 0 0}
 .classes dl{margin:7px 0;display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px}
 .classes dt,.classes dd{padding:6px 0;border-top:1px solid var(--line)}
@@ -76,10 +85,10 @@ dialog fieldset{border:0;min-width:0;padding:0;margin:0}
 .respecNote strong{display:block;color:#ffbf70;font-size:16px;margin-bottom:4px}
 .respecNote p{margin:0}
 .respecNote p+p{margin-top:7px}
+#list .respecNote{padding:9px 12px;font-size:14px;line-height:1.4;margin-top:10px}
+#list .respecNote strong{font-size:15px;margin-bottom:3px}
 #skillRequest label{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 0;padding-top:8px;border-top:1px solid #875b38;color:var(--ink);font-size:15px;cursor:pointer}
 #skillRequest input{width:19px;height:19px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--aqua)}
-.defaultLabel{margin:15px 0 0;color:var(--soft)}
-article .defaultLabel+ul{margin-top:6px;padding-top:0;border-top:none}
 .defaultNote{font-size:14px;color:var(--aqua);margin-top:10px}
 #lootHelp{color:#ffd197}
 .quick{display:flex;gap:8px;flex-wrap:wrap}.quick button{font-size:14px;padding:9px;color:var(--aqua)}
@@ -320,7 +329,7 @@ body.winter .skip{z-index:3}
 .winter-tree.right-inner{right:22%;height:54%;bottom:22%}
 .winter-tree.right{right:1%;height:88%}
 .winter-snowman{background-image:url('./winter-snowman.webp');width:clamp(48px,7vw,96px);height:66%;left:45%;bottom:12%}
-.winter-snow{display:none;position:fixed;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.winter-snow{display:none;position:fixed;inset:0;overflow:hidden;z-index:0;opacity:.3;pointer-events:none}
 body.winter.snowfall-enabled .winter-snow{display:block}
 .winter-flake{position:absolute;top:-2rem;left:var(--x);color:#fff;opacity:var(--opacity);font:var(--size)/1 'Segoe UI Symbol',Arial,sans-serif;text-shadow:0 0 3px #c4e9ff,0 1px 2px #577c98;animation:winter-fall var(--duration) var(--delay) linear infinite;will-change:transform}
 .winter-flake.dot{width:var(--size);height:var(--size);border-radius:50%;background:#f4fbff;box-shadow:0 0 3px #bde5ff}
@@ -328,10 +337,41 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 @media(min-width:1100px){.winter-snowman{left:auto;right:1%;width:clamp(40px,5.4vw,86px);height:74%;bottom:8%}.winter-tree.right{right:8%}}
 @media(max-width:640px){.winter-landscape{height:88px}.winter-tree.left-inner,.winter-tree.right-inner{display:none}.winter-snowman{left:45%;height:63%}.winter-flake:nth-child(n+29){display:none}}
 @media(prefers-reduced-motion:reduce){.winter-flake{animation-duration:calc(var(--duration) * 2);animation-delay:calc(var(--delay) * 2);will-change:auto}}
-.page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.lobbyOptions,.page-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.lobbyOptions{margin-top:14px}
+.lobbyOptions .game-switch{margin:0}
 .page-options label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .page-options [hidden]{display:none}
-.page-options select{padding:5px 8px}
+.page-options select{padding:5px 8px;min-height:40px}
+.page-options summary{cursor:pointer;color:var(--aqua);padding:10px 0;font-weight:600;font-size:14px}
+.page-options details{position:relative}
+.themeChoices{position:absolute;right:0;top:100%;z-index:2;min-width:190px;background:#102132;border:1px solid var(--line);border-radius:8px;padding:4px 14px;box-shadow:0 5px 18px #03080e90}
+.themeChoices label{min-height:44px;cursor:pointer;color:var(--ink)}
+.themeChoices input{accent-color:var(--aqua);width:18px;height:18px}
+@media(max-width:640px){
+  .bar{padding-block:8px;gap:1px 13px}
+  .bar .logo{padding:2px 0}
+  .bar a{padding:4px 0}
+  header{padding-bottom:10px;gap:5px}
+  .lobbyOptions{gap:4px;margin-top:10px}
+  .lobbyOptions .game-switch,.page-options{width:100%}
+  .game-switch a{padding-inline:8px;font-size:15px}
+  .page-options{gap:8px}
+  .intro{margin-top:4px;font-size:14px;line-height:1.4}
+  .tools{padding:10px 0;font-size:14px;gap:6px}
+  .tools select{margin-left:2px}
+  .tools select,.tools button{min-height:42px;padding:7px 9px}
+}
+@media(max-width:374px){
+  .tools{display:grid;grid-template-columns:1fr auto;gap:3px 6px}
+  .tools #count{grid-column:1/-1;font-size:13px}
+  .tools label{display:flex;align-items:center;gap:4px;min-width:0}
+  .tools select{flex:1;min-width:0}
+  #list .visitAction{padding-inline:8px;font-size:15px}
+  #list .hostHeading{gap:3px 6px}
+  #list .hostHeading small{letter-spacing:1.2px}
+  #list .kind{font-size:13px}
+}
 #api{scroll-margin-top:16px;margin-top:24px;padding:clamp(16px,3vw,26px);border:1px solid #365662;border-radius:16px;background:linear-gradient(115deg,#132b32,#131d27 70%)}
 #api h2{margin:3px 0 6px;font-size:clamp(22px,3.3vw,30px);letter-spacing:-.025em}
 #api p{font-size:15px;color:var(--soft)}
@@ -444,15 +484,38 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   </div>
   <span id="state" role="status">Connecting…</span>
 </header>
+<div class="lobbyOptions">
 <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
   <a href="./games.html?game=bl3">Borderlands 3</a>
   <a href="./" aria-current="page">Borderlands 4</a>
 </div>
 <div class="page-options" aria-label="Page preferences">
   <label>Language <select id="pageLanguage"><option value="en">English</option><option value="de">Deutsch</option></select></label>
-  <label><input id="winterTheme" type="checkbox"> Winter theme</label>
-  <label id="snowfallOption" hidden><input id="winterSnowfall" type="checkbox" checked> Falling snow</label>
+  <details id="themeMenu">
+    <summary id="themeLabel">Theme</summary>
+    <div class="themeChoices">
+      <label><input id="winterTheme" type="checkbox"> Winter theme</label>
+      <label id="snowfallOption" hidden><input id="winterSnowfall" type="checkbox" checked> Falling snow</label>
+    </div>
+  </details>
 </div>
+</div>
+<p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
+<div class="tools">
+  <strong id="count" aria-live="polite"></strong>
+  <label>Loot <select id="filter">
+    <option value="all">All lobbies</option>
+    <option value="legit">Legit</option>
+    <option value="modded">Modded</option>
+    <option value="mixed">Mixed</option>
+    <option value="unverified">Unverified</option>
+    <option value="none">No loot</option>
+  </select></label>
+  <button id="refresh" type="button">Refresh</button>
+</div>
+<noscript>Enable JavaScript to see active lobbies.</noscript>
+<section id="list" aria-label="Available lobbies"></section>
+<p id="hint"></p>
 <section class="activity" aria-label="AFK lobby activity">
   <dl aria-live="polite" aria-atomic="true">
     <div>
@@ -476,22 +539,6 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     <p>Totals since December 21, 2026. Each page load or reload counts as a visit. Refreshing the lobby list doesn’t count. Each accepted build or settings request counts, including repeats. We used recorded page views and sampled request data for the first few days, so the request total is an estimate.</p>
   </details>
 </section>
-<p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
-<div class="tools">
-  <strong id="count" aria-live="polite"></strong>
-  <label>Loot <select id="filter">
-    <option value="all">All lobbies</option>
-    <option value="legit">Legit</option>
-    <option value="modded">Modded</option>
-    <option value="mixed">Mixed</option>
-    <option value="unverified">Unverified</option>
-    <option value="none">No loot</option>
-  </select></label>
-  <button id="refresh" type="button">Refresh</button>
-</div>
-<p id="hint"></p>
-<noscript>Enable JavaScript to see active lobbies.</noscript>
-<section id="list" aria-label="Available lobbies"></section>
 <div class="community-links" aria-label="Community links">
   <a href="https://discord.gg/funksbth" target="_blank" rel="noopener noreferrer">Funk’s Trading Hub Discord ↗</a>
   <a href="https://discord.gg/wgjX48bksj" target="_blank" rel="noopener noreferrer">GameZoneOfficial / GZO Discord ↗</a>
@@ -822,7 +869,7 @@ async function requestLevel(row, shiftName, level) {
         <p id="buildHelp" class="note" hidden></p>
       </div>
       <div id="skillRequest" class="respecNote" hidden>
-        <p id="skillHelp"><strong>Build skills may trigger an automatic respec</strong><span id="skillEffect"></span> Older hosts may need unspent points.</p>
+        <p id="skillHelp"><strong id="skillTitle">Build skills may trigger an automatic respec</strong><span id="skillEffect"></span></p>
         <label><input id="buildSkills" type="checkbox" disabled aria-describedby="skillHelp"><span id="skillLabel"></span></label>
       </div>
       <section id="settings" hidden>
@@ -1003,8 +1050,14 @@ function skillsSupported(row) {
 function hostSkills(row) {
   return skillsSupported(row) && hunters.some(key=>row.builds?.[key]?.mode==='fixed' || eligible(row,key));
 }
-const respecEffect='If your current skills block the build, the host may refund and reassign your character skill points. Your specialization choices stay the same.';
-const skipSkillsLabel='Skip the host’s build skills';
+// The preferences script translates static text only. Keep dynamic warnings
+// in the selected language and leave host names and build titles untouched.
+function lobbyText(en,de) {
+  return byId('pageLanguage')?.value==='de' && de ? de : en;
+}
+function skipSkillsLabel() {
+  return lobbyText('Skip the host’s build skills','Build-Skills des Hosts überspringen');
+}
 const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
 function allowed(row) {
@@ -1056,31 +1109,49 @@ function hostLinks(row) {
   }
   return links.children.length ? links : null;
 }
-function card(row) {
+function card(row,expanded) {
   const box=element('article');
   const [title,color]=types.get(typeOf(row));
   box.style.setProperty('--tone',color);
   const host=element('h2');
   host.append(element('bdi',row.hostName));
-  box.append(element('small','SHiFT host'),host,element('p',title+' · Host-reported','kind'));
-  const links=hostLinks(row);
-  if (links) box.append(links);
-  const cap=allowed(row).serials;
+  const heading=element('div',null,'hostHeading');
+  heading.append(element('small',lobbyText('SHiFT host','SHiFT-Host')),
+    element('p',title+lobbyText(' · Host-reported',' · Laut Host'),'kind'));
+  box.append(heading,host);
+  const limits=allowed(row), cap=limits.serials;
+  const defaults=hostSkills(row);
+  const customizable=Object.keys(limits).length>0 || defaults;
+  const builds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
+  const hasId=typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId);
+  const ids=new Set(row.offers.map(offer=>offer.id));
+  if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
+    box.append(element('p',ids.has('random_build')
+      ? lobbyText('Full random build every visit','Zufälliger Build bei jedem Besuch')
+      : lobbyText('Random builds for select classes','Zufällige Builds für bestimmte Klassen'),'build'));
+  }
+  if (defaults) {
+    const warning=element('div',null,'respecNote');
+    warning.setAttribute('role','note');
+    if (hasId) warning.id='respec-'+row.lobbyId;
+    warning.append(element('strong',lobbyText('Host defaults can reset your skills','Der Standard-Build kann Skills zurücksetzen')),
+      element('p',lobbyText(
+        'The host may refund and reassign skill points to fit the build. Specializations stay. For gear only, send “'+skipSkillsLabel()+'” before joining.',
+        'Der Host kann Skillpunkte zurücksetzen und neu verteilen. Spezialisierungen bleiben erhalten. Für reine Ausrüstung vor dem Beitritt „'+skipSkillsLabel()+'“ senden.')));
+    box.append(warning);
+  }
+  if (hasId && (customizable || builds)) {
+    const action=customizable ? (builds ? lobbyText('Choose build & settings','Build & Einstellungen wählen')
+      : lobbyText('Customize my visit','Besuch anpassen')) : lobbyText('Choose my build','Meinen Build auswählen');
+    const button=element('button',action,'choose visitAction');
+    button.type='button';
+    if (defaults) button.setAttribute('aria-describedby','respec-'+row.lobbyId);
+    button.onclick=()=>openPicker(row);
+    box.append(button);
+  }
   if (cap) {
     const size=cap==='unlimited'?'host-authorized unlimited count, up to 128 KiB per visit':'up to '+cap.toLocaleString()+' per visit';
     box.append(element('p','Automatic loot follows the host label. Pick your own legit or modded items without a host password · '+size+'. The game may change or reject items.','caution'));
-  }
-  const ids=new Set(row.offers.map(offer=>offer.id));
-  if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
-    box.append(element('p',ids.has('random_build') ? 'Full random build every visit' : 'Random builds for select classes','build'));
-  }
-  if (hostSkills(row)) {
-    const warning=element('div',null,'respecNote');
-    warning.setAttribute('role','note');
-    warning.append(element('strong','Joining with defaults may reset your skills'),
-      element('p',respecEffect),
-      element('p','For gear only, select “'+skipSkillsLabel+'” and send your request before joining.'));
-    box.append(warning);
   }
   const offers=element('ul');
   for (const {id,value} of row.offers) {
@@ -1095,15 +1166,20 @@ function card(row) {
     if (Number.isSafeInteger(value)) item.append(element('b',' '+value.toLocaleString()));
     offers.append(item);
   }
-  const customizable=Object.keys(allowed(row)).length>0 || hostSkills(row);
   if (!offers.children.length) offers.append(element('li',customizable ? 'No boosts by default' : 'No guest boosts advertised'));
-  if (customizable) box.append(element('small','Host defaults','defaultLabel'));
-  box.append(offers);
-  if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
-  if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
+  const details=element('details',null,'hostDetails');
+  const showClasses=ids.has('loot') && (row.builds || cap);
+  if (hasId) details.dataset.lobby=row.lobbyId;
+  details.open=expanded ?? (!customizable || matchMedia('(min-width: 840px)').matches);
+  details.append(element('summary',showClasses ? lobbyText('Host defaults & class builds','Host-Standards und Klassen-Builds')
+    : lobbyText('Host defaults','Host-Standards')),offers);
+  if (customizable) details.append(element('p',lobbyText('Customize your visit, or join as usual for these defaults.',
+    'Passe deinen Besuch an oder tritt mit diesen Standards bei.'),'defaultNote'));
+  if (showClasses) details.append(buildPanel(row));
+  box.append(details);
   if (ids.has('loot') && /^[a-f0-9]{32}$/.test(row.lootPreview?.previewId || '') &&
       ['all','random'].includes(row.lootPreview?.mode)) {
-    const view=element('button','View offered loot','choose');
+    const view=element('button',lobbyText('View offered loot','Angebotene Beute ansehen'),'choose lootAction');
     view.type='button';
     view.onclick=async()=>{
       view.disabled=true;
@@ -1115,13 +1191,8 @@ function card(row) {
     };
     box.append(view);
   }
-  const builds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
-  if (typeof row.lobbyId==='string' && /^[a-f0-9]{32}$/.test(row.lobbyId) && (customizable || builds)) {
-    const button=element('button',customizable ? (builds ? 'Choose build & settings' : 'Customize my visit') : 'Choose my build','choose');
-    button.type='button';
-    button.onclick=()=>openPicker(row);
-    (box.querySelector('.classes') || box).append(button);
-  }
+  const links=hostLinks(row);
+  if (links) box.append(links);
   return box;
 }
 function render() {
@@ -1131,7 +1202,8 @@ function render() {
   if (picker.open && !completed) checkAvailability();
   const shown=rows.filter(row=>filter.value==='all'||typeOf(row)===filter.value);
   byId('count').textContent=received ? (filter.value==='all' ? rows.length : shown.length+' of '+rows.length)+' '+(rows.length===1?'lobby':'lobbies') : '';
-  list.replaceChildren(...shown.map(card));
+  const expanded=new Map([...list.querySelectorAll('.hostDetails[data-lobby]')].map(el=>[el.dataset.lobby,el.open]));
+  list.replaceChildren(...shown.map(row=>card(row,expanded.get(row.lobbyId))));
   if (!shown.length) {
     const empty=element('div',null,'empty');
     const [title,hint]=offline ? ['Directory unavailable','Check your connection and try Refresh again.'] :
@@ -1256,9 +1328,15 @@ function updateBuildSkills() {
   if (toggle.selectionKey!==key || !mode) toggle.checked=false;
   toggle.selectionKey=key;
   byId('skillRequest').hidden=toggle.disabled=!mode;
-  byId('skillEffect').textContent=(mode==='host' ? 'Joining with defaults includes build skills when available. ' : '')+respecEffect;
-  byId('skillLabel').textContent=mode==='save' ? 'Apply saved skills using unspent points or a respec (leave off for gear only)'
-    : skipSkillsLabel+' (gear only)';
+  byId('skillTitle').textContent=lobbyText('Build skills may trigger an automatic respec','Build-Skills können deine Skillpunkte automatisch zurücksetzen');
+  byId('skillEffect').textContent=(mode==='host' ? lobbyText('Joining with defaults includes build skills when available. ',
+    'Beim normalen Beitritt erhältst du die verfügbaren Build-Skills. ') : '')+lobbyText(
+    'If your current skills block the build, the host may refund and reassign your character skill points. Your specialization choices stay the same. Older hosts may need unspent points.',
+    'Falls deine Skills den Build blockieren, kann der Host deine Charakter-Skillpunkte zurücksetzen und neu verteilen. Deine Spezialisierungen bleiben erhalten. Ältere Host-Versionen benötigen eventuell freie Punkte.');
+  byId('skillLabel').textContent=mode==='save' ? lobbyText(
+    'Apply saved skills using unspent points or a respec (leave off for gear only)',
+    'Gespeicherte Skills mit freien oder zurückgesetzten Punkten anwenden (für reine Ausrüstung deaktiviert lassen)')
+    : skipSkillsLabel()+lobbyText(' (gear only)',' (nur Ausrüstung)');
   return mode;
 }
 function skipBuildSkills() {
@@ -1424,8 +1502,8 @@ function previewVisit() {
   else if (build?.source==='community') summary.push((count+build.count).toLocaleString()+' selected items only');
   else if (count && !hunter.value) summary.push(count+' selected items only');
   const mode=updateBuildSkills();
-  if (mode==='save') summary.push(byId('buildSkills').checked?'Saved skills requested (may respec)':'Gear only');
-  if (mode==='host') summary.push(byId('buildSkills').checked?'Build skills skipped':'Host build skills if available (may respec)');
+  if (mode==='save') summary.push(byId('buildSkills').checked ? lobbyText('Saved skills requested (may respec)','Gespeicherte Skills angefordert (Zurücksetzen möglich)') : lobbyText('Gear only','Nur Ausrüstung'));
+  if (mode==='host') summary.push(byId('buildSkills').checked ? lobbyText('Build skills skipped','Build-Skills übersprungen') : lobbyText('Host build skills if available (may respec)','Verfügbare Build-Skills des Hosts (Zurücksetzen möglich)'));
   byId('visitPreview').textContent=summary.join(' · ');
 }
 byId('pickFields').addEventListener('input',previewVisit);
@@ -1821,6 +1899,23 @@ form.onsubmit=async event=>{
   }
 };
 filter.onchange=render;
+function refreshLobbyLanguage() {
+  byId('themeLabel').textContent=lobbyText('Theme','Design');
+  render();
+  if (current && !completed) previewVisit();
+}
+byId('pageLanguage').addEventListener('change',refreshLobbyLanguage);
+document.addEventListener('DOMContentLoaded',refreshLobbyLanguage);
+const themeMenu=byId('themeMenu');
+document.addEventListener('click',event=>{
+  if (themeMenu.open && !themeMenu.contains(event.target)) themeMenu.open=false;
+});
+themeMenu.addEventListener('keydown',event=>{
+  if (event.key==='Escape') {
+    themeMenu.open=false;
+    byId('themeLabel').focus();
+  }
+});
 function activity() {
   const wasIdle=Date.now()-lastActivity>=idleLimit;
   lastActivity=Date.now();
