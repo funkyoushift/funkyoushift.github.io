@@ -1,3 +1,9 @@
+## 2026-12-26 — Compact AFK loot catalog
+
+Large previews and a fixed page size of 25 made the BL4 [AFK lobby](https://www.funkyoushift.com/afk-lobbies/) catalog slow to browse. The picker now shows 100 items by default, with choices of 25, 50, 100 or 200. The grid fits six cards across at 1440 pixels and two on phones. Tap a preview to see every page of the full card. Changing the page size preserves your selections and opens the page containing the previous page’s first item.
+
+The picker and host gallery share the same version of the catalog module. Chrome checks with a test lobby covered four viewport widths, lazy previews, full details, paging, filtering and selection. Run `node tools/test-loot-catalog.cjs`, `node tools/test-host-loot-gallery.cjs` and `python validate_site.py` to check the change.
+
 ## 2026-12-26 — Open AFK Player downloads
 
 The [lobby API section](https://www.funkyoushift.com/afk-lobbies/#api) offers a self-hosted controller and a JavaScript SDK with a level picker example. Both ZIPs now use direct browser requests. Upload the contents of `public/` to any HTTPS site. No registration, keys or backend are needed. The controller supports host settings, build choices, verified community gear and loot previews. Limits remain at six attempts per minute per site and per IP. Host restrictions still apply.

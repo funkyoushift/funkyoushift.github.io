@@ -84,8 +84,8 @@ dialog .note{font-size:13px;color:var(--soft)}
 #codeMeter{font-size:14px;color:var(--aqua);margin:6px 0;overflow-wrap:anywhere}
 #result.problem,#codeMeter.problem{color:#ffc18b}
 #browseLoot{width:100%;color:var(--aqua);border-color:#418d87;background:#13373c;min-height:44px}
-#lootCatalog{width:min(1440px,97vw);max-width:97vw;padding:clamp(10px,1.5vw,20px);height:96dvh;max-height:96dvh}
-#lootCatalog[open]{display:flex;flex-direction:column;gap:10px}
+#lootCatalog{width:min(1440px,97vw);max-width:97vw;padding:clamp(10px,1vw,14px);height:96dvh;max-height:96dvh}
+#lootCatalog[open]{display:flex;flex-direction:column;gap:7px}
 #lootCatalog h2,#lootCatalog label,#lootCatalog p{margin:0}
 #lootCatalog button{font-size:14px;min-height:42px}
 .catalogBar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -112,23 +112,25 @@ dialog .note{font-size:13px;color:var(--soft)}
 #catalogCard dl{display:grid;grid-template-columns:auto 1fr;font-size:14px;gap:5px 12px}
 #catalogCard dt{color:var(--soft)}
 #catalogCard dd{margin:0}
-#lootCatalog .itemTitle{display:block;color:var(--ink);text-align:left;font-size:16px;line-height:1.35;min-width:0;padding:0;min-height:0;background:none;border:0;overflow-wrap:anywhere}
+#lootCatalog .itemTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);text-align:left;font-size:14px;line-height:1.25;font-weight:700;min-width:0;padding:0;min-height:0;background:none;border:0;overflow-wrap:anywhere}
 #lootCatalog .itemTitle:hover{color:var(--aqua);text-decoration:underline}
 .lootRow:has(.itemTitle){cursor:pointer}
 #catalogSummary{color:var(--soft);font-size:14px}
 #catalogRows{overflow:auto;overscroll-behavior:contain;flex:1;min-height:128px;background:#0b1927;border:1px solid var(--line);border-radius:10px}
 .lootRow{overflow-wrap:anywhere}
-.lootRow button{min-width:76px;color:var(--aqua)}
+.lootRow button{min-width:0;color:var(--aqua)}
 .lootRow.picked button{color:var(--orange)}
-.lootRow details{font-size:13px;color:var(--soft);margin-top:5px}
-.lootRow summary{cursor:pointer;width:fit-content}
+.lootRow details{font-size:12px;color:var(--soft)}
+.lootRow summary{cursor:pointer;width:fit-content;line-height:34px}
 .lootRow code{display:block;padding:6px 0;user-select:all}
 .lootRefs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:5px}
 #catalogUsage{color:var(--aqua);font-size:14px;font-weight:bold}
 #catalogAlert{color:#ffc18b;font-size:14px}
-#catalogRows>p{padding:20px;text-align:center}
+#catalogRows>p{grid-column:1/-1;padding:20px;text-align:center}
+#catalogSize{width:auto;min-height:36px;margin:0;padding:5px 8px;font-size:14px}
 #catalogPager{justify-content:center;color:var(--soft);font-size:14px}
 #catalogPager button{min-width:42px}
+#catalogNav button{min-height:36px;padding-block:5px}
 @media(max-width:720px){
   #catalogTools,#catalogFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
   #catalogTools label:first-child{grid-column:1/-1}
@@ -140,28 +142,27 @@ dialog .note{font-size:13px;color:var(--soft)}
   #lootCatalog[open]{gap:7px}
   .lootRow{padding:10px}
 }
-@media(max-width:410px){
-  #catalogNav{display:grid;grid-template-columns:auto 1fr auto}
-  #catalogSummary{font-size:13px}
-  #catalogPage{display:none}
-  #catalogPager[hidden]+#catalogClear{grid-column:3}
+@media(max-width:530px){
+  #catalogNav,#catalogCount{gap:4px}
+  #catalogSummary,#catalogPage{font-size:12px}
+  #catalogSize{font-size:12px;padding:4px}
+  #catalogPager button,#catalogNav #catalogClear{min-width:34px;min-height:36px;font-size:12px;padding:5px}
 }
-#catalogRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,335px),1fr));gap:12px;align-content:start;align-items:start;padding:8px;background:#08151f}
-#catalogRows>.lootRow{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px;border:1px solid #274151;border-radius:10px;background:#0e2333;min-width:0}
+#catalogRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;align-content:start;align-items:start;padding:7px;background:#08151f}
+#catalogRows>.lootRow{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:7px;border:1px solid #274151;border-radius:9px;background:#0e2333;min-width:0}
 #catalogRows>.lootRow:hover{border-color:#48768b}
 #catalogRows>.lootRow.picked{border-color:var(--aqua);background:#103135}
-.lootHeading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
-#catalogRows .itemPick{background:var(--aqua);border:none;color:#081923}
+.lootHeading{min-width:0}
+.lootHeading:has(.itemTitle){display:grid;grid-template-rows:35px auto;align-items:center;gap:2px}
+.lootHeading .note:first-of-type,#catalogRows .cardCaption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:16px;padding:0}
+.lootActions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px}
+.lootActions details{grid-area:1/1/2/3;min-width:0}
+.lootActions summary:hover{color:var(--aqua)}
+#catalogRows .itemPick{grid-area:1/2;min-height:34px;padding:5px 10px;font-size:13px;background:var(--aqua);border:none;color:#081923}
+#catalogRows .itemPick:disabled{font-size:11px;padding-inline:4px}
 #catalogRows .picked .itemPick{background:#1b2a38;color:var(--orange);border:1px solid var(--orange)}
-#catalogRows .itemTitle{font-size:17px}
-.lootHeading .note{margin-top:4px}
-.lootHeading .lootRefs{margin-top:5px}
-.lootHeading .lootRefs details{margin:0;max-width:100%}
-.lootHeading .lootRefs code{white-space:normal;overflow-wrap:anywhere}
-#catalogDisplay{position:absolute;left:50%;transform:translateX(-50%);top:clamp(10px,1.5vw,20px)}
-#catalogInfo{font-size:12px}
+#catalogInfo{font-size:12px;text-align:center;padding-top:3px}
 #catalogInfo a{color:var(--orange)}
-#lootCatalog[open]{gap:7px}
 #catalogUsage{font-size:13px}
 #lootCatalog>.actions{display:grid;grid-template-columns:auto 1fr;gap:8px}
 #catalogTools :is(input,select){margin-top:2px}
@@ -178,17 +179,27 @@ button.cardSurface{cursor:zoom-in}
 .cardSurface .calculated{padding:12px}
 .cardSurface .calculated h3{margin:6px 0}
 .cardSurface .calculated h4{color:var(--orange);margin:12px 0 4px}
+/* Thumbnails reserve their space even while off screen. The detail dialog
+   keeps the original resolution, full descriptions and all image pages. */
+#catalogRows .cardSurface{position:relative;min-height:0;height:clamp(124px,14.5dvh,164px);padding:0}
+#catalogRows .cardSurface img{width:100%;height:100%;object-fit:contain}
+#catalogRows .cardSurface .calculated{position:absolute;inset:0;overflow:hidden;padding:6px;mask-image:linear-gradient(black 76%,transparent)}
+#catalogRows .cardSurface[data-pages]::after{content:attr(data-pages);position:absolute;bottom:4px;right:4px;padding:2px 6px;border-radius:5px;background:#07131ceb;color:white;font-size:12px}
+#catalogRows .cardTabs{gap:3px}
+#catalogRows .cardTabs button{min-height:28px;font-size:12px;padding:3px 4px;border-radius:5px}
 #catalogCard .cardTabs{position:sticky;top:0;background:#102132;z-index:1;padding-bottom:6px}
 .cardCaption{font-size:12px;line-height:1.4;color:#b4ccd8;padding:6px 0}
 #catalogCard .cardSurface{overflow:auto}
 #catalogCard .cardSurface img{cursor:zoom-in}
 #catalogCard .cardSurface.zoomed img{max-width:none;min-width:100%;cursor:zoom-out}
 #catalogCard .lootRefs{margin-top:12px}
-@media(max-width:1210px){#catalogInfo{display:none}}
-@media(max-width:760px){
-  #catalogDisplay{position:static;transform:none}
+@media(max-width:880px){
+  #catalogInfo{display:none}
+  #catalogDisplay{width:100%;order:1}
   #catalogViews{width:100%}
   #catalogViews button{flex:auto}
+}
+@media(max-width:760px){
   #catalogTools label:first-child{grid-column:1/3}
   #catalogTools #catalogToggle{grid-column:3;grid-row:1}
   #catalogTools label:nth-child(4){grid-column:3;grid-row:2}
@@ -198,13 +209,34 @@ button.cardSurface{cursor:zoom-in}
   #catalogToggle{min-height:40px!important}
   #catalogTools{grid-template-columns:repeat(3,minmax(0,1fr))}
   #lootCatalog{gap:6px;padding:8px}
-  #catalogRows{padding:3px}
-  #catalogRows>.lootRow{padding:9px}
+  #catalogRows{padding:3px;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+  #catalogRows>.lootRow{padding:6px}
+  #catalogRows .itemPick{padding-inline:7px}
+  #catalogRows .cardTabs button{min-height:32px;font-size:11px;padding:3px 2px}
+  #catalogRows .cardCaption{font-size:11px}
   #catalogInfo{font-size:12px}
   #catalogTools{gap:5px}
   #catalogDisplay{gap:4px}
   #lootCatalog h2{font-size:20px}
   #catalogCard{padding:12px}
+}
+@media(max-width:520px){
+  #catalogViews{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #catalogViews button{font-size:12px;min-height:36px;padding:3px 1px}
+  #catalogViews button span{display:none}
+  #catalogViews button::after{content:attr(data-short)}
+}
+@media(max-width:420px){
+  #catalogRows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #catalogRows .itemTitle{font-size:13px}
+  #catalogViews button{font-size:11px}
+}
+@media(max-width:370px){
+  #catalogNav{display:grid;grid-template-columns:1fr auto}
+  #catalogPager{grid-row:2;grid-column:1/-1}
+  #catalogRows .itemPick{font-size:12px;padding-inline:4px}
+  #catalogRows .itemPick:disabled{grid-area:2/1/3/3}
+  #catalogRows summary{font-size:11px}
 }
 @media(max-height:650px){#catalogInfo{display:none}#lootCatalog{overflow:auto}#catalogRows{min-height:260px}}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
@@ -644,11 +676,11 @@ client.on('messageCreate', async msg =&gt; {
 <dialog id="lootCatalog" aria-labelledby="catalogTitle" aria-describedby="catalogInfo">
   <div class="catalogBar">
     <h2 id="catalogTitle">Loot catalog</h2>
+    <div id="catalogDisplay">
+      <div id="catalogViews" role="group" aria-label="Preferred card view"></div>
+      <p class="note" id="catalogInfo">Includes <a href="https://discord.gg/fish4life" target="_blank" rel="noopener noreferrer">The Tacklebox</a>. Host settings can change item levels.</p>
+    </div>
     <button type="button" id="catalogMode" aria-pressed="false">Selected</button>
-  </div>
-  <div class="catalogBar" id="catalogDisplay">
-    <div id="catalogViews" role="group" aria-label="Preferred card view"></div>
-    <p class="note" id="catalogInfo">Includes <a href="https://discord.gg/fish4life" target="_blank" rel="noopener noreferrer">The Tacklebox</a>. Host settings can change item levels.</p>
   </div>
   <div id="catalogTools">
     <label><span>Search items</span><input id="catalogSearch" type="search" placeholder="Name, type, creator, code…" autocomplete="off" spellcheck="false"></label>
@@ -669,7 +701,15 @@ client.on('messageCreate', async msg =&gt; {
     <button type="button" id="catalogToggle" aria-expanded="false" aria-controls="catalogFilters">Filters</button>
   </div>
   <div class="catalogBar" id="catalogNav">
-    <p id="catalogSummary" role="status"></p>
+    <div class="catalogBar" id="catalogCount">
+      <p id="catalogSummary" role="status"></p>
+      <select id="catalogSize" aria-label="Items per page" hidden>
+        <option value="25">25 / page</option>
+        <option value="50">50 / page</option>
+        <option value="100" selected>100 / page</option>
+        <option value="200">200 / page</option>
+      </select>
+    </div>
     <div class="catalogBar" id="catalogPager">
       <button type="button" id="catalogPrev" aria-label="Previous page">←<span> Previous</span></button>
       <span id="catalogPage"></span>
@@ -871,7 +911,7 @@ function card(row) {
     view.onclick=async()=>{
       view.disabled=true;
       try {
-        const {openHostGallery}=await import('./host-loot-gallery.js?v=auto-host-cards-1');
+        const {openHostGallery}=await import('./host-loot-gallery.js?v=compact-catalog-1');
         openHostGallery(row,element,view);
       } catch {view.textContent='Gallery unavailable · retry';}
       finally {view.disabled=false;}
@@ -1047,7 +1087,7 @@ async function browseLoot(event) {
   button.disabled=true;
   button.textContent='Loading loot catalog…';
   try {
-    const {browse}=await import('./loot-catalog.js?v=host-gallery-2');
+    const {browse}=await import('./loot-catalog.js?v=compact-catalog-1');
     if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
     browse({codes:checkCodes().codes,validCode,serialLimit:serialChars(),inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');

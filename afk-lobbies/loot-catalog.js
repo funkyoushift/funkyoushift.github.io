@@ -1,6 +1,6 @@
 // Loaded only when a guest opens the item picker. Keep catalog data in this tab.
 const byId=id=>document.getElementById('catalog'+id);
-const pageSize=25;
+const shortModes={auto:'Auto',game:'Game',full:'Full',original:'Original',tackle:'Tackle',calc:'MSBT',reference:'Image'};
 const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 
 const clean=value=>typeof value==='string' ? value.trim() : '';
@@ -193,7 +193,8 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
   const fields={}, panel=byId('Filters'), listing=byId('Listing'), showFilters=byId('Toggle'), preview=byId('Card');
   const controller=new AbortController();
   const on=(node,event,fn)=>node.addEventListener(event,fn,{signal:controller.signal});
-  let data, matches=[], review=false, filtering=false, page=0;
+  const size=byId('Size');
+  let data, matches=[], review=false, filtering=false, page=0, pageSize=Number(size.value);
   const selected=new Set(codes);
 
   function alert(text) {
@@ -293,10 +294,14 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     }
   },{root:rows,rootMargin:'220px 0px'}) : null;
 
-  function viewButtons(node,choices,select){
+  function viewButtons(node,choices,select,small=false){
     node.replaceChildren();
     for(const choice of choices){
-      const b=element('button',modes[choice]);
+      const b=element('button');
+      b.append(element('span',small ? shortModes[choice] : modes[choice]));
+      b.title=modes[choice];
+      b.setAttribute('aria-label',modes[choice]);
+      if(node===buttons)b.dataset.short=shortModes[choice];
       b.type='button';
       b.dataset.view=choice;
       b.onclick=()=>select(choice);
@@ -327,9 +332,10 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     } else {
       frame.onclick=event=>{if(event.target.tagName==='IMG')frame.classList.toggle('zoomed');};
     }
-    const mark=viewButtons(tabs,choices,select);
+    const mark=viewButtons(tabs,choices,select,!large);
     tabs.hidden=choices.length===1;
-    parent.append(tabs,caption,frame);
+    if(large)parent.append(tabs,caption,frame);
+    else parent.append(frame,tabs,caption);
     const x=item.gzoCard;
     function select(mode){
       const choice=mode==='auto' ? defaultView(item,options) : options[mode]?mode:choices[0];
@@ -352,6 +358,13 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
       })[choice];
       if(choice==='game' && x.gameLevel && Number(String(x.gameLevel).match(/\d+/)?.[0])!==item.level)
         caption.textContent+=' · Game displays '+x.gameLevel;
+      if(!large){
+        caption.title=caption.textContent;
+        frame.title='Enlarge '+item.name;
+        const pages=options[choice].length;
+        if(pages>1)frame.dataset.pages=pages+' pages';
+        else delete frame.dataset.pages;
+      }
       const visible=()=>seq===version && frame.isConnected;
       const fail=()=>{
         if(!visible()||frame.dataset.failed)return;
@@ -376,13 +389,15 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
             for(const line of lines)box.append(element('p',line));
           }
           frame.replaceChildren(box);
-        }else for(const url of options[choice]){
+        }else for(const url of large ? options[choice] : options[choice].slice(0,1)){
           const img=element('img');
           img.referrerPolicy='no-referrer';
           img.decoding='async';
           img.alt=item.name+' · '+modes[choice];
-          img.style.minHeight='220px';
-          img.onload=()=>img.style.removeProperty('min-height');
+          if(large){
+            img.style.minHeight='220px';
+            img.onload=()=>img.style.removeProperty('min-height');
+          }
           img.onerror=fail;
           img.src=url;
           frame.append(img);
@@ -419,11 +434,11 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
   function row(item,index) {
     const picked=selected.has(item.serial);
     const card=element('div',null,'lootRow'+(picked?' picked':''));
-    const text=element('div');
+    const text=element('div',null,'lootHeading');
     if (item.refs.length) {
-      const title=element('button',null,'itemTitle');
+      const title=element('button',item.name,'itemTitle');
       title.type='button';
-      title.append(element('strong',item.name));
+      title.title=item.name;
       title.setAttribute('aria-haspopup','dialog');
       title.onclick=()=>showCard(item,index);
       card.onclick=event=>{
@@ -431,16 +446,16 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
       };
       text.append(title);
     } else text.append(element('strong',item.name));
-    const meta=[...new Set([item.rarity,item.type,item.hero,item.manufacturer,item.level?'Level '+item.level:''].filter(Boolean))];
-    if (meta.length) text.append(element('div',meta.join(' · '),'note'));
-    if (item.refs.length) {
-      if (data.enriched) text.append(element('div',[item.listing+' listing',item.creator && 'By '+item.creator].filter(Boolean).join(' · '),'note'));
-      text.append(renderLinks(item));
-    }
+    const meta=[data.enriched && item.listing,item.level?'Lv '+item.level:'',item.type,item.hero].filter(Boolean);
+    if(meta.length)text.append(element('div',meta.join(' · '),'note'));
     const details=element('details');
-    details.append(element('summary','View code'),element('code',item.serial));
-    if(item.refs.length)text.querySelector('.lootRefs').append(details);
-    else text.append(details);
+    details.append(element('summary','View code'));
+    if(item.refs.length){
+      const source=[item.rarity,item.manufacturer,item.creator && 'By '+item.creator].filter(Boolean).join(' · ');
+      if(source)details.append(element('div',source,'note'));
+      details.append(renderLinks(item));
+    }
+    details.append(element('code',item.serial));
     const change=element('button',picked?'Remove':'+ Add');
     change.type='button';
     change.className='itemPick';
@@ -451,10 +466,11 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
       text.append(element('div','This host allows '+serialLimit.toLocaleString()+' characters per code.','note'));
     }
     change.onclick=()=>toggle(item,index);
-    const heading=element('div',null,'lootHeading');
-    heading.append(text,change);
-    card.append(heading);
+    card.append(text);
     if(item.refs.length)gallery(card,item,index,preferred);
+    const actions=element('div',null,'lootActions');
+    actions.append(details,change);
+    card.append(actions);
     return card;
   }
   function render() {
@@ -466,6 +482,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     clear.disabled=review ? !count : !(search.value || source.value || listing.value ||
       sort.value!==(data.enriched?'votes':'source') || Object.values(fields).some(input=>input.value));
     byId('Summary').textContent=count.toLocaleString()+(review?' selected':' items');
+    size.hidden=filtering || count<=25;
     byId('Pager').hidden=filtering || pages<=1;
     showFilters.setAttribute('aria-expanded',String(filtering));
     panel.hidden=!filtering;
@@ -499,7 +516,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
   panel.hidden=true;
   rows.hidden=false;
   byId('Summary').textContent='Loading items…';
-  byId('Tools').hidden=byId('Pager').hidden=clear.hidden=mode.hidden=confirm.hidden=true;
+  byId('Tools').hidden=byId('Pager').hidden=size.hidden=clear.hidden=mode.hidden=confirm.hidden=true;
   byId('Usage').textContent='';
   alert('');
   rows.replaceChildren();
@@ -547,6 +564,12 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
     on(search,'input',filter);
     on(source,'change',filter);
     on(sort,'change',filter);
+    on(size,'change',()=>{
+      const start=page*pageSize;
+      pageSize=Number(size.value);
+      page=Math.floor(start/pageSize);
+      render();
+    });
     on(byId('Prev'),'click',()=>move(-1));
     on(byId('Next'),'click',()=>move(1));
     on(mode,'click',()=>{
