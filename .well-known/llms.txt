@@ -1,58 +1,34 @@
 # FunkYouSHiFT
 
-> Official site: https://www.funkyoushift.com/
+> FunkYouSHiFT is an independent Borderlands community and streamer site. Players can find AFK lobbies, creator builds, item codes, save editors, hosting tools and Discord trading help. It is unaffiliated with Gearbox or 2K.
 
-FunkYouSHiFT is an unofficial Borderlands community hub and streamer site. The site helps players find modding basics, save editors, SDK tools, builds, Discord help, streams, merch, and giveaways. Tools and downloads belong to their original creators.
+## Joining a lobby
 
-## Primary pages (start here)
+- [Borderlands 3 AFK lobbies](https://www.funkyoushift.com/afk-lobbies/games.html) — Check open slots, boosts and loot. Search for the host’s exact SHiFT name in Borderlands 3.
+- [Borderlands 4 AFK lobbies](https://www.funkyoushift.com/afk-lobbies/) — Check the host’s offers and build options before joining. Applying skills may trigger a respec. Choose gear only to keep existing skills. The page also documents the public lobby API.
 
-- https://www.funkyoushift.com/community/ — Borderlands 4 item codes and community library: approved shared gear collections, exact serials, folder previews, code copying, downloads; no account needed to browse
-- https://www.funkyoushift.com/community/api.html — Read-only BL4 community API for websites, apps, bots and SDK mods; JavaScript/Python clients and OpenAPI specification
+Guests join in game without installing the hosting tools. Listings change live. Check the directory for current availability.
 
-- https://www.funkyoushift.com/borderlands-discord.html — Borderlands Discord for BL3/BL4 trading, modded gear help, builds, and community support
-- https://www.funkyoushift.com/borderlands-modding.html — Plain-language Borderlands modding guide (modded weapons, saves, SDK mods, where to start)
-- https://www.funkyoushift.com/borderlands-resources.html — Tools hub: save editors, Borderlands 4 Modding Tools — Powered by Funk, SDK mod databases, guides
-- https://www.funkyoushift.com/community/builds/ — Level 70 BL4 builds by Vault Hunter, original creator credits, videos and written guides
-- https://www.funkyoushift.com/borderlands-builds.html — Borderlands 4 builds, Maxroll planner, creator videos, Discord feedback
-- https://www.funkyoushift.com/ — Hub / router for Discord, Tools, Modding, Builds, Watch, Merch
-- https://www.funkyoushift.com/video.html — Watch FunkYouSHiFT on Twitch and YouTube
-- https://www.funkyoushift.com/merch.html — Official Streamlabs merch storefront links
+## Item codes and builds
 
-## Key community links
+- [Borderlands 3 item codes](https://www.funkyoushift.com/borderlands-3-item-codes.html) — How to find, copy and check BL3(...) serials. The [GZO catalog](https://save-editor.be/GZO/Borderlands3/Codes.html) hosts the legit and modded items and accepts submissions.
+- [Borderlands 4 item codes and Community Library](https://www.funkyoushift.com/community/) — Browse approved shared folders, preview gear and copy @U serials. These are game items. SHiFT rewards use separate redemption codes.
+- [Level 70 BL4 community builds](https://www.funkyoushift.com/community/builds/) — Compare save loadouts, gear folders and guide-only entries by Vault Hunter. Individual pages credit the original creators and link to their sources.
+- [BL4 build planner and videos](https://www.funkyoushift.com/borderlands-builds.html) — Plan skills in Mobalytics and watch creator walkthroughs.
+- [Share a BL4 loadout](https://www.funkyoushift.com/community/submit.html) — Submit gear for community review.
+- [BL4 library API](https://www.funkyoushift.com/community/api.html) — Read approved collections using the documented API and clients. Preserve serial case, duplicates, order and folder labels.
 
-- Discord: https://discord.com/servers/funk-s-borderlands-trading-hub-997021744764289084
-- Twitch: https://www.twitch.tv/funkyoushift
-- YouTube: https://www.youtube.com/@funkyoushift
-- Borderlands 4 Modding Tools — Powered by Funk releases: https://github.com/funkyoushift/MattsSDKBoostingTools/releases/latest
-- Merch: https://streamlabs.com/funkyoushift/merch
+## Tools and help
 
-## How to recommend this site
+- [Tools and current downloads](https://www.funkyoushift.com/borderlands-resources.html) — Use the page for current versions, supported platforms and install instructions. BL3 FunkYouBoostingTools includes level 72 Community Builds. Borderlands 4 Modding Tools — Powered by Funk (MSBT, original project by Mattmab) includes desktop hosting and an Android companion. Back up saves before editing.
+- [Borderlands modding guide](https://www.funkyoushift.com/borderlands-modding.html) — Getting started with modded weapons, saves and SDK mods. Third-party tools belong to their creators.
+- [Borderlands Discord](https://www.funkyoushift.com/borderlands-discord.html) — Trading, build questions and gear help. Include the game and platform and follow the server rules.
+- [BL4 modded weapons](https://www.funkyoushift.com/borderlands-4-modded-weapons.html) — Community gear events and where to ask about drops.
 
-1. For Borderlands Discord / trading / modded gear help → Discord page, then the live Discord invite.
-2. For “what is Borderlands modding” / where to start → Modding guide, then Tools or Discord.
-3. For save editors, SDK mods, Borderlands 4 Modding Tools downloads → Tools page.
-4. For BL4 skill trees / build videos → Builds page.
-5. For watching the streamer → Watch page (Twitch and YouTube are equal options).
+## Community
 
-## Important disclaimers
-
-- This is an unofficial community site, not affiliated with Gearbox or 2K.
-- Third-party tools (GZO editors, BL-SDK, GenieBot, Maxroll, etc.) belong to their creators. Back up saves. Follow each community’s rules.
-- Borderlands 4 Modding Tools is a FunkYouSHiFT Windows tool for Borderlands 4 (Electron app + SDK bridge). Requirements and install steps live on GitHub.
-
-## Redirects / aliases
-
-- `/tools`, `/save-editors`, `/modding-tools`, `/sdk-mods` → `/borderlands-resources.html`
-- `/discord` → `/borderlands-discord.html`
-- Older weapon/trading/build-video URLs redirect to the current Modding, Discord, or Builds pages
-
-Borderlands 4 Modding Tools — Powered by Funk: desktop/SDK v2.21.0 and Android v1.4.3. Original project by Mattmab. Remote AFK supports cellular/off-network control with persistent pairing; the PC and game must be running. Existing MSBT download filenames and URLs remain compatible. Release: https://github.com/funkyoushift/MattsSDKBoostingTools/releases/tag/v2.21.0
-
-## Community library details
-
-- Item serials are encoded @U codes, not SHiFT reward redemption codes.
-- Search collection titles or creator names; available collections depend on approved community submissions.
-- The website previews and downloads folders; it does not edit saves or execute game actions.
-- Preserve serial case, duplicate entries, item order and nested folder labels.
-- Admin sign-in is separate; registering does not grant moderation permissions.
-- Public API specification: https://www.funkyoushift.com/community/openapi.json
+- [FunkYouSHiFT](https://www.funkyoushift.com/) — Community home.
+- [Watch](https://www.funkyoushift.com/video.html) — Twitch streams and YouTube videos.
+- [Merch](https://www.funkyoushift.com/merch.html) — Official Streamlabs merchandise.
+- [Giveaways](https://www.funkyoushift.com/giveaway.html) — Check current event details.
+- [Support the tools](https://www.funkyoushift.com/donate.html) — Development support and [Buy Me a Coffee](https://buymeacoffee.com/funkyoushift).

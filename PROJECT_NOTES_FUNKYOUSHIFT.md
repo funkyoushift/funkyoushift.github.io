@@ -300,3 +300,9 @@ The Tools page loads GZO, BL-SDK, and AMC as external iframes. Production embeds
 ## 2026-10-26 — Buy Me a Coffee support destination
 
 Martin/FunkYouSHiFT's donation page, GitHub funding link and sitewide profile metadata now point to https://buymeacoffee.com/funkyoushift. The supplied QR decodes to that exact URL using ZXing; the HTTPS page returned 200 with the title Martin Wenn (FunkYouSHiFT). Old PayPal, Cash App and Venmo QR assets were removed from the site. Mattmab's independent Ko-fi, St. Jude charity links and Streamlabs merch remain separate. This change was ported onto the current origin/main site after discovering the older local checkout was five commits behind. Validation and public deployment are recorded separately.
+
+## 2026-12-26 — Search and AI discovery after the lobby and catalog changes
+
+Keep the live BL3 catalog at GZO. The local /borderlands-3-item-codes.html guide explains serials and links to GZO. Link directly to /afk-lobbies/games.html for BL3 and /afk-lobbies/ for BL4. Older BL3 query links remain supported. Keep both llms.txt copies identical and refer to Tools for current versions. The sitemap contains indexable canonical URLs only. Omit optional lastmod values unless the date of a significant update can be maintained accurately.
+
+Run python validate_site.py and python scripts/check-bl4-download-parity.py. When regenerating guides, use scripts/build-guides.py with the MSBT community_library/build-guides.json catalog and verify with --check. After publishing, check the new guide, both lobby URLs, the legacy /MattsSDKBoostingTools/ fallback and the existing /MattsSDKBoostingTools/mobile-install.html QR destination on the public host. GitHub Pages may handle project paths separately from the main site.

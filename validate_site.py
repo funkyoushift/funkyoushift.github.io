@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import posixpath
+import re
 import subprocess
 import sys
 from html.parser import HTMLParser
@@ -24,6 +25,8 @@ class PageParser(HTMLParser):
         self.h1_count = 0
         self.description = ""
         self.canonical = ""
+        self.canonical_count = 0
+        self.metadata: dict[str, str] = {}
         self.noindex = False
         self.references: list[str] = []
         self.json_ld: list[str] = []
@@ -38,11 +41,13 @@ class PageParser(HTMLParser):
             self.h1_count += 1
         elif tag == "meta":
             name = (values.get("name") or "").lower()
+            self.metadata[(values.get("property") or name).lower()] = values.get("content") or ""
             if name == "description":
                 self.description = values.get("content") or ""
             if name == "robots" and "noindex" in (values.get("content") or "").lower():
                 self.noindex = True
         elif tag == "link" and "canonical" in (values.get("rel") or "").lower():
+            self.canonical_count += 1
             self.canonical = values.get("href") or ""
         elif tag == "script" and (values.get("type") or "").lower() == "application/ld+json":
             self._json_depth += 1
@@ -103,11 +108,39 @@ def local_target(page: str, reference: str) -> str | None:
     return path
 
 
+def check_discovery(canonicals: set[str], errors: list[str]) -> None:
+    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    listed: set[str] = set()
+    for element in sitemap.findall("sm:url/sm:loc", namespace):
+        url = (element.text or "").strip()
+        if url in listed:
+            errors.append(f"sitemap.xml: duplicate URL: {url}")
+        listed.add(url)
+    for url in sorted(listed - canonicals):
+        errors.append(f"sitemap.xml: no indexable page with canonical: {url}")
+    for url in sorted(canonicals - listed):
+        errors.append(f"sitemap.xml: missing indexable page: {url}")
+
+    brief = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    if brief != (ROOT / ".well-known/llms.txt").read_text(encoding="utf-8"):
+        errors.append("llms.txt: update the .well-known/llms.txt mirror too")
+    links = set(re.findall(r"\]\((https?://[^)]+)\)", brief))
+    for url in sorted(links):
+        if urlsplit(url).hostname in ("funkyoushift.com", "www.funkyoushift.com") and url not in canonicals:
+            errors.append(f"llms.txt: link to the indexable canonical page: {url}")
+    for path in ("/", "/afk-lobbies/", "/afk-lobbies/games.html", "/community/",
+                 "/community/builds/", "/borderlands-resources.html", "/borderlands-3-item-codes.html"):
+        if SITE_ORIGIN + path not in links:
+            errors.append(f"llms.txt: missing discovery link: {path}")
+
+
 def main() -> int:
     tracked = tracked_files()
     pages = sorted(name for name in tracked if name.endswith(".html") and (ROOT / name).exists())
     errors: list[str] = []
     canonical_urls: set[str] = set()
+    unique: dict[tuple[str, str], str] = {}
 
     for page in pages:
         parser = PageParser()
@@ -116,12 +149,31 @@ def main() -> int:
             errors.append(f"{page}: missing title")
         if parser.h1_count != 1:
             errors.append(f"{page}: expected one h1, found {parser.h1_count}")
-        if not parser.canonical:
-            errors.append(f"{page}: missing canonical URL")
-        else:
+        if parser.canonical_count != 1 or not parser.canonical:
+            errors.append(f"{page}: expected exactly one canonical URL")
+        if not parser.noindex:
+            path = "/" + page
+            expected = SITE_ORIGIN + (path.removesuffix("index.html") if path.endswith("/index.html") else path)
+            if parser.canonical != expected:
+                errors.append(f"{page}: expected canonical {expected}")
             canonical_urls.add(parser.canonical)
-        if not parser.noindex and not parser.description.strip():
-            errors.append(f"{page}: indexable page is missing a meta description")
+            for field, value in (("title", parser.title), ("description", parser.description)):
+                key = (field, " ".join(value.casefold().split()))
+                if not key[1]:
+                    errors.append(f"{page}: missing {field}")
+                elif key in unique:
+                    errors.append(f"{page}: duplicate {field} with {unique[key]}")
+                unique[key] = page
+            if parser.metadata.get("og:url") != parser.canonical:
+                errors.append(f"{page}: og:url must match the canonical")
+            for field in ("og:title", "og:description", "og:type", "og:image", "twitter:card"):
+                if not parser.metadata.get(field, "").strip():
+                    errors.append(f"{page}: missing {field}")
+            image = parser.metadata.get("og:image", "")
+            if image.startswith(SITE_ORIGIN + "/") and urlsplit(image).path[1:] not in tracked:
+                errors.append(f"{page}: missing social preview image {image}")
+            if not parser.json_ld:
+                errors.append(f"{page}: missing JSON-LD")
         for block in parser.json_ld:
             try:
                 json.loads(block)
@@ -132,12 +184,7 @@ def main() -> int:
             if target and target not in tracked:
                 errors.append(f"{page}: missing local target {reference!r}")
 
-    sitemap = ElementTree.parse(ROOT / "sitemap.xml")
-    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    for element in sitemap.findall("sm:url/sm:loc", namespace):
-        url = (element.text or "").strip()
-        if url not in canonical_urls:
-            errors.append(f"sitemap.xml: URL has no matching page canonical: {url}")
+    check_discovery(canonical_urls, errors)
 
     forbidden = ("flingtrainer.com", "downloads/borderlands-4-trainer.html")
     for page in pages:
@@ -156,7 +203,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}")
         return 1
-    print(f"Site validation passed: {len(pages)} HTML pages checked.")
+    print(f"Site validation passed: {len(pages)} HTML pages, {len(canonical_urls)} indexable URLs.")
     return 0
 
 

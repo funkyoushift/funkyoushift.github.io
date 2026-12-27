@@ -33,6 +33,8 @@ def page(path, title, description, body, metadata):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{ORIGIN}/images/tile-character-builds-v17.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/community/library.css">
 <link rel="stylesheet" href="{BASE}guides.css">\n<link rel="stylesheet" href="{BASE}gear.css">
 <script type="application/ld+json">{data}</script>
@@ -303,11 +305,11 @@ def render(records):
                           'url': HOME+b['slug']+'/', 'name': b['name']})
         sections.append(f'<section id="{hunter}"><h2>{hunter}</h2><div class="collections">{"".join(cards)}</div></section>')
     jump = ' '.join(f'<a href="#{h}">{h}</a>' for h in HUNTERS)
-    title = 'Borderlands 4 level 70 builds by Vault Hunter | FunkYouSHiFT'
-    desc = 'Find level 70 Borderlands 4 builds for Amon, C4SH, Harlowe, Loveless, Rafa and Vex with original creator videos, written guides and gear tips.'
+    title = 'Borderlands 4 Builds by Vault Hunter | Level 70 Gear & Skills'
+    desc = 'Filter level 70 BL4 builds by Vault Hunter, creator or gear coverage. Compare save loadouts, item codes and guides with links to the original creators.'
     body = f"""<p class="eyebrow">COMMUNITY BUILDS · SAVES &amp; GUIDES</p>
 <h1>Borderlands 4 level 70 builds</h1>
-<p class="intro">Choose <a href="?source=save">Save loadouts</a> for gear, skill ranks and the creator’s save. Gear folders let you browse and copy item codes.</p>
+<p class="intro">Choose <a href="?source=save">Save loadouts</a> for gear, skill ranks and the creator’s save. Gear folders let you copy item codes. Guide-only builds link to the original creator without a gear folder.</p>
 <p><a href="/afk-lobbies/">BL4 AFK lobbies</a> · <a href="creators/">Creators</a> · <a href="/community/submit.html?build=1">Submit a build</a></p>
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
 <form hidden id="guide-filters">

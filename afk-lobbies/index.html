@@ -5,8 +5,33 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Live Borderlands 4 AFK lobbies | FunkYouSHiFT</title>
-<meta name="description" content="Find active Borderlands 4 AFK lobbies. Check SHiFT host names, boosts and host-reported loot types before joining a session.">
+<meta name="description" content="Join a Borderlands 4 AFK lobby through SHiFT. Check boosts, loot and build options before joining. Choose gear only to keep your current skills.">
 <link rel="canonical" href="https://www.funkyoushift.com/afk-lobbies/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live Borderlands 4 AFK lobbies | FunkYouSHiFT">
+<meta property="og:description" content="Join a Borderlands 4 AFK lobby through SHiFT. Check boosts, loot and build options before joining. Choose gear only to keep your current skills.">
+<meta property="og:url" content="https://www.funkyoushift.com/afk-lobbies/">
+<meta property="og:image" content="https://www.funkyoushift.com/images/team-funkyoushift-new.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.funkyoushift.com/afk-lobbies/#webpage",
+  "url": "https://www.funkyoushift.com/afk-lobbies/",
+  "name": "Live Borderlands 4 AFK lobbies | FunkYouSHiFT",
+  "description": "Join a Borderlands 4 AFK lobby through SHiFT. Check boosts, loot and build options before joining. Choose gear only to keep your current skills.",
+  "isPartOf": {
+    "@id": "https://www.funkyoushift.com/#website",
+    "@type": "WebSite",
+    "name": "FunkYouSHiFT",
+    "url": "https://www.funkyoushift.com/"
+  },
+  "about": {
+    "@type": "VideoGame",
+    "name": "Borderlands 4"
+  }
+}</script>
+
 <link rel="stylesheet" href="./game-switch.css">
 <style>
 :root{color-scheme:dark;--aqua:#66f1d5;--orange:#ffaf57;--ink:#f4f5f6;--soft:#b4bec6;--line:#36444c}
@@ -488,7 +513,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 </header>
 <div class="lobbyOptions">
 <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
-  <a href="./games.html?game=bl3">Borderlands 3</a>
+  <a href="./games.html">Borderlands 3</a>
   <a href="./" aria-current="page">Borderlands 4</a>
 </div>
 <div class="page-options" aria-label="Page preferences">
@@ -502,7 +527,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   </details>
 </div>
 </div>
-<p class="intro">Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.</p>
+<p class="intro">Search for the host’s SHiFT name in Borderlands 4. Guests need no extra tools. Build skills may trigger a respec. For gear only, skip skills before joining.</p>
 <div class="tools">
   <strong id="count" aria-live="polite"></strong>
   <label>Loot <select id="filter">
@@ -993,7 +1018,7 @@ async function requestLevel(row, shiftName, level) {
 <script src="./afk-legacy-builds.js"></script>
 <script src="./save-loadouts.js"></script>
 <script src="./guest-builds.js?v=save-loadouts-1"></script>
-<script src="./page-preferences.js?v=live-catalog-1" defer></script>
+<script src="./page-preferences.js?v=guest-intro-2" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';

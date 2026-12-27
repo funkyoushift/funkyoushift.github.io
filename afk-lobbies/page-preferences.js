@@ -93,7 +93,7 @@
     'Page visits':'Seitenaufrufe','Customization requests (est.)':'Anpassungsanfragen (geschätzt)',
     'Counts unavailable':'Zahlen nicht verfügbar','How we count':'So zählen wir',
     'Totals since December 21, 2026. Each page load or reload counts as a visit. Refreshing the lobby list doesn’t count. Each accepted build or settings request counts, including repeats. We used recorded page views and sampled request data for the first few days, so the request total is an estimate.':'Gesamtzahlen seit dem 21. Dezember 2026. Jeder Seitenaufruf zählt, auch beim Neuladen. Das Aktualisieren der Lobbyliste zählt nicht. Jede angenommene Anfrage für einen Build oder eigene Einstellungen zählt, auch bei Wiederholung. Für die ersten Tage liegen Seitenaufrufe und eine Stichprobe der Anfragen vor. Die Gesamtzahl der Anfragen ist deshalb ein Schätzwert.',
-    'Choose a lobby, then search for the host’s SHiFT name in game. Check the boosts and loot type before joining.':'Wähle eine Lobby und suche im Spiel nach dem SHiFT-Namen des Hosts. Prüfe vorher die Boni und den Loot-Typ.',
+    'Search for the host’s SHiFT name in Borderlands 4. Guests need no extra tools. Build skills may trigger a respec. For gear only, skip skills before joining.':'Suche in Borderlands 4 nach dem SHiFT-Namen des Hosts. Gäste brauchen keine zusätzlichen Tools. Build-Skills können deine Skillpunkte zurücksetzen. Wenn du nur Ausrüstung möchtest, überspringe vor dem Beitritt die Skills.',
     'Loot':'Loot','All lobbies':'Alle Lobbys','Legit':'Legit','Modded':'Modifiziert','Mixed':'Gemischt',
     'Unverified':'Ungeprüft','No loot':'Kein Loot','Refresh':'Aktualisieren',
     'Enable JavaScript to see active lobbies.':'Aktiviere JavaScript, um aktive Lobbys zu sehen.',
