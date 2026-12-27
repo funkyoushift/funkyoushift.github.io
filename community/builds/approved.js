@@ -40,29 +40,38 @@
   dialog.className = 'card-view';
   dialog.setAttribute('aria-label','MSBT item card');
   close.onclick = () => dialog.close();
-  dialog.append(close,full);
+  const alternate = el('button','Other element');
+  alternate.hidden = true;
+  dialog.append(close,alternate,full);
   document.body.append(dialog);
   const items = cards(match);
-  const status = el('p',items.length+' MSBT previews for '+match.item_count+' items. Equipped bonuses and set counts can change with the loadout.');
+  const equipped = items.filter(card => card[4] && card[4] !== 'Backpack').length;
+  const fromSave = equipped > 0;
+  const status = el('p',(fromSave ? (equipped === items.length ? 'Showing equipped slots. ' : 'Equipped gear first, followed by backpack alternatives. ') : '')+items.length+' MSBT previews for '+match.item_count+' items. Equipped bonuses and set counts can change with the loadout.');
   const grid = el('div'), more = el('button','Show more cards');
   grid.className = 'card-grid';
   let count = 0;
   function show() {
-    for (const [key,, name, level] of items.slice(count,count+6)) {
+    const pageSize = fromSave && !count ? equipped : 6;
+    for (const [key,, name, level, slot, alt] of items.slice(count,count+pageSize)) {
       if (!/^[0-9a-f]{24}$/.test(key)) continue;
       const button = el('button'), image = el('img');
       image.loading = 'lazy';
       image.src = '/community/builds/cards/'+key+'.webp';
       image.alt = 'Enlarge '+name+' item card';
-      button.append(image,el('span',name+' · '+level));
+      button.append(image,el('span',(fromSave ? slot+' · ' : '')+name+' · '+level));
       button.onclick = () => {
         full.alt = name+' · '+level;
         full.src = image.src;
+        alternate.hidden = !/^[0-9a-f]{24}$/.test(alt);
+        alternate.onclick = () => {
+          if (!alternate.hidden) full.src = full.src === image.src ? '/community/builds/cards/'+alt+'.webp' : image.src;
+        };
         dialog.showModal();
       };
       grid.append(button);
     }
-    count += 6;
+    count += pageSize;
     more.hidden = count >= items.length;
   }
   more.onclick = show;
@@ -91,13 +100,14 @@
         tr.append(el('th',title));
         for (const row of [match,other]) {
           const cell = tr.insertCell();
-          for (const [,slot,name,level] of cards(row)) {
+          for (const [,slot,name,level,location] of cards(row)) {
+            if (location === 'Backpack') continue;
             if (slot === key) cell.append(el('div',name+' · '+level));
           }
           if (!cell.childElementCount) cell.textContent = 'No preview';
         }
       }
-      result.append(el('p','Showing available item cards, including alternatives for the same slot.'),table);
+      result.append(el('p','Builds from saves show equipped gear. Other guides may include alternatives.'),table);
     };
     const compare = el('div');
     compare.className = 'compare-builds';

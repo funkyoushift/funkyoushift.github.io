@@ -1,3 +1,4 @@
+import { visitBuilds } from './visit-builds.mjs';
 import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs';
 
 const requested = new URLSearchParams(location.search).get('game');
@@ -35,7 +36,7 @@ const number = value => value.toLocaleString();
 const visitLabel = (offer, row) => ({
   guardian_tokens:'Tokens left after spending',
   level:`Reach level ${offer.value}`,
-  loot:row.adjustable?.includes('loot') ? 'Random items per visit' : 'Items per visit'
+  loot:row.buildLootOnly ? 'Community build gear' : row.adjustable?.includes('loot') ? 'Random items per visit' : 'Items per visit'
 })[offer.id] ?? offers[offer.id][0];
 
 function visitChoice(offer, row) {
@@ -48,13 +49,15 @@ function visitChoice(offer, row) {
   include.checked = true;
   include.disabled = !optional;
   include.setAttribute('aria-label', labelText);
-  const name = element('span', labelText);
+  const name = element('span');
+  const text = element('span', labelText);
+  name.append(text);
   label.append(include, name);
   line.append(label);
   if (!row.adjustable?.includes(offer.id)) {
-    const value = typeof offer.value === 'number' && offer.id !== 'level' ? number(offer.value) : '';
+    const value = typeof offer.value === 'number' && offer.id !== 'level' && !(offer.id === 'loot' && row.buildLootOnly) ? number(offer.value) : '';
     line.append(element('span', [value, optional ? '' : 'Locked'].filter(Boolean).join(' · '), 'visit-fixed'));
-    return { offer, optional, include, line };
+    return { offer, optional, include, line, text, labelText };
   }
   const amount = element('input', null, 'visit-amount');
   Object.assign(amount, { type:'number', min:1, max:offer.value, step:1, value:offer.value, required:true });
@@ -85,7 +88,7 @@ function visitChoice(offer, row) {
   max.onchange = () => setMax(max.checked);
   sync();
   line.append(amount, maxLabel);
-  return { offer, optional, include, line, amount, max, sync, setMax };
+  return { offer, optional, include, line, text, labelText, amount, max, sync, setMax };
 }
 
 function groupChoices(choices, content, section) {
@@ -118,6 +121,13 @@ async function copyHost(name, feedback) {
 
 function lootDetails(row) {
   const details = [];
+  if (row.builds) details.push(row.builds.skills ? 'Choose a level 72 build with gear and saved passive ranks.' : 'Choose a level 72 gear set for your Vault Hunter.');
+  if (row.buildDefaults) {
+    const who = row.buildDefaults.hunters.join(', ');
+    details.push('The host sends a build by default for ' + who + (row.buildDefaults.skills ? ', including saved passive ranks.' : '.'));
+  } else if (row.buildLootOnly && !row.builds) details.push('The host supplies gear by character class.');
+  if (row.builds?.skills || row.buildDefaults?.skills)
+    details.push('Skip guest loot to decline the entire build. Higher passive ranks are kept.');
   if (row.guaranteedCount) {
     const amount = row.guaranteedCount;
     details.push(`The first ${number(amount)} ${amount === 1 ? 'item is' : 'items are'} guaranteed within your chosen amount.`);
@@ -132,7 +142,7 @@ function showHost(row) {
   byId('visit-host').textContent = row.hostName;
   const loot = row.offers.find(offer => offer.id === 'loot');
   const stats = [];
-  if (loot) stats.push(['Items per visit', loot.value]);
+  if (loot && !row.buildLootOnly) stats.push([row.buildDefaults || row.builds ? 'Regular loot' : 'Items per visit', loot.value]);
   if (row.distinctLootCount) stats.push(['Distinct serials', row.distinctLootCount]);
   for (const [id, label] of [['guardian', 'Guardian Rank'], ['guardian_tokens', 'Tokens left'], ['myth', 'Myth floor per stat']]) {
     const offer = row.offers.find(offer => offer.id === id);
@@ -206,11 +216,15 @@ function customize(row, trigger, push = true) {
   byId('visit-back').onclick = closeVisit;
   byId('visit-options').replaceChildren(...groupChoices(choices, choice => choice.line, 'options'));
 
+  const builds = visitBuilds(row, choices, isCurrent);
+
   function updateCount() {
+    builds?.sync();
     const selected = choices.filter(choice => choice.include.checked).length;
     byId('visit-count').textContent = `${selected} of ${choices.length} selected`;
   }
   function setAll(on) {
+    builds?.reset();
     for (const choice of choices) {
       if (choice.optional) choice.include.checked = on;
       if (on && choice.setMax) choice.setMax(true);
@@ -219,6 +233,7 @@ function customize(row, trigger, push = true) {
     updateCount();
   }
   for (const choice of choices) choice.include.onchange = () => {
+    if (choice.offer.id==='loot' && !choice.include.checked) builds?.reset();
     choice.sync?.();
     updateCount();
   };
@@ -258,22 +273,33 @@ function customize(row, trigger, push = true) {
       const skip = choices.filter(choice => !choice.include.checked).map(choice => choice.offer.id);
       const targets = Object.fromEntries(choices.filter(c => c.amount && c.include.checked && !c.max.checked)
         .map(c => [c.offer.id, c.amount.valueAsNumber]));
-      const visit = preferences(row, skip, targets);
+      const build = builds?.reference();
+      if (build) delete targets.loot;
+      const visit = preferences(row, skip, targets, build);
+      if (build && !visit.build) throw Error('This site cannot confirm build requests. Refresh before joining.');
       const signature = JSON.stringify([key, visit]);
-      selection = { key, skip:visit.skip, targets:visit.targets, signature };
+      selection = { key, ...visit, signature };
       heading.textContent = 'Review your visit';
       byId('visit-confirm-guest').textContent = displayName + ' joining ' + row.hostName;
       byId('visit-summary').replaceChildren(...groupChoices(choices, ({offer, optional}) => {
         const skipped = visit.skip.includes(offer.id);
         const value = visit.targets[offer.id] ?? offer.value;
         const item = element('div', null, 'visit-summary-row');
-        const amount = typeof value === 'number' ? number(value) : '';
+        if (offer.id === 'loot' && build) {
+          item.append(element('span', 'Community build'), element('strong', builds.summary(builds.selected())));
+          return item;
+        }
+        if (offer.id === 'passive' && build && builds.willApply()) {
+          item.append(element('span','Passive skills'),element('strong','Saved ranks · keep higher ranks'));
+          return item;
+        }
+        const amount = typeof value === 'number' && !(row.buildLootOnly && offer.id === 'loot') ? number(value) : '';
         item.append(element('span', visitLabel(offer, row)), element('strong',
           skipped ? 'Skip' : [amount, optional ? (amount ? '' : 'Included') : 'Locked'].filter(Boolean).join(' · '),
           skipped ? 'visit-skipped' : undefined));
         return item;
       }, 'summary'));
-      const changed = visit.skip.length || Object.keys(visit.targets).length;
+      const changed = Boolean(build || visit.skip.length || Object.keys(visit.targets).length);
       submit.hidden = !changed;
       done.hidden = Boolean(changed);
       message.textContent = changed ? '' : 'You selected the host’s regular offer. No request is needed.';
@@ -294,23 +320,24 @@ function customize(row, trigger, push = true) {
       message.textContent = 'This lobby is no longer listed. Go back and refresh before joining.';
       return;
     }
-    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable]);
+    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults]);
     if (terms(current) !== terms(row)) {
       message.textContent = 'The host changed the offer. Go back and open the current listing before joining.';
       return;
     }
     submit.disabled = edit.disabled = true;
-    const {key, skip, targets, signature} = selection;
+    const {key, skip, targets, build, signature} = selection;
     if (prior?.signature !== signature) prior = {signature, requestId:crypto.randomUUID(), startedAt:Date.now()};
     try {
       const numeric = Object.keys(targets).length > 0;
       const response = await fetch(`${API_PATH}/${game}/${row.id}/visits`, {
         method:'POST', credentials:'omit', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(8_000),
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(numeric ? {targets} : {})}),
+        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(numeric ? {targets} : {}), ...(build ? {build} : {})}),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'The request could not be saved.');
+      if (build && result.visitBuilds !== true) throw Error('This directory could not confirm your build.');
       if (numeric && result.visitTargets !== true) throw new Error('This directory could not confirm your amounts.');
       if (!isCurrent()) return;
       heading.textContent = 'Preferences saved';
@@ -355,18 +382,19 @@ function card(row) {
     element('p', `${LOOT_LABELS[row.lootType]} · Host-reported`, 'kind'),
     element('p', row.openSlots === 1 ? '1 open slot' : `${row.openSlots} open slots`, 'open-slots'));
   if (row.activity) box.append(element('p', `${number(row.activity.joins)} tracked visits · ${number(row.activity.items)} verified items this run`, 'caution'));
-  if (row.guaranteedCount || row.classMatching) box.append(element('p', lootDetails(row), 'caution'));
+  if (row.guaranteedCount || row.classMatching || row.builds || row.buildLootOnly || row.buildDefaults) box.append(element('p', lootDetails(row), 'caution'));
   const items = element('ul');
   for (const { id, value } of row.offers) {
-    const label = element('li', offers[id][0]);
-    if (typeof value === 'number') label.append(element('b', ` ${value.toLocaleString()}`));
+    const isBuild = id==='loot' && row.buildLootOnly;
+    const label = element('li', isBuild ? 'Community build gear' : offers[id][0]);
+    if (!isBuild && typeof value === 'number') label.append(element('b', ` ${value.toLocaleString()}`));
     items.append(label);
   }
   const copy = element('button', 'Copy SHiFT name', 'choose');
   copy.type = 'button';
   copy.addEventListener('click', () => copyHost(row.hostName, byId('copy-status')));
   box.append(items, copy);
-  if (row.optional?.length) {
+  if (row.optional?.length || row.builds) {
     const visit = element('button', 'Customize My Visit', 'choose visit-button');
     visit.type = 'button';
     visit.addEventListener('click', () => customize(row, visit));

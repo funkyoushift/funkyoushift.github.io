@@ -129,3 +129,22 @@ body.visit-open {
   .visit-amount { padding-inline: 6px; }
   #visit-status { flex-basis: 100%; }
 }
+
+/* Optional BL3 community build controls live inside Guest loot. */
+.visit-builds { border-top: 1px solid var(--visit-line); padding: 14px 0 18px; min-width: 0; }
+.visit-build-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.visit-build-top h4 { margin: 0; font-size: 16px; }
+.visit-build-top > span { font-size: 13px; font-weight: 700; color: var(--visit-accent); }
+.visit-build-fields { display: grid; grid-template-columns: 2fr 3fr; gap: 10px 14px; margin-top: 10px; }
+.visit-build-fields > div { min-width: 0; }
+.visit-build-fields > div:last-child { grid-column: 1 / -1; }
+.visit-build-fields label { display: block; margin-bottom: 5px; font-weight: 650; font-size: 13px; }
+.visit-build-fields :is(input,select) { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; border: 1px solid #626268; border-radius: 7px; background: var(--visit-bg); color: var(--visit-text); text-overflow: ellipsis; color-scheme: dark; }
+.visit-build-fields :is(input,select):disabled { opacity: .55; }
+.visit-build-fields :is(input,select):focus-visible { outline: 2px solid var(--visit-accent); outline-offset: 1px; }
+.visit-builds p { margin: 10px 0 0; color: var(--visit-muted); font-size: 14px; }
+.visit-builds a { display: inline-block; margin-top: 8px; color: var(--visit-accent); font-weight: 650; text-decoration: underline; }
+.visit-summary-row strong { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:570px) { .visit-build-fields { grid-template-columns: 1fr; } .visit-build-fields :is(input,select) { font-size: 16px; } }
+.visit-choice.using-build :is(.visit-amount, .visit-max, .visit-cap, .visit-fixed),
+.visit-choice.using-ranks :is(.visit-amount, .visit-cap, .visit-fixed) { display: none; }

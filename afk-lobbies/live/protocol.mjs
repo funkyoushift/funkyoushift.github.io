@@ -7,6 +7,33 @@ export const GUEST_KEY = /^[a-f0-9]{64}$/;
 export const SESSION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const M = 2_147_483_647;
+const BUILD_HASH = /^[a-f0-9]{64}$/;
+const BUILD_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const BUILD_HUNTERS = ['Amara', 'FL4K', 'Moze', 'Zane'];
+
+function exactFields(value, keys) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+}
+
+function buildOffer(value) {
+  if (!exactFields(value, ['catalog', 'skills']) || typeof value.catalog !== 'string' ||
+      !BUILD_HASH.test(value.catalog) || typeof value.skills !== 'boolean')
+    throw new TypeError('Invalid BL3 build offer.');
+  return {catalog:value.catalog, skills:value.skills};
+}
+
+function buildChoice(listing, value) {
+  if (!listing.offers.some(offer => offer.id === 'loot') ||
+      !exactFields(value, ['catalog', 'hunter', 'id', 'digest']) ||
+      value.catalog !== buildOffer(listing.builds).catalog || !BUILD_HUNTERS.includes(value.hunter) ||
+      typeof value.id !== 'string' || value.id.length > 100 || !BUILD_ID.test(value.id) ||
+      typeof value.digest !== 'string' || !BUILD_HASH.test(value.digest))
+    throw new TypeError('Choose a build from this lobby’s current catalog.');
+  // Never accept serials or skill ranks from a guest. The host resolves this pinned reference.
+  return {catalog:value.catalog, hunter:value.hunter, id:value.id, digest:value.digest};
+}
+
 const shared = { loot: ['Items per visit', 10_000], sdus: ['Max SDUs', true], cosmetics: ['Cosmetics', true] };
 export const GAMES = {
   bl3: {
@@ -93,12 +120,30 @@ export function normalizeListing(game, input) {
     Number.isSafeInteger(distinct) && distinct > 0 && distinct <= GAMES.bl3.offers.loot[1] ? distinct : undefined;
   const stats = normalizeStats(input.stats);
   const loot = game === 'bl3' && publicOffers.find(offer => offer.id === 'loot');
+  if (input.builds !== undefined && !loot) throw new TypeError('Only BL3 hosts offering loot may offer builds.');
+  const builds = input.builds === undefined ? undefined : buildOffer(input.builds);
+  let buildDefaults;
+  if (input.buildDefaults !== undefined) {
+    const defaults = input.buildDefaults;
+    if (!loot || !exactFields(defaults, ['hunters', 'skills']) || typeof defaults.skills !== 'boolean' ||
+        (builds && builds.skills !== defaults.skills) || !Array.isArray(defaults.hunters) ||
+        !defaults.hunters.length || defaults.hunters.length > BUILD_HUNTERS.length ||
+        new Set(defaults.hunters).size !== defaults.hunters.length ||
+        !defaults.hunters.every(hunter => BUILD_HUNTERS.includes(hunter)))
+      throw new TypeError('Invalid BL3 class build defaults.');
+    buildDefaults = {hunters:[...defaults.hunters].sort(), skills:defaults.skills};
+  }
+  if (input.buildLootOnly !== undefined &&
+      (input.buildLootOnly !== true || loot?.value !== 1 || adjustable.includes('loot')))
+    throw new TypeError('A BL3 build-only offer must be a single non-adjustable loot selection.');
   const guaranteedCount = loot && Number.isSafeInteger(input.guaranteedCount) &&
     input.guaranteedCount > 0 && input.guaranteedCount <= loot.value ? input.guaranteedCount : undefined;
   const classMatching = loot && ['all', 'random'].includes(input.classMatching) ? input.classMatching : undefined;
   return { hostName, openSlots, lootType, offers: publicOffers, ...(adjustable.length ? { adjustable } : {}),
     ...(optional.length ? { optional } : {}), ...(distinctLootCount ? { distinctLootCount } : {}),
     ...(guaranteedCount ? { guaranteedCount } : {}), ...(classMatching ? { classMatching } : {}),
+    ...(builds ? { builds } : {}), ...(input.buildLootOnly ? { buildLootOnly:true } : {}),
+    ...(buildDefaults ? {buildDefaults} : {}),
     ...(stats ? { stats } : {}) };
 }
 
@@ -111,7 +156,7 @@ export function normalizeSkip(listing, skip) {
 }
 
 // Validate at submission, claim and desktop receipt. Never substitute host defaults for a bad target.
-export function preferences(listing, skip, targets = {}) {
+export function preferences(listing, skip, targets = {}, build = undefined) {
   if (!Array.isArray(skip) || !targets || typeof targets !== 'object' || Array.isArray(targets))
     throw new TypeError('Invalid visit preferences.');
   const ids = skip.length ? normalizeSkip(listing, skip) : [];
@@ -123,7 +168,10 @@ export function preferences(listing, skip, targets = {}) {
         !Number.isSafeInteger(value) || value < 1 || value > max) throw new TypeError('Invalid visit amount.');
     amounts[id] = value;
   }
-  return { skip: ids, targets: amounts };
+  if (build === undefined) return { skip: ids, targets: amounts };
+  if (ids.includes('loot') || Object.hasOwn(amounts, 'loot'))
+    throw new TypeError('A build replaces the loot selection. Clear the custom loot amount or skip.');
+  return { skip: ids, targets: amounts, build:buildChoice(listing, build) };
 }
 
 export async function visitKey(session, displayName) {

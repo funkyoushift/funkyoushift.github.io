@@ -71,6 +71,11 @@ dialog fieldset{border:0;min-width:0;padding:0;margin:0}
 .inputs .preset{display:flex;flex-wrap:wrap;gap:0 10px}
 .preset b{font-weight:600;color:var(--aqua)}
 .inputs label:has(:disabled),#codes:has(:disabled),#buildFields:has(:disabled){opacity:.65}
+#buildHelp strong{display:block;color:var(--ink);overflow-wrap:anywhere;margin-bottom:.3rem}
+#skillRequest{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
+#skillRequest label{display:flex;align-items:center;gap:10px;min-height:40px;margin:0}
+#skillRequest input{width:19px;height:19px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--aqua)}
+#skillRequest p{margin:4px 0 0}
 .defaultLabel{margin:15px 0 0;color:var(--soft)}
 article .defaultLabel+ul{margin-top:6px;padding-top:0;border-top:none}
 .defaultNote{font-size:14px;color:var(--aqua);margin-top:10px}
@@ -812,6 +817,10 @@ async function requestLevel(row, shiftName, level) {
         <label id="choiceLabel">Build<select id="buildChoice"></select></label>
         <p id="buildHelp" class="note" hidden></p>
       </div>
+      <div id="skillRequest" hidden>
+        <label><input id="buildSkills" type="checkbox" disabled aria-describedby="skillHelp"><span id="skillLabel"></span></label>
+        <p class="note" id="skillHelp">Only character skill ranks are affected. You keep your current ranks and need enough unspent points to reach the saved ranks. There is no respec.</p>
+      </div>
       <section id="settings" hidden>
         <h3>Customize this visit</h3>
         <p class="note">Join normally for host defaults. To customize, leave unchanged fields blank or choose any value up to the guest maximum, even if the default is off. Use 0 to skip a boost or loot. Locked host settings still apply.</p>
@@ -927,7 +936,8 @@ async function requestLevel(row, shiftName, level) {
 </style>
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
-<script src="./guest-builds.js"></script>
+<script src="./save-loadouts.js"></script>
+<script src="./guest-builds.js?v=save-loadouts-1"></script>
 <script src="./page-preferences.js?v=live-catalog-1" defer></script>
 <script>
 'use strict';
@@ -982,6 +992,12 @@ const hunters=['Amon','C4SH','Harlowe','Loveless','Rafa','Vex'];
 function eligible(row,hunter) {
   const build=row?.builds?.[hunter];
   return build?.mode==='random' && Number.isInteger(build.count) && build.count>0 && row.offers.some(o=>o.id==='loot');
+}
+function skillsSupported(row) {
+  return row?.limits?.build_skills===true && row.offers?.some(offer=>offer.id==='loot');
+}
+function hostSkills(row) {
+  return skillsSupported(row) && hunters.some(key=>row.builds?.[key]?.mode==='fixed' || eligible(row,key));
 }
 const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
@@ -1065,12 +1081,13 @@ function card(row) {
     if (Number.isSafeInteger(value)) item.append(element('b',' '+value.toLocaleString()));
     offers.append(item);
   }
-  const customizable=Object.keys(allowed(row)).length>0;
+  const customizable=Object.keys(allowed(row)).length>0 || hostSkills(row);
   if (!offers.children.length) offers.append(element('li',customizable ? 'No boosts by default' : 'No guest boosts advertised'));
   if (customizable) box.append(element('small','Host defaults','defaultLabel'));
   box.append(offers);
   if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
   if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
+  if (hostSkills(row)) box.append(element('p','The host applies saved character ranks when available. You can skip them for your visit.','defaultNote'));
   if (ids.has('loot') && /^[a-f0-9]{32}$/.test(row.lootPreview?.previewId || '') &&
       ['all','random'].includes(row.lootPreview?.mode)) {
     const view=element('button','View offered loot','choose');
@@ -1209,6 +1226,30 @@ function displayDefault(row,key) {
 function skippingLoot() {
   return fields.get('loot')?.valueAsNumber===0;
 }
+function updateBuildSkills() {
+  const toggle=byId('buildSkills'), option=choice.selectedOptions[0], build=option?.build;
+  let mode='';
+  if (skillsSupported(current) && !skippingLoot() && !fields.get('serials')?.value.trim()) {
+    if (!hunter.value) {
+      if (hostSkills(current)) mode='host';
+    } else if (build && !option.disabled) {
+      // Only the verified save index in guest-builds.js assigns a scope.
+      if (build.source==='community') {
+        if (build.hunter===hunter.value && ['full','equipped'].includes(build.scope)) mode='save';
+      } else if (eligible(current,hunter.value)) mode='host';
+    }
+  }
+  const key=mode && JSON.stringify([mode,current.lobbyId,hunter.value,choice.value]);
+  if (toggle.selectionKey!==key || !mode) toggle.checked=false;
+  toggle.selectionKey=key;
+  byId('skillRequest').hidden=toggle.disabled=!mode;
+  byId('skillLabel').textContent=mode==='save' ? 'Use my unspent points for this save’s skill ranks'
+    : 'Skip the host’s saved skill ranks for this visit';
+  return mode;
+}
+function skipBuildSkills() {
+  byId('buildSkills').checked=updateBuildSkills()==='host';
+}
 const codeBudget=131072, bodyBudget=135168;
 const serialChars=()=>msbtGuestBuilds.charLimit(current);
 const byteSize=text=>new TextEncoder().encode(text).byteLength;
@@ -1281,6 +1322,7 @@ function updateLoot() {
   else byId('choiceLabel').hidden=!hunter.value;
   checkCodes();
   updateBuildLimits();
+  updateBuildSkills();
 }
 function configureSettings(row) {
   fields.clear();
@@ -1367,6 +1409,9 @@ function previewVisit() {
   if (skippingLoot()) summary.push('Loot skipped');
   else if (build?.source==='community') summary.push((count+build.count).toLocaleString()+' selected items only');
   else if (count && !hunter.value) summary.push(count+' selected items only');
+  const mode=updateBuildSkills();
+  if (mode==='save') summary.push(byId('buildSkills').checked?'Saved character ranks requested':'Gear only');
+  if (mode==='host') summary.push(byId('buildSkills').checked?'Saved ranks skipped':'Host ranks if available');
   byId('visitPreview').textContent=summary.join(' · ');
 }
 byId('pickFields').addEventListener('input',previewVisit);
@@ -1377,6 +1422,7 @@ function preset(skip) {
   hunter.value='';
   showChoices();
   updateLoot();
+  byId('buildSkills').checked=skip && updateBuildSkills()==='host';
   previewVisit();
   byId('shortcutInfo').textContent=skip ? 'Optional boosts are off. Set just the ones you want. Locked settings still apply.' :
     'Using host defaults. You can close this window and join normally.';
@@ -1390,6 +1436,7 @@ byId('lootOnly').onclick=()=>{
   }
   if (skippingLoot()) fields.get('loot').value='';
   updateLoot();
+  skipBuildSkills();
   previewVisit();
   byId('shortcutInfo').textContent='Optional boosts skipped. Pick items or use the host’s loot. Locked settings still apply.';
 };
@@ -1399,6 +1446,7 @@ byId('skipProgress').onclick=()=>{
     if (field) field.value=key==='sdu'?'false':'0';
   }
   byId('shortcutInfo').textContent='Skipping customizable progression boosts. Other settings are unchanged.';
+  skipBuildSkills();
   previewVisit();
 };
 function preferences(buildCodes=null) {
@@ -1424,6 +1472,11 @@ function preferences(buildCodes=null) {
     if (values.loot===undefined && Number.isSafeInteger(current.limits.loot) && values.serials.length<=current.limits.loot)
       values.loot=values.serials.length;
   }
+  const mode=updateBuildSkills();
+  if (byId('buildSkills').checked) {
+    if (mode==='save' && buildCodes) values.build_skills=true;
+    if (mode==='host') values.build_skills=false;
+  }
   if (!hunter.value && !Object.keys(values).length) throw Error('Choose a build or change at least one setting. For all defaults, just join the lobby.');
   return values;
 }
@@ -1436,15 +1489,24 @@ function available() {
 }
 function checkAvailability() {
   const row=available();
+  const selected=choice.selectedOptions[0]?.build;
   const paused=offline || !row || JSON.stringify(allowed(row))!==JSON.stringify(allowed(current)) ||
+    skillsSupported(row)!==skillsSupported(current) || hostSkills(row)!==hostSkills(current) ||
     msbtGuestBuilds.charLimit(row)!==serialChars() ||
-    (!fields.size && !hunters.some(h=>eligible(row,h))) ||
-    (!skippingLoot() && hunter.value && !(eligible(row,hunter.value) || msbtGuestBuilds.compatible(row,hunter.value)));
+    (!fields.size && !hostSkills(row) && !hunters.some(h=>eligible(row,h))) ||
+    (!skippingLoot() && hunter.value && !(selected
+      ? selected.source==='community' ? msbtGuestBuilds.compatible(row,hunter.value) : eligible(row,hunter.value)
+      : eligible(row,hunter.value) || msbtGuestBuilds.compatible(row,hunter.value)));
   if (paused) {
+    if (!offline && row && !skillsSupported(row)) {
+      byId('buildSkills').checked=false;
+      byId('skillRequest').hidden=byId('buildSkills').disabled=true;
+    }
     send.disabled=true;
     message(offline ? 'Directory offline. Your choices are still here. Wait for the connection to return.' :
       'This lobby or selection is no longer available. Close this window and reopen the listing.',true);
-  } else if (send.disabled && !pending && (fields.size || choice.value)) {
+  } else if (send.disabled && !pending && (fields.size || choice.value || hostSkills(row))) {
+    updateBuildSkills();
     send.disabled=false;
     message('');
   }
@@ -1455,7 +1517,8 @@ function showChoices() {
   byId('choiceLabel').hidden=!hunter.value;
   if (hunter.value) choice.add(new Option('Choose a build',''));
   for (const item of catalog?.get(hunter.value) || []) {
-    const option=new Option(item.label,item.source==='community' ? 'community:'+item.id : item.id);
+    const key=item.source==='community' ? ['community',item.id,item.digest,item.scope || 'folder'].join(':') : item.id;
+    const option=new Option(item.label,key);
     option.build=item;
     choice.add(option);
   }
@@ -1478,8 +1541,24 @@ function updateBuildLimits() {
 }
 function explainBuild() {
   const selected=choice.selectedOptions[0]?.build;
+  const skillMode=updateBuildSkills();
   const help=byId('buildHelp');
-  help.hidden=!hunter.value;
+  help.hidden=!hunter.value || skippingLoot();
+  if (help.hidden) {help.textContent='';return;}
+  if (selected?.source==='community' && selected.scope) {
+    const guide=element('a','View build guide');
+    guide.href='/community/builds/'+selected.slug+'/';
+    guide.target='_blank';
+    guide.rel='noopener noreferrer';
+    help.textContent='Join as '+hunter.value+'. This replaces host loot with '+selected.count+' items from the save. '+
+      'Your own codes come first and count toward the limit. '+
+      (skillMode==='save' ? 'Adding your own codes turns off saved skill ranks. ' : 'The build’s skills are not applied. ')+
+      (Object.hasOwn(current.limits || {},'serial_chars')?'':'Older hosts may skip off-class class mods. ');
+    const summary=element('strong',selected.label);
+    help.prepend(summary);
+    help.append(guide);
+    return;
+  }
   help.textContent=selected?.source==='community' ?
     'This approved build replaces host loot with its exact item list. Join with '+hunter.value+'. Your own codes come first. A quantity or host limit must fit the full list.'+
       (Object.hasOwn(current.limits || {},'serial_chars')?'':' Older hosts may skip off-class class mods.') :
@@ -1539,6 +1618,7 @@ async function loadChoices() {
   hunter.disabled=choice.disabled=send.disabled=true;
   byId('choiceLabel').hidden=true;
   hunter.replaceChildren();choice.replaceChildren();
+  explainBuild();
   message('Loading available builds…');
   try {
     const direct=hunters.some(key=>eligible(current,key));
@@ -1552,9 +1632,12 @@ async function loadChoices() {
     for (const key of hunters) {
       const items=directResult.status==='fulfilled' ? directResult.value.builds?.[key] : null;
       const valid=eligible(current,key) && Array.isArray(items) ?
-        items.filter(b=>typeof b?.id==='string' && b.id && typeof b.label==='string' && b.label.trim()).map(b=>({...b,label:'Host build · '+b.label})) : [];
+        items.filter(b=>typeof b?.id==='string' && b.id && typeof b.label==='string' && b.label.trim()).map(b=>({id:b.id,label:'Host build · '+b.label})) : [];
       const communityItems=communityResult.status==='fulfilled' && msbtGuestBuilds.compatible(current,key) ?
-        communityResult.value.filter(b=>b.hunter===key).map(b=>({...b,label:'Community items · '+b.label+' · '+b.count+' items'})) : [];
+        communityResult.value.filter(b=>b.hunter===key).map(b=>{
+          const mode=b.scope==='equipped' ? 'Equipped only' : b.scope==='full' ? 'Full folder' : 'Community items';
+          return {...b,label:mode+' · '+b.label+' · '+b.count+' items'};
+        }) : [];
       if (valid.length || communityItems.length) choices.set(key,[...valid,...communityItems]);
     }
     if (!choices.size) throw Error('404');
@@ -1573,8 +1656,8 @@ async function loadChoices() {
   } catch (error) {
     if (pending!==task) return;
     retry.hidden=false;
-    if (fields.size && checkAvailability()) send.disabled=false;
-    message(fields.size ? 'Build choices unavailable. You can still request individual settings.' :
+    if ((fields.size || hostSkills(current)) && checkAvailability()) send.disabled=false;
+    message(fields.size || hostSkills(current) ? 'Build choices unavailable. You can still request individual settings.' :
       ['404','410'].includes(error.message) ? 'No builds are available for this session.' :
       'Could not load the build list. Check your connection and try again.',true);
   } finally {
@@ -1583,12 +1666,13 @@ async function loadChoices() {
 }
 function openPicker(row) {
   current=row;
+  byId('buildSkills').checked=false;
   updateSharePrompt();
   completed=false;
   catalog=null;
   configureSettings(row);
   const hasBuilds=hunters.some(key=>eligible(row,key) || msbtGuestBuilds.compatible(row,key));
-  byId('pickTitle').textContent=fields.size ? 'Customize my visit' : 'Choose my build';
+  byId('pickTitle').textContent=fields.size || hostSkills(row) ? 'Customize my visit' : 'Choose my build';
   byId('buildFields').hidden=!hasBuilds;
   byId('pickFields').disabled=false;
   retry.disabled=false;
@@ -1611,6 +1695,7 @@ byId('dismiss').onclick=()=>picker.close();
 picker.onclose=()=>{
   if (byId('lootCatalog').open) byId('lootCatalog').close();
   pending=current=catalog=null;
+  updateBuildSkills();
   fields.clear();
   byId('codes').replaceChildren();
   byId('inputs').replaceChildren();
@@ -1644,8 +1729,12 @@ form.onsubmit=async event=>{
     guest.reportValidity();
     return;
   }
-  const selected=choice.selectedOptions[0]?.build;
+  const selected=skippingLoot() ? null : choice.selectedOptions[0]?.build;
   if (!skippingLoot() && hunter.value && !selected) {message('Choose a build or use the host default.',true);return;}
+  updateBuildSkills();
+  const pickState=()=>JSON.stringify([guest.value,hunter.value,choice.value,byId('buildSkills').checked,
+    [...fields].map(([key,field])=>[key,field.value,field.disabled])]);
+  const before=pickState();
   const task=pending={}, lobbyId=current.lobbyId;
   const payload={lobbyId};
   if (sharedName!==name) setSharing(false);
@@ -1658,19 +1747,28 @@ form.onsubmit=async event=>{
   send.disabled=byId('pickFields').disabled=retry.disabled=true;
   message('Sending your request…');
   try {
+    let buildCodes=null;
     if (selected?.source==='community' && !skippingLoot()) {
       const manual=fields.get('serials')?.value.split(/\r?\n/).filter(s=>s.trim()).length || 0;
       if (manual+selected.count>codeCountLimit())
         throw Error('The selected build and your own codes exceed the current quantity or host limit. Adjust your selection.');
+      try {
+        buildCodes=await msbtGuestBuilds.resolve(selected,window.msbtAfkLegacyBuilds);
+      } catch (error) {
+        if (pending!==task) return;
+        retry.hidden=false;
+        message(error.message,true);
+        return;
+      }
     }
-    const buildCodes=selected?.source==='community' && !skippingLoot() ?
-      await msbtGuestBuilds.resolve(selected,window.msbtAfkLegacyBuilds) : null;
     if (pending!==task || !checkAvailability()) return;
+    if (before!==pickState()) throw Error('Your selection changed. Review it before sending.');
     const prefs=preferences(buildCodes);
     if (Object.keys(prefs).length) payload.preferences=prefs;
     const input=new TextEncoder().encode(lobbyId+'\n'+name);
     const digest=await crypto.subtle.digest('SHA-256',input);
     if (pending!==task || !checkAvailability()) return;
+    if (before!==pickState()) throw Error('Your selection changed. Review it before sending.');
     const nameHash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
     const body=JSON.stringify({...payload,nameHash});
     if (byteSize(body)>bodyBudget) throw Error('413');

@@ -76,7 +76,7 @@ def coverage(b):
     if unused:
         if unused + g['weapons'] != 4 or missing or label != 'As equipped':
             raise ValueError('Incorrect source slots for '+b['slug'])
-        included.append(f'{unused} weapon slot' + ('s' if unused > 1 else '') + ' empty in the video')
+        included.append(f'{unused} weapon slot' + ('s' if unused > 1 else '') + ' unused in the source')
     if label == 'One-gun build':
         if g['weapons'] != 1 or missing or unused:
             raise ValueError('Incorrect one-gun coverage for '+b['slug'])
@@ -101,6 +101,48 @@ def byline(b):
     return ', '.join(f'<a href="{BASE}creators/{profile_id(a)}/">{e(a)}</a>' for a in b['authors'])
 
 
+
+SAVED = json.loads((ROOT/'scripts/save-loadouts.json').read_text(encoding='utf8'))
+
+
+def saved_section(info):
+    """Show source ranks separately from planner ranks and their maximums."""
+    parts = []
+    totals = [0, 0]
+    for graph in info['graphs']:
+        tree = graph['tree']
+        spec = 'Specializations' in tree
+        label = re.sub('^progress_(?:graph_)?[^_]+_', '', tree, flags=re.I)
+        label = label.replace('ProgressGraph_', '').replace('_', ' ')
+        rows = []
+        branch = 0
+        for node in graph['entries']:
+            points = node.get('rank', 0)
+            if type(points) is not int or points < 0 or not node['name'].strip() or not (points or node.get('active')):
+                raise ValueError('Missing skill or invalid saved rank')
+            branch += points
+            value = str(points) if points else 'Active'
+            rows.append(f'<li>{e(node["name"])} <b>{value}</b></li>')
+        totals[spec] += branch
+        suffix = f' · {branch}' if branch else ''
+        parts.append(f'<h3>{e(label)}{suffix}</h3><ul>{"".join(rows)}</ul>')
+    if totals != [69, info['specialization']] or info['points'] != 69:
+        raise ValueError('Inconsistent source ranks')
+    return ('<details class="ranks"><summary>69 skill points · View saved ranks</summary>'
+            f'<p>Specialization is separate with {totals[1]} points spent. Some names are save identifiers. '
+            'Sending gear leaves your skills unchanged.</p>' + ''.join(parts) + '</details>')
+
+
+def source_link(info):
+    url = info['source']
+    if re.fullmatch(r'https://drive\.google\.com/file/d/[\w-]+/view', url):
+        label = 'Original save on Google Drive'
+    elif re.fullmatch(r'https://discord\.com/channels/\d+/\d+/\d+', url):
+        label = 'Save post on Discord'
+    else:
+        raise ValueError('Unrecognized source link')
+    return f'<a href="{e(url)}">{label}</a>'
+
 def skill_section(b):
     info = SKILLS.get(b['slug'], {})
     groups = info.get('branches', {})
@@ -111,13 +153,17 @@ def skill_section(b):
     links = []
     text = ''
     for url in b['guides']:
+        if b.get('relatedGuide'):
+            continue
         if 'mobalytics.gg' in url:
             links.append(f'<a href="{e(url)}">Open the creator’s skill tree</a>')
         elif info.get('seconds') and not any('Watch' in x for x in links):
             sec = info['seconds']
             video = url.split('&')[0] + f'&t={sec}s'
             links.append(f'<a href="{e(video)}">Watch the skill walkthrough at {sec//60}:{sec%60:02}</a>')
-    if ranks:
+    if b['slug'] in SAVED:
+        text = saved_section(SAVED[b['slug']])
+    elif ranks:
         parts = []
         for tree, entries in groups.items():
             total = sum(n for _, n, _ in entries)
@@ -126,9 +172,9 @@ def skill_section(b):
         text = ('<details class="ranks"><summary>69 skill points · View by tree</summary>'
                 '<p>Default setup in the linked guide. Follow the creator’s instructions for augments and alternate setups.</p>'
                 + ''.join(parts) + '</details>')
-    if not links:
+    if not links and b['slug'] not in SAVED:
         links.append(f'<a href="{e(b["guides"][0])}">See the original build video for skills</a>')
-    return '<h2>Skills</h2>' + text + '<p>' + ' · '.join(links) + '</p>'
+    return '<h2>Skills</h2>' + text + ('<p>' + ' · '.join(links) + '</p>' if links else '')
 
 
 def profiles(records):
@@ -143,7 +189,7 @@ def profiles(records):
         cards = []
         for b in group:
             urls = dict.fromkeys(u.split('&')[0] for u in b['guides'])
-            sources = ' · '.join(f'<a href="{e(url)}">{"Video" if "youtube.com" in url else "Written guide"}</a>' for url in urls)
+            sources = ' · '.join(f'<a href="{e(url)}">{"Discord save" if "discord.com" in url else ("Related " if b.get("relatedGuide") else "") + ("Video" if "youtube.com" in url else "Written guide")}</a>' for url in urls)
             cards.append(f"""<article class="collection"><h2><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h2>
 <p>{e(b['hunter'])} · {e(b['type'])}</p><p>Build by {byline(b)}</p>
 <p>{e(b['summary'])}</p><p>{sources}</p></article>""")
@@ -170,6 +216,8 @@ def detail(b, related):
         title = f'{name} | Level 70 build by {authors} | Borderlands 4'
     links = []
     for guide in b['guides']:
+        if guide == SAVED.get(b['slug'], {}).get('source'):
+            continue
         if re.fullmatch(r'https://www\.youtube\.com/watch\?v=[\w-]{11}(&t=\d+s)?', guide):
             label = 'Watch on YouTube'
             if '&t=' in guide:
@@ -179,7 +227,11 @@ def detail(b, related):
             label = 'Read the Mobalytics guide'
         else:
             raise ValueError(guide)
+        if b.get('relatedGuide'):
+            label = 'Related video' if 'youtube.com' in guide else 'Related written guide'
         links.append(f'<a href="{e(guide)}">{label}</a>')
+    if b['slug'] in SAVED:
+        links.append(source_link(SAVED[b['slug']]))
     credit = f'<p>{e(b["credit"])}</p>' if b.get('credit') else ''
     others = ' · '.join(f'<a href="{BASE}{r["slug"]}/">{e(r["name"])}</a>' for r in related if r != b)
     gear = (f'<div hidden id="approved-folder" data-hunter="{hunter}" data-build="{b["slug"]}"></div>\n<script defer src="{BASE}approved.js"></script>'
