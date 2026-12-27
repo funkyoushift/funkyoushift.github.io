@@ -9,59 +9,104 @@
   <title>Downloads | FunkYouSHiFT</title>
   <style>
     :root { color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; background: #121018; color: #f5f0f7; }
+    * { box-sizing: border-box; }
     body { margin: 0; }
-    main { width: min(42rem, calc(100% - 2rem)); margin: 3rem auto; }
-    section { background: #211b2b; border: 1px solid #554461; border-radius: .7rem; margin: 1.25rem 0; padding: 1.25rem; }
-    h1, h2 { line-height: 1.2; }
-    h2 { margin-top: 0; }
+    main { width: min(67rem, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { font-size: clamp(1.15rem, 2vw, 1.4rem); overflow-wrap: anywhere; }
+    h3 { font-size: 1.15rem; }
+    p { margin: .75rem 0; }
     a { color: #d8baff; text-underline-offset: .18em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
-    ul { padding-left: 1.35rem; }
-    li + li { margin-top: .4rem; }
-    small { color: #dacde3; }
+    a:hover { color: white; }
+    a:focus-visible { outline: 3px solid #fbd56b; outline-offset: .2rem; }
+    [id] { scroll-margin-top: 1rem; }
+    .heading, nav, .visitors { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+    .heading { justify-content: space-between; margin: .8rem 0 1.25rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+    .visitors { background: #1c2631; border: 1px solid #405974; border-radius: .8rem; padding: 1rem 1.25rem; }
+    .visitors p { flex: 1 1 22rem; margin: 0; color: #cedfee; }
+    .visitors strong { display: block; color: white; }
+    .visitors nav { gap: .6rem; }
+    .visitors a { color: #dbecff; border: 1px solid #81b6e0; border-radius: .5rem; padding: .55rem .85rem; text-decoration: none; }
+    .visitors a:hover { background: #2b4760; }
+    .packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    section { background: #211b2b; border: 1px solid #554461; border-radius: .8rem; padding: clamp(1rem, 2vw, 1.4rem); }
+    section:target, #android:target { border-color: #e6ceff; }
+    .packages h2 + h3 { color: #dcc5f7; font-size: .95rem; margin-top: .4rem; }
+    .files { padding: 0; margin: 1rem 0; list-style: none; }
+    .files li { position: relative; display: flex; flex-wrap: wrap; gap: .15rem .65rem; align-items: center; color: #dacde3; background: #30273e; border: 1px solid #514362; border-radius: .55rem; margin: .5rem 0; padding: .7rem .8rem; }
+    .files a { flex: 1 1 11.5rem; font-weight: 650; color: #f5f0f7; text-decoration: none; }
+    .files a::after { content: ""; position: absolute; inset: 0; }
+    .files small, .files span { font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .files span { min-width: 5.5rem; text-align: right; }
+    .files li:first-child { background: #d8baff; color: #382047; border-color: transparent; }
+    .files li:first-child a { color: #21102e; }
+    .files li:hover a { text-decoration: underline; }
+    .files li:focus-within { outline: 3px solid #fbd56b; outline-offset: .2rem; }
+    .files a:focus-visible { outline: none; }
+    .context { margin: 1.5rem 0 .75rem; font-weight: 700; }
+    .help { font-size: .94rem; color: #dad2e3; }
+    #bl3-release-notes { margin-top: 1.2rem; border-top: 1px solid #554461; padding-top: 1.2rem; }
+    .notes { padding-left: 1.2rem; }
+    .notes li + li { margin-top: .4rem; }
+    #bl4-release-notes { margin-top: 1rem; }
+    #bl4-release-notes p, #bl4-release-notes h3 { max-width: 78ch; }
+    #bl4-release-notes h3 { margin-top: 1.4rem; }
+    @media (max-width: 56rem) { .packages { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 27rem), (min-width: 56.01rem) and (max-width: 60rem) {
+      .files a { flex-basis: 100%; }
+      .files span { text-align: left; }
+    }
   </style>
 </head>
 <body>
   <main>
     <a href="/">FunkYouSHiFT home</a>
-    <h1>Downloads</h1>
-    <p>Get the current packages here when you need to install or update.</p>
+    <div class="heading">
+      <h1>Downloads</h1>
+      <nav aria-label="Jump to downloads">
+        <a href="#bl4">Borderlands 4</a>
+        <a href="#bl3">Borderlands 3</a>
+        <a href="#android">Android</a>
+      </nav>
+    </div>
+    <aside class="visitors" aria-label="AFK lobby visitors">
+      <p><strong>Joining an AFK lobby?</strong>Choose a host and search for their SHiFT name in your game. Guests can join without installing these tools.</p>
+      <nav aria-label="Find a live AFK lobby">
+        <a href="/afk-lobbies/">Visit BL4 AFK lobbies</a>
+        <a href="/afk-lobbies/games.html?game=bl3">Visit BL3 AFK lobbies</a>
+      </nav>
+    </aside>
 
+    <p class="context">Desktop tools for players and lobby hosts</p>
+    <div class="packages">
     <section id="bl4" aria-labelledby="bl4-title">
       <h2 id="bl4-title">Borderlands 4 · MSBT</h2>
       <h3>3.3.0 stable</h3>
-      <p>On Windows or Linux, open Updates &amp; Backups to install 3.3.0, or use the downloads below. Browse all tools by task on Home, search in plain language with <kbd>Ctrl+K</kbd>, or choose Walkthroughs for a guided tour. View the Global Leaderboard beside Lobby stats on Home. Join to see your rank or <a href="/afk-lobbies/">browse live lobbies</a> and request gear for your next visit. Simple Menu now includes a pinned target and expanded search. Review SDK hotkeys on your PC.</p>
-      <p>In AFK Lobby, choose a <a href="/community/builds/">community build</a> for each Vault Hunter or let MSBT pick a random matching build when a guest joins.</p>
-      <p>AFK Lobby respects guest item selections and filters incompatible items individually. UVHM requires campaign completion. The desktop features a spinning FU coin.</p>
-      <p>Hosts can opt in to displaying their SHiFT name on the website Global Leaderboard until they hide it.</p>
-      <p>Guests can choose approved community item lists even when the host has no build selected. Item-code limits follow the host’s SDK. Hosts can authorize unlimited guest codes once on their own installation. Guests do not need the host password.</p>
-      <p>Public AFK host rankings retain publicly listed SHiFT contacts and respect explicit hide choices. Item Editor selectors initialize before the catalog finishes loading.</p>
-      <p>Hosts can optionally share offered item cards and community links on the public AFK directory. Guests can browse guaranteed items and random pools.</p>
-      <p>Signed hotfixes can update desktop or SDK code for the matching base version. Use the Updates tab to review available fixes and rollback options.</p>
-      <p><strong>Windows item cards.</strong> Choose In-Game, Full Details or GZO / Tacklebox for up to 250 cards per page. Full Details calculates estimates on demand even while BL4 is connected.</p>
-      <p>On first use, MSBT reads your installed Borderlands 4 game files automatically. This release supports build 26007962. You no longer need a separate support folder. Thanks to <a href="https://github.com/mattmab/BL4-Item-Card-Visualizer-Community">mattmab</a> for the MIT-licensed visualizer code.</p>
-      <p>Linux supports live and saved cards. Offline generation is Windows-only. An earlier test on Ubuntu 26.04 encountered a Chromium sandbox startup failure.</p>
-      <p>Live Borderlands 4 gameplay on Proton is unverified for 3.3.0.</p>
-      <ul>
-        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Installer-v3.3.0.exe">Windows installer</a> <small>3.3.0</small></li>
-        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Portable-v3.3.0-win-x64.zip">Windows portable ZIP</a> <small>3.3.0</small></li>
-        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Installer-v3.3.0-linux-x64.AppImage">Linux AppImage</a> <small>3.3.0</small></li>
-        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Portable-v3.3.0-linux-x64.tar.gz">Linux portable archive</a> <small>3.3.0</small></li>
-        <li id="android"><a href="https://downloads.funkyoushift.com/msbt-v3.0.6/MSBT-Mobile-Controller.apk">Android controller APK</a> <small>1.12.3</small></li>
+      <ul class="files">
+        <li><a aria-label="Windows installer for Borderlands 4" href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Installer-v3.3.0.exe">Windows installer</a> <small>3.3.0</small> <span>264.2 MiB</span></li>
+        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Portable-v3.3.0-win-x64.zip">Windows portable ZIP</a> <small>3.3.0</small> <span>367.4 MiB</span></li>
+        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Installer-v3.3.0-linux-x64.AppImage">Linux AppImage</a> <small>3.3.0</small> <span>281.4 MiB</span></li>
+        <li><a href="https://downloads.funkyoushift.com/msbt-v3.3.0/MSBT-Portable-v3.3.0-linux-x64.tar.gz">Linux portable archive</a> <small>3.3.0</small> <span>300.7 MiB</span></li>
+        <li id="android"><a href="https://downloads.funkyoushift.com/msbt-v3.0.6/MSBT-Mobile-Controller.apk">Android controller APK</a> <small>1.12.3</small> <span>29.7 MiB</span></li>
       </ul>
-      <p>Use Android 1.12.3 or Web Remote for lifetime AFK reports, shareable images, leaderboards and saved lobby settings. Set your public SHiFT name on desktop or a paired remote. Update a live listing without stopping AFK. Confirm leaderboard changes on your PC. In Mobile Gateway, set a pairing password and choose Add device for each phone or browser. Revoke the legacy shared pairing after moving all your devices. Install the signed APK over your current app to keep your pairing and bookmarks.</p>
-      <p><a href="https://remote.funkyoushift.com/">Open MSBT Web Remote on iPhone or iPad</a>. In Safari, use Share and Add to Home Screen. Open the new icon, then scan a fresh QR from Add device in Mobile Gateway and approve the browser on your PC. Keep MSBT and Borderlands 4 running. Keep your pairing QR private.</p>
       <a href="https://downloads.funkyoushift.com/msbt-v3.3.0/bl4-SHA256SUMS.txt">SHA-256 checksums for desktop downloads</a>
+      <p class="help">Use the desktop app to host a lobby. Android and <a href="#pairing">Web Remote</a> control your PC from a phone or tablet.</p>
+      <p class="help">PC setup requires Borderlands 4 and <a href="https://github.com/bl-sdk/oak2-mod-manager/releases/tag/v0.3" rel="noopener">oak2-mod-manager v0.3</a>. Restart the game after an SDK update. Live gameplay on Proton is unverified.</p>
+      <a href="#bl4-release-notes">BL4 setup, mobile pairing and release notes</a>
     </section>
 
     <section id="bl3" aria-labelledby="bl3-title">
       <h2 id="bl3-title">Borderlands 3 · FunkYouBoostingTools</h2>
-      <p>If your Windows app reports <strong>Install failed</strong> in Updates or cannot find updates, close the app and run the 0.6.0 Windows installer below once. Future releases can be installed from the Updates tab.</p>
-      <ul>
-        <li><a href="https://downloads.funkyoushift.com/bl3-v0.6.0/FunkYouBoostingTools-Setup-0.6.0.exe">Windows installer</a> <small>0.6.0</small></li>
-        <li><a href="https://downloads.funkyoushift.com/bl3-v0.6.0/FunkBoostingTools-sdk-0.6.0.zip">Standalone SDK mod ZIP</a> <small>0.6.0</small></li>
+      <h3>0.6.0 stable</h3>
+      <ul class="files">
+        <li><a aria-label="Windows installer for Borderlands 3" href="https://downloads.funkyoushift.com/bl3-v0.6.0/FunkYouBoostingTools-Setup-0.6.0.exe">Windows installer</a> <small>0.6.0</small> <span>1.56 GiB</span></li>
+        <li><a href="https://downloads.funkyoushift.com/bl3-v0.6.0/FunkBoostingTools-sdk-0.6.0.zip">Standalone SDK mod ZIP</a> <small>0.6.0</small> <span>716 KiB</span></li>
       </ul>
       <a href="https://downloads.funkyoushift.com/bl3-v0.6.0/bl3-SHA256SUMS.txt">SHA-256 checksums for BL3 downloads</a>
+      <p class="help">The installer includes the SDK mod. Choose the standalone ZIP only if you manage the mod separately.</p>
+      <p>If your Windows app reports <strong>Install failed</strong> in Updates or cannot find updates, close the app and run the 0.6.0 Windows installer above once. Future releases can be installed from the Updates tab.</p>
       <h3 id="bl3-release-notes">What's new in 0.6.0</h3>
       <ul class="notes">
         <li>Choose from 322 level 72 community builds for Amara, FL4K, Moze and Zane. View item cards and open creator guides where available.</li>
@@ -69,6 +114,27 @@
         <li>Hosts can also apply the selected build’s saved passive ranks. Turn this option off to keep your usual passive settings.</li>
       </ul>
       <p>Windows 0.6.0 includes Funk SDK 0.6.0. Close Borderlands 3 before updating the companion in Setup, then restart the game. The standalone SDK ZIP contains the same mod files.</p>
+    </section>
+    </div>
+
+    <section id="bl4-release-notes" aria-labelledby="bl4-notes-title">
+      <h2 id="bl4-notes-title">Borderlands 4 setup and release notes</h2>
+      <p>On Windows or Linux, open Updates &amp; Backups to install 3.3.0, or use the downloads above. Browse all tools by task on Home, search in plain language with <kbd>Ctrl+K</kbd>, or choose Walkthroughs for a guided tour. View the Global Leaderboard beside Lobby stats on Home. Join to see your rank or <a href="/afk-lobbies/">browse live lobbies</a> and request gear for your next visit. Simple Menu now includes a pinned target and expanded search. Review SDK hotkeys on your PC.</p>
+      <p>Signed hotfixes can update desktop or SDK code for the matching base version. Use the Updates tab to review available fixes and rollback options.</p>
+      <p><strong>Windows item cards.</strong> Choose In-Game, Full Details or GZO / Tacklebox for up to 250 cards per page. Full Details calculates estimates on demand even while BL4 is connected.</p>
+      <p>On first use, MSBT reads your installed Borderlands 4 game files automatically. This release supports build 26007962. You no longer need a separate support folder. Thanks to <a href="https://github.com/mattmab/BL4-Item-Card-Visualizer-Community">mattmab</a> for the MIT-licensed visualizer code.</p>
+      <p>Linux supports live and saved cards. Offline generation is Windows-only. An earlier test on Ubuntu 26.04 encountered a Chromium sandbox startup failure.</p>
+      <p>Live Borderlands 4 gameplay on Proton is unverified for 3.3.0.</p>
+      <h3 id="pairing">Mobile pairing</h3>
+      <p>Use Android 1.12.3 or Web Remote for lifetime AFK reports, shareable images, leaderboards and saved lobby settings. Set your public SHiFT name on desktop or a paired remote. Update a live listing without stopping AFK. Confirm leaderboard changes on your PC. In Mobile Gateway, set a pairing password and choose Add device for each phone or browser. Revoke the legacy shared pairing after moving all your devices. Install the signed APK over your current app to keep your pairing and bookmarks.</p>
+      <p><a href="https://remote.funkyoushift.com/">Open MSBT Web Remote on iPhone or iPad</a>. In Safari, use Share and Add to Home Screen. Open the new icon, then scan a fresh QR from Add device in Mobile Gateway and approve the browser on your PC. Keep MSBT and Borderlands 4 running. Keep your pairing QR private.</p>
+      <h3>AFK hosts and visitors</h3>
+      <p>In AFK Lobby, choose a <a href="/community/builds/">community build</a> for each Vault Hunter or let MSBT pick a random matching build when a guest joins.</p>
+      <p>AFK Lobby respects guest item selections and filters incompatible items individually. UVHM requires campaign completion. The desktop features a spinning FU coin.</p>
+      <p>Hosts can opt in to displaying their SHiFT name on the website Global Leaderboard until they hide it.</p>
+      <p>Guests can choose approved community item lists even when the host has no build selected. Item-code limits follow the host’s SDK. Hosts can authorize unlimited guest codes once on their own installation. Guests do not need the host password.</p>
+      <p>Public AFK host rankings retain publicly listed SHiFT contacts and respect explicit hide choices. Item Editor selectors initialize before the catalog finishes loading.</p>
+      <p>Hosts can optionally share offered item cards and community links on the public AFK directory. Guests can browse guaranteed items and random pools.</p>
     </section>
   </main>
 </body>

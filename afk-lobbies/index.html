@@ -66,6 +66,8 @@ article .choose{width:100%;margin-top:10px}
 dialog{width:min(570px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;background:#102132;border:1px solid #396071;border-radius:14px;color:var(--ink);padding:clamp(14px,4vw,25px)}
 dialog::backdrop{background:#03080ed9}
 dialog h2{margin:5px 0 9px;font-size:24px}
+.guestHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guestHeading button{flex:none;min-height:44px;padding:6px 12px}
 dialog p{font-size:15px;margin-bottom:10px;overflow-wrap:anywhere}
 dialog label{display:block;font-size:14px;font-weight:bold;margin:13px 0}
 dialog select,dialog input,dialog textarea{display:block;width:100%;min-width:0;color:var(--ink);background:#08131e;border:1px solid #577080;border-radius:7px;padding:11px 10px;font:16px Arial,sans-serif;min-height:44px;margin-top:4px}
@@ -470,8 +472,8 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 <nav aria-label="Main navigation"><div class="bar">
   <a class="logo" href="/">FUNKYOUSHIFT<span>.</span></a>
   <a href="/borderlands-resources.html">Tools</a>
-  <a href="/community/">BL4 library</a>
-  <a href="/borderlands-builds.html">Builds</a>
+  <a href="/community/">BL4 gear</a>
+  <a href="/community/builds/">BL4 builds</a>
   <a href="#leaderboard">Global Leaderboard</a>
   <a href="#api">Lobby API</a>
   <a href="/borderlands-discord.html">Discord</a>
@@ -844,12 +846,14 @@ async function requestLevel(row, shiftName, level) {
 </footer>
 </main>
 <dialog id="picker" aria-labelledby="pickTitle" aria-describedby="pickInfo">
-  <small>Guest request · MSBT</small>
+  <div class="guestHeading"><small>Guest request · MSBT</small>
+    <button type="button" id="dismissTop" aria-label="Close guest settings">Close</button>
+  </div>
   <h2 id="pickTitle">Choose my build</h2>
   <p>Host <strong><bdi id="pickHost"></bdi></strong></p>
   <form id="requestForm" autocomplete="off">
     <fieldset id="pickFields">
-      <p id="pickInfo">Send your request <strong>before joining</strong>. It applies to your next matching visit to this lobby within five minutes. If unavailable, the host’s defaults apply.</p>
+      <p id="pickInfo">Send your request <strong>before joining</strong>. Wait for confirmation, then join within five minutes with the same SHiFT name. If your request expires or doesn’t match, the host’s defaults apply.</p>
       <label>Your exact SHiFT display name
         <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp">
       </label>
@@ -1783,7 +1787,7 @@ function openPicker(row) {
 hunter.onchange=()=>{showChoices();checkCodes();previewVisit();checkAvailability();};
 choice.onchange=()=>{explainBuild();checkCodes();previewVisit();};
 retry.onclick=loadChoices;
-byId('dismiss').onclick=()=>picker.close();
+byId('dismissTop').onclick=byId('dismiss').onclick=()=>picker.close();
 picker.onclose=()=>{
   if (byId('lootCatalog').open) byId('lootCatalog').close();
   pending=current=catalog=null;

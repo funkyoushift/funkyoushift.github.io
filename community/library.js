@@ -65,7 +65,7 @@ for(const select of buildSelects){
   if(select.value)$('gear-options').open=true;
   select.onchange=()=>$('search').requestSubmit();
 }
-$('search').onreset=()=>queueMicrotask(()=>$('search').requestSubmit());
+$('search').onreset=()=>setTimeout(()=>$('search').requestSubmit(),0);
 function sourceGuides(){
   const host=$('source-guides');
   if(!host)return;
@@ -94,6 +94,7 @@ async function browse(append=false){
       folderHeading(title,credit,folder,folder.build,folder.item_count);
       card.append(title,credit,node('p',folder.build?.summary||folder.description));
       const button=node('button','Preview folder');button.type='button';
+      button.dataset.folder=folder.id;
       button.addEventListener('click',()=>openFolder(folder.id));card.append(button);addImport(card,folder.id,folder.digest);$('collections').append(card);
     }
     next=data.next;$('more').hidden=next===null;$('status').textContent=$('collections').children.length?`${$('collections').children.length} folders shown`:'No approved folders found. Try another search.';
@@ -123,7 +124,9 @@ async function openFolder(id){
     folderHeading($('folder-title'),$('creator'),folder,data.build,folder.items.length);
     addImport($('creator'),id,digest);
     if(!data.build)window.CommunityBuildVideos?.show(id,folder);
-    $('description').textContent=data.build?.submitted?data.build.summary:folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();if(folder.items.length>50)indexCardNames(current).catch(()=>{});$('preview').focus();history.replaceState(null,'','#'+id);$('status').textContent='Folder ready.';
+    $('description').textContent=data.build?.submitted?data.build.summary:folder.description;$('item-query').value='';$('copy-status').textContent='';$('preview').hidden=false;renderItems();if(folder.items.length>50)indexCardNames(current).catch(()=>{});if(location.hash!=='#'+id)history.pushState({folder:id},'','#'+id);
+    $('preview').focus();
+    $('status').textContent='Folder ready.';
   }catch(error){if(run===detailRun)$('status').textContent=error.message;}
 }
 function renderItems(append=false){if(!current)return;const needle=$('item-query').value.toLowerCase();const items=current.folder.items.filter(i=>((current.names.get(i.serial)||current.generatedNames.get(i.serial)||'')+' '+i.name+' '+i.folder).toLowerCase().includes(needle));if(!append){shown=0;$('items').replaceChildren();}for(const item of items.slice(shown,shown+50)){const row=node('div','');row.className='item';const title=current.names.get(item.serial)||current.generatedNames.get(item.serial)||item.name;const heading=node('strong',title);heading.title='Saved label: '+item.name;row.append(heading,node('small',item.folder||'Folder root'));if(current.names.has(item.serial))row.append(node('small','GZO title · exact code match'+(title!==item.name?' · Saved label: '+item.name:'')));const code=document.createElement('textarea');code.readOnly=true;code.value=item.serial;code.setAttribute('aria-label',title+' item code');const copy=node('button','Copy code');copy.type='button';copy.onclick=()=>copyText(item.serial);const picture=node('div','');row.append(picture);picture.addEventListener('community-card-name',event=>{if(event.detail?.serial===item.serial&&picture.isConnected&&!current.names.has(item.serial)){heading.textContent=event.detail.name;code.setAttribute('aria-label',event.detail.name+' item code');current.generatedNames.set(item.serial,event.detail.name);}});CommunityImages.show(picture,item,current.images,API).catch(()=>{});row.append(code,copy);$('items').append(row);}shown=Math.min(items.length,shown+50);$('item-count').textContent=`${shown} of ${items.length} matching items`;$('more-items').hidden=shown>=items.length;}
@@ -145,6 +148,23 @@ $('copy-link').onclick=()=>current&&copyText(API+'/share/'+current.id);
 $('copy-codes').onclick=()=>current&&copyText(current.folder.items.map(i=>i.serial).join('\n'));
 $('download').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify({ok:true,id:current.id,digest:current.digest,folder:current.folder},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='community-folder-'+current.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('query').value=query;
-browse().then(()=>{if(location.hash.length>1)openFolder(location.hash.slice(1));});
+// Preserve the filtered results and their pagination when returning from a preview.
+window.addEventListener('hashchange',event=>{
+  const id=location.hash.slice(1);
+  if(communityFolderContract.ID.test(id))return openFolder(id);
+  const old=new URL(event.oldURL).hash.slice(1);
+  if(!communityFolderContract.ID.test(old))return;
+  ++detailRun;
+  window.CommunityBuildVideos?.clear();
+  current=null;
+  $('preview').hidden=true;
+  $('status').textContent=$('collections').children.length+' folders shown';
+  const button=[...$('collections').querySelectorAll('button[data-folder]')].find(el=>el.dataset.folder===old);
+  if(button)button.focus({preventScroll:true});
+});
+browse().then(()=>{
+  const id=location.hash.slice(1);
+  if(communityFolderContract.ID.test(id)&&!current)openFolder(id);
+});
 
 $('page-size').onchange=()=>browse();

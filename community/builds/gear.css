@@ -38,3 +38,13 @@
 #credit-preview { white-space:pre-wrap; overflow-wrap:anywhere }
 @media(max-width:500px){.compare-builds { padding:8px }.compare-builds table { font-size:.81rem }.compare-builds th,.compare-builds td { padding:8px 3px }}
 .card-view button[hidden] { display:none }
+#guide-filters .filter-main, #guide-more .gear-filters { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#guide-more summary,.guide-key summary { padding:11px 0; cursor:pointer; color:#d5c5ff; font-weight:650 }
+#guide-more { margin-top:6px }
+#guide-count { margin:4px 0 }
+@media(max-width:620px){
+  #guide-filters .filter-main { grid-template-columns:minmax(0,1fr) auto; gap:10px }
+  #guide-filters .filter-main label:first-child { grid-column:1/-1 }
+  #guide-more .gear-filters { grid-template-columns:1fr }
+  #guide-filters { margin-top:16px }
+}

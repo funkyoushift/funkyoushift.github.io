@@ -124,8 +124,10 @@ function lootDetails(row) {
   if (row.builds) details.push(row.builds.skills ? 'Choose a level 72 build with gear and saved passive ranks.' : 'Choose a level 72 gear set for your Vault Hunter.');
   if (row.buildDefaults) {
     const who = row.buildDefaults.hunters.join(', ');
-    details.push('The host sends a build by default for ' + who + (row.buildDefaults.skills ? ', including saved passive ranks.' : '.'));
+    details.push('Default builds for ' + who + (row.buildDefaults.skills ? ' include saved passive ranks.' : ' include gear.'));
   } else if (row.buildLootOnly && !row.builds) details.push('The host supplies gear by character class.');
+  if (game === 'bl3' && row.lootType === 'legit' && (row.buildDefaults || row.builds))
+    details.push('Item checks may leave some gear slots empty.');
   if (row.builds?.skills || row.buildDefaults?.skills)
     details.push('Skip guest loot to decline the entire build. Higher passive ranks are kept.');
   if (row.guaranteedCount) {
@@ -393,13 +395,14 @@ function card(row) {
   const copy = element('button', 'Copy SHiFT name', 'choose');
   copy.type = 'button';
   copy.addEventListener('click', () => copyHost(row.hostName, byId('copy-status')));
-  box.append(items, copy);
+  box.append(copy);
   if (row.optional?.length || row.builds) {
     const visit = element('button', 'Customize My Visit', 'choose visit-button');
     visit.type = 'button';
     visit.addEventListener('click', () => customize(row, visit));
     box.append(visit);
   }
+  box.append(items);
   return box;
 }
 

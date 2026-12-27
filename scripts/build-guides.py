@@ -47,7 +47,7 @@ def page(path, title, description, body, metadata):
 """
 
 
-def controls(records):
+def controls(records, *, directory=False):
     fields = [
         ('hunter', 'Vault Hunter', {b['hunter'] for b in records}),
         ('author', 'Creator', {name for b in records for name in b['authors']}),
@@ -58,6 +58,11 @@ def controls(records):
     for key, title, options in fields:
         choices = ''.join(f'<option>{e(item)}</option>' for item in sorted(options, key=str.casefold))
         result.append(f'<label>{title}<select name="{key}"><option value="">All</option>{choices}</select></label>')
+    if directory:
+        return ('<div class="gear-filters filter-main"><label>Build source<select name="source"><option value="">All sources</option><option value="save">Save loadout</option><option value="gear">Gear folder only</option><option value="guide">Guide only</option></select></label>'
+                + result[0] + '<button type="reset">Reset</button></div>'
+                + '<details id="guide-more"><summary>More filters</summary><div class="gear-filters">'
+                + ''.join(result[1:]) + '</div></details>')
     return '<div class="gear-filters">' + ''.join(result) + '<button type="reset">Reset</button></div>'
 
 
@@ -281,9 +286,17 @@ def render(records):
             files[path] = detail(b, group)
             authors = byline(b)
             label = coverage(b)
+            if b['slug'] in SAVED:
+                source, source_label = 'save', 'Save loadout'
+            elif b.get('addedBy'):
+                source, source_label = 'gear', 'Gear folder only'
+            else:
+                source, source_label = 'guide', ''
+            if source_label:
+                label = f'<span class="gear-badge">{source_label}</span> {label}'
             attrs = ' '.join(f'data-{key}="{e(value)}"' for key,value in [
                 ('hunter', hunter), ('author', json.dumps(b['authors'])), ('type', b['type']),
-                ('coverage', b.get('coverage', 'Guide only'))])
+                ('coverage', b.get('coverage', 'Guide only')), ('source', source)])
             cards.append(f"""<article class="collection" {attrs}><h3><a href="{BASE}{b['slug']}/">{e(b['name'])}</a></h3>
 <strong>Build by {authors}</strong><p>{e(b['summary'])}</p>{label}</article>""")
             items.append({'@type': 'ListItem', 'position': len(items)+1,
@@ -292,14 +305,16 @@ def render(records):
     jump = ' '.join(f'<a href="#{h}">{h}</a>' for h in HUNTERS)
     title = 'Borderlands 4 level 70 builds by Vault Hunter | FunkYouSHiFT'
     desc = 'Find level 70 Borderlands 4 builds for Amon, C4SH, Harlowe, Loveless, Rafa and Vex with original creator videos, written guides and gear tips.'
-    body = f"""<p class="eyebrow">COMMUNITY LIBRARY · CREATOR GUIDES</p>
+    body = f"""<p class="eyebrow">COMMUNITY BUILDS · SAVES &amp; GUIDES</p>
 <h1>Borderlands 4 level 70 builds</h1>
-<p class="intro">Pick a Vault Hunter to compare gear and playstyles. Each build links to its original guide. Browse <a href="creators/">build creators</a> or <a href="/community/submit.html?build=1">submit a build</a>.</p>
+<p class="intro">Choose <a href="?source=save">Save loadouts</a> for gear, skill ranks and the creator’s save. Gear folders let you browse and copy item codes.</p>
+<p><a href="/afk-lobbies/">BL4 AFK lobbies</a> · <a href="creators/">Creators</a> · <a href="/community/submit.html?build=1">Submit a build</a></p>
 <nav class="sources" aria-label="Vault Hunters">{jump}</nav>
-<form hidden id="guide-filters">{controls(records)}</form>
+<form hidden id="guide-filters">
+{controls(records, directory=True)}</form>
 <p id="guide-count" role="status"></p>
-<p class="gear-key">Complete builds cover four weapon slots and five support slots. One-gun builds include the single weapon required by the creator and all five support slots. As equipped covers every filled slot when the creator leaves a slot empty. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p>
-<script defer src="{BASE}filters.js"></script>
+<details class="guide-key"><summary>What do the gear labels mean?</summary><p class="gear-key">Complete builds cover four weapon slots and five support slots. One-gun builds include the single weapon required by the creator and all five support slots. As equipped covers every filled slot when the creator leaves a slot empty. Source gear keeps the lower levels shown in the guide. Gear collections contain multiple variants. Guide-only entries link to the creator without an item folder.</p></details>
+<script defer src="{BASE}filters.js?v=20261226"></script>
 {chr(10).join(sections)}"""
     files['index.html'] = page('', title, desc, body, {
         '@type': 'CollectionPage', 'name': title, 'description': desc,

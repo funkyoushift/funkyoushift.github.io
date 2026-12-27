@@ -32,9 +32,12 @@
     if (url.hash && document.getElementById(url.hash.slice(1))?.hidden) url.hash = '';
     history.replaceState(null, '', url);
   }
+  const more = document.getElementById('guide-more');
+  if (more && controls.some(select => more.contains(select) && select.value)) more.open = true;
   form.hidden = false;
   form.addEventListener('change', apply);
-  form.addEventListener('reset', () => queueMicrotask(apply));
+  // A user click can run microtasks before the browser resets the selects.
+  form.addEventListener('reset', () => setTimeout(apply, 0));
   form.addEventListener('submit', event => { event.preventDefault(); apply(); });
   apply();
 })();
