@@ -32,6 +32,7 @@ export function inspectCodes(codes, limits, quantity) {
 export function openLootCatalog({codes, limits, quantity, apply}) {
   if (!limits.serials || quantity === 0 || document.getElementById('lootCatalog').open) return;
   browse({
+    liveBase: 'https://www.funkyoushift.com/afk-lobbies/',
     codes: [...codes], serialLimit: charLimit(limits), validCode: validItemCode, element, apply,
     inspectCodes: items => inspectCodes(items, limits, quantity)
   });

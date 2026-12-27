@@ -4,7 +4,7 @@ const shortModes={auto:'Auto',game:'Game',full:'Full',original:'Original',tackle
 const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 
 const clean=value=>typeof value==='string' ? value.trim() : '';
-let catalog;
+let catalog, nextCheck=0;
 
 // Mirror the public search fields and aliases in MSBT's gzo_codes_form.js.
 // Build the searchable text once per serial. Expand query aliases once per input.
@@ -116,26 +116,58 @@ function safeLink(value) {
   } catch {}
 }
 
+// The partner ZIPs read public data only. Scripts and the backup JSON stay on the installing site.
+async function readData(file,liveBase,parse,signal,previous) {
+  async function read(url,timeout) {
+    const request=new AbortController(), cancel=()=>request.abort();
+    signal?.throwIfAborted();
+    signal?.addEventListener('abort',cancel,{once:true});
+    const timer=setTimeout(cancel,timeout);
+    try {
+      const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',cache:'no-cache',signal:request.signal});
+      if (!response.ok) throw Error('Catalog data unavailable');
+      return parse(await response.json());
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',cancel);
+    }
+  }
+  if (liveBase) {
+    try {
+      return {value:await read(new URL(file,liveBase),8000),saved:false};
+    } catch {
+      signal?.throwIfAborted();
+      if (previous) return {value:previous,saved:true};
+    }
+  }
+  return {value:await read(new URL(file,import.meta.url),liveBase?8000:15000),saved:!!liveBase};
+}
+
 // Only unmatched items use the offline calculator export. Never infer a match by title.
 let calculated;
-export async function loadCalculated(serial) {
+export async function loadCalculated(serial,liveBase) {
   if (!calculated) {
-    calculated=fetch('./calculated-cards.json?v=guest-builds-1',{credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)})
-      .then(async response=>{
-        if (!response.ok) throw Error();
-        const data=await response.json();
-        if (data.version!==1 || !data.cards || typeof data.cards!=='object') throw Error();
-        return data.cards;
-      }).catch(()=>{calculated=null;return null;});
+    calculated=readData('calculated-cards.json',liveBase,data=>{
+      if (data.version!==1 || !data.cards || typeof data.cards!=='object' || Array.isArray(data.cards)) throw Error();
+      return data.cards;
+    }).then(result=>result.value).catch(()=>null);
   }
   return (await calculated)?.[serial];
 }
 
-export async function loadCatalog(validCode,signal) {
-  if (catalog) return catalog;
-  const response=await fetch('./catalog.json?v=guest-builds-1',{credentials:'omit',redirect:'error',cache:'no-cache',signal});
-  if (!response.ok) throw Error();
-  const data=await response.json();
+export async function loadCatalog(validCode,signal,liveBase) {
+  if (catalog && Date.now()<nextCheck) return catalog;
+  const {value,saved}=await readData('catalog.json',liveBase,data=>indexCatalog(data,validCode),signal,catalog);
+  signal?.throwIfAborted();
+  // Only refresh between visits to the picker. Keep the current page and selection stable while open.
+  if (value!==catalog) calculated=null;
+  catalog={...value,saved};
+  nextCheck=Date.now()+(saved?60000:300000);
+  return catalog;
+}
+
+function indexCatalog(data,validCode) {
   if (data.version!==1 || !Array.isArray(data.items)) throw Error();
   const lookup=new Map(), sources=new Set();
   for (const item of data.items) {
@@ -154,9 +186,8 @@ export async function loadCatalog(validCode,signal) {
   }
   if (!lookup.size) throw Error();
   const items=[...lookup.values()];
-  catalog={lookup,items,sources:[...sources].sort(collator.compare),options:catalogOptions(items),
+  return {lookup,items,sources:[...sources].sort(collator.compare),options:catalogOptions(items),
     enriched:data.items.some(item=>item?.listing || item?.classification)};
-  return catalog;
 }
 
 const root='https://save-editor.be/GZO/Borderlands4/codes/cards-26007962-r1/';
@@ -186,7 +217,7 @@ export function defaultView(item,options=viewOptions(item)) {
   return options.game ? 'game' : Object.keys(options)[0];
 }
 
-export function browse({codes,validCode,serialLimit,inspectCodes,apply,element}) {
+export function browse({codes,validCode,serialLimit,inspectCodes,apply,element,liveBase}) {
   const dialog=document.getElementById('lootCatalog');
   const search=byId('Search'), source=byId('Source'), sort=byId('Sort'), rows=byId('Rows');
   const mode=byId('Mode'), clear=byId('Clear'), confirm=byId('Apply'), warning=byId('Alert');
@@ -374,7 +405,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
       frame.loadCard=async()=>{
         if(!visible())return;
         if(choice==='calc'){
-          const result=await loadCalculated(item.serial);
+          const result=await loadCalculated(item.serial,liveBase);
           if(!visible())return;
           if(!clean(result?.title)||!Array.isArray(result?.sections)){
             if(options.reference)select('reference');else fail();
@@ -516,6 +547,7 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
   panel.hidden=true;
   rows.hidden=false;
   byId('Summary').textContent='Loading items…';
+  byId('Saved').hidden=true;
   byId('Tools').hidden=byId('Pager').hidden=size.hidden=clear.hidden=mode.hidden=confirm.hidden=true;
   byId('Usage').textContent='';
   alert('');
@@ -545,9 +577,10 @@ export function browse({codes,validCode,serialLimit,inspectCodes,apply,element})
   const request=new AbortController();
   controller.signal.addEventListener('abort',()=>request.abort(),{once:true});
   const timer=setTimeout(()=>request.abort(),20000);
-  loadCatalog(validCode,request.signal).then(result=>{
+  loadCatalog(validCode,request.signal,liveBase).then(result=>{
     if (!dialog.open || controller.signal.aborted) return;
     data=result;
+    byId('Saved').hidden=!data.saved;
     for (const name of data.sources) source.add(new Option(name,name));
     clear.hidden=mode.hidden=confirm.hidden=false;
     setupFilters();

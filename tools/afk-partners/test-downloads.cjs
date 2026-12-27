@@ -15,13 +15,29 @@ async function check(browser,dir,kind){
   const page=await browser.newPage({viewport:{width:1440,height:945},serviceWorkers:'block'});
   page.setDefaultTimeout(8000);
   const errors=[],posts=[];
-  const row={lobbyId:'b'.repeat(32),hostName:'Test',expiresAt:Date.now()+150000,
+  const guest='TestGuest';
+  const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog.json'),'utf8'));
+  const items=catalog.items.filter(item=>item.listing==='Legit' && item.gzoCard?.gameHash).slice(0,300);
+  let revision='A',reads=0,localReads=0;
+  const row={lobbyId:'b'.repeat(32),hostName:'Test',expiresAt:Date.now()+600000,
     offers:[{id:'level',value:70},{id:'loot',value:300}],limits:{level:70,loot:300,serials:300}};
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const req=route.request(),u=new URL(req.url());
     const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type'};
+    if([req.url(),req.postData(),JSON.stringify(req.headers())].some(v=>v?.includes(guest)))
+      errors.push('Raw guest name transmitted');
     if(req.method()==='OPTIONS')return route.fulfill({headers,status:204});
+    if(u.origin==='https://www.funkyoushift.com' && req.method()==='GET'){
+      if(u.pathname==='/afk-lobbies/catalog.json'){
+        reads++;
+        if(revision==='offline')return route.fulfill({headers,status:503});
+        if(revision==='invalid')return route.fulfill({headers,json:{version:1,items:[{}]}});
+        return route.fulfill({headers,json:{version:1,items:items.map(item=>({...item,name:revision+' · '+item.name}))}});
+      }
+      if(u.pathname==='/afk-lobbies/calculated-cards.json')
+        return route.fulfill({headers,path:path.join(root,'calculated-cards.json')});
+    }
     if(u.pathname==='/afk/lobbies')return route.fulfill({headers,json:{ok:true,lobbies:[row]}});
     if(u.pathname==='/afk/partners/requests' && req.method()==='POST'){
       posts.push(req.postDataJSON());
@@ -30,6 +46,7 @@ async function check(browser,dir,kind){
     if(req.resourceType()==='image')return route.fulfill({contentType:'image/svg+xml',
       body:'<svg xmlns="http://www.w3.org/2000/svg" width="500" height="800"/>'});
     if(req.url().startsWith(url) && req.method()==='GET'){
+      if(u.pathname==='/partner/catalog.json')localReads++;
       const file=path.join(root,u.pathname.slice('/partner/'.length)||'index.html');
       if(fs.existsSync(file))return route.fulfill({path:file});
     }
@@ -44,9 +61,14 @@ async function check(browser,dir,kind){
   }
   await open();
   const browse=page.locator('#browseLoot');
+  await page.locator(controller?'#guestName':'#guest').fill(guest);
+  assert.equal(reads,0,'defer the catalog until the picker opens');
   await browse.click();
   const cards=page.locator('#catalogRows .lootRow'),first=cards.first(),size=page.locator('#catalogSize');
   await first.locator('img').first().waitFor();
+  const title=first.locator('.itemTitle');
+  assert.match(await title.textContent(),/^A · /,'live catalog wins over bundled copy');
+  assert.ok(await page.locator('#catalogSaved').isHidden());
   assert.equal(await size.inputValue(),'100');
   assert.equal(await cards.count(),100);
   for(const [width,columns] of [[1440,6],[768,3],[320,2],[390,2]]){
@@ -76,12 +98,19 @@ async function check(browser,dir,kind){
     assert.equal(await first.locator('.itemPick').textContent(),'Remove');
   }
   await page.locator('#catalogApply').click();
+  revision='B';
   await browse.click();
+  assert.match(await title.textContent(),/^A · /,'reuse fresh data');
+  assert.equal(reads,1);
+  await page.locator('#catalogCancel').click();
+  // Advance the catalog freshness clock without running background refresh timers.
+  await page.evaluate(()=>{const now=Date.now; Date.now=()=>now()+301000;});
+  await browse.click();
+  assert.match(await title.textContent(),/^B · /,'refresh on next open in the same tab');
+  assert.deepEqual([reads,localReads],[2,0]);
   await first.locator('.itemPick').click();
   await page.locator('#catalogCancel').click();
   await level.fill('65');
-  const guest='TestGuest';
-  await page.locator(controller?'#guestName':'#guest').fill(guest);
   assert.equal(posts.length,0);
   await page.getByRole('button',{name:/send/i}).click();
   await page.locator('#result').filter({hasText:/join/i}).waitFor();
@@ -91,6 +120,14 @@ async function check(browser,dir,kind){
   await open();
   assert.ok(await browse.isHidden() || await browse.isDisabled(),'host disallows serials');
   row.limits={serials:1,loot:10};
+  revision='offline';
+  await open();
+  await browse.click();
+  const fallback=await first.locator('code').textContent();
+  assert.ok(catalog.items.some(item=>item.serial===fallback));
+  assert.deepEqual([reads,localReads],[3,1],'bundled copy after HTTP failure');
+  assert.ok(await page.locator('#catalogSaved').isVisible());
+  revision='invalid';
   await open();
   if(controller){
     await page.locator('#pref-loot').fill('0');
@@ -98,6 +135,8 @@ async function check(browser,dir,kind){
     await page.locator('#pref-loot').fill('');
   }
   await browse.click();
+  assert.equal(await first.locator('code').textContent(),fallback);
+  assert.deepEqual([reads,localReads],[4,2],'bundled copy after invalid JSON data');
   await first.locator('.itemPick').click();
   await cards.nth(1).locator('.itemPick').click();
   assert.ok(await page.locator('#catalogAlert').isVisible(),'host cap');
@@ -106,10 +145,26 @@ async function check(browser,dir,kind){
   await page.locator(controller?'#guestName':'#guest').fill(guest);
   await page.getByRole('button',{name:/send/i}).click();
   await page.locator('#result').filter({hasText:/join/i}).waitFor();
-  assert.deepEqual(posts[1],{lobbyId:row.lobbyId,nameHash,preferences:{loot:1,serials:[serials[0]]}});
+  assert.deepEqual(posts[1],{lobbyId:row.lobbyId,nameHash,preferences:{loot:1,serials:[fallback]}});
+  revision='C';
+  await open();
+  await browse.click();
+  assert.match(await title.textContent(),/^C · /);
+  await page.locator('#catalogCancel').click();
+  revision='offline';
+  await page.evaluate(()=>{const now=Date.now; Date.now=()=>now()+301000;});
+  await browse.click();
+  assert.match(await title.textContent(),/^C · /,'keep the last good live data during an outage');
+  assert.ok(await page.locator('#catalogSaved').isVisible());
+  await page.locator('#catalogCancel').click();
+  revision='D';
+  await page.evaluate(()=>{const now=Date.now; Date.now=()=>now()+61000;});
+  await browse.click();
+  assert.match(await title.textContent(),/^D · /,'retry on reopen after one minute');
+  assert.ok(await page.locator('#catalogSaved').isHidden());
   assert.deepEqual(errors,[]);
   await page.close();
-  console.log(kind+' ZIP passed compact layout, pagination, selection, submission and host limits.');
+  console.log(kind+' ZIP passed live refresh, fallback, compact layout, pagination, selection, submission and host limits.');
 }
 
 (async()=>{

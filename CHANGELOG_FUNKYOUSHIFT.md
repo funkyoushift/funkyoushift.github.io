@@ -1,3 +1,11 @@
+## 2026-12-26 — Direct AFK API guide and automatic catalog updates
+
+The [public API guide](https://www.funkyoushift.com/afk-lobbies/#api) now starts with the lobby feed, item catalog and guest request URLs. English and German instructions cover all 13 preferences, host limits, build selection, request size, hashing, expiry, errors and throttling. A copyable browser example works without either optional download. The Discord.js and SDK examples remain available.
+
+Previously the controller and SDK example only read bundled snapshots. The shared picker now reads live catalog data and calculated previews on demand. On the next open after five minutes it checks for updates. If a read fails, the picker labels the last good catalog or bundled backup and checks again on reopening after one minute. Existing installations need one update to the public/ folder. Future data changes need no ZIP rebuild. Site validation checks the backup formats and still compares scripts, styles and markup.
+
+Chrome verified all copy controls in both languages, mobile layout, live cross-origin reads from both extracted ZIPs, refresh and fallback. The example and submission tests used isolated requests. Run `node --test tools/afk-partners/test-api-example.cjs tools/afk-partners/test-sdk.mjs`, `node tools/afk-partners/test-downloads.cjs` and `python validate_site.py` to check the change.
+
 ## 2026-12-26 — Compact loot catalog in both AFK Player ZIPs
 
 The controller previously offered host previews and manual codes, and the SDK example only offered levels. Both [API downloads](https://www.funkyoushift.com/afk-lobbies/#afk-player) now include the website’s compact item picker for hosts that accept codes. The picker supports 25, 50, 100 or 200 items per page and defaults to 100. Existing installations can back up their edits and update the full public/ folder. The bundled catalog is a snapshot. Live listings and submissions use the same API.

@@ -12,13 +12,15 @@ Both downloads run on your own website. Customize the layout, colors and wording
 python -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-To upgrade, back up your edits, update the whole `public/` folder and reapply your changes. The original proxy can be retired. Keep private files out of the public directory.
+To upgrade from the snapshot version, back up your edits, update the whole `public/` folder once and reapply your changes. Future item catalog updates arrive automatically. Keep private files out of the public directory.
 
 ## Browse the loot catalog
 
 Choose a host that accepts custom item codes and select **Browse loot catalog**. In the controller, open **Customize visit** first and keep loot enabled. The catalog starts at 100 items per page. Choose 25, 50, 100 or 200 without losing selections. Tap a preview for the full-size card. **Use codes** applies your choices to the form. Only the Send button submits a request.
 
-The compact grid, search, filters and item details are included in both ZIPs. The lobby list is live. The catalog uses the bundled `catalog.json` and `calculated-cards.json` files on your own site. Get a new ZIP to update the catalog. Preview images load from their original providers.
+Both downloads fetch [the live item catalog](https://www.funkyoushift.com/afk-lobbies/catalog.json) when a player opens the picker. Reopening checks for updates after five minutes. The picker keeps its current results while the player is browsing. Missing images can use [calculated previews](https://www.funkyoushift.com/afk-lobbies/calculated-cards.json) on demand. Preview images load from their original providers.
+
+If the live catalog fails, the picker labels the last good copy in the tab or uses your bundled backup. It tries the feed again on the next open after one minute. Keep both JSON files in place. Your site hosts all scripts and controls. Only catalog data refreshes automatically.
 
 To keep the picker in your own interface, retain the two dialogs in `index.html`, the `catalog.css` stylesheet, both JSON files and the three modules `afk-player.js`, `catalog-picker.js` and `loot-catalog.js` together. Call `openLootCatalog({codes, limits: row.limits, apply})` from `catalog-picker.js` on a button click. Pass an array of existing codes and an `apply(items)` callback to save the confirmed array. Pass the optional `quantity` when the player sets a loot quantity.
 
@@ -45,7 +47,7 @@ async function setLevel(row, shiftName, level) {
 * For a selectable build, call `await api.builds(row.lobbyId)` on demand. Choose from `builds[hunter]` and pass the exact `hunter` and `buildId` to `submit`. Supply preferences, a build, or both. For host loot use `await api.lootPreview(row.lootPreview.previewId, 0)` when advertised. Pages start at zero. Use `api.lootCardUrl(previewId, card.serialHash, card.contentHash)` for an existing generated card.
 * When the host accepts item codes, use `await api.communityBuilds('Vex')` to list published gear for a hunter. Pass the selected result to `await api.communityCodes(build)` to verify the current folder and obtain its ordered codes for `preferences.serials`. Check host limits before adding the gear.
 * The SDK hashes the trimmed, case-sensitive SHiFT name in the browser for this lobby. Do not log the name or add analytics to the input. The hash matches a request to a guest and cannot verify their identity. The latest selection can be claimed once for five minutes. A receipt confirms acceptance. The player still needs to join in game before `expiresAt` (Unix milliseconds).
-* If you use a Content Security Policy, allow your own origin and `https://msbt-community-library.screename53.workers.dev` in connect-src and img-src. For catalog images, also allow `https://save-editor.be`, `https://godroll.the-tacklebox.fish` and `https://cdn.prod.website-files.com` in img-src.
+* If you use a Content Security Policy, allow your own origin and `https://msbt-community-library.screename53.workers.dev` in connect-src and img-src. Allow `https://www.funkyoushift.com` in connect-src for automatic catalog updates. For catalog images, also allow `https://save-editor.be`, `https://godroll.the-tacklebox.fish` and `https://cdn.prod.website-files.com` in img-src.
 
 ## Direct guest API
 

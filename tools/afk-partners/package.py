@@ -1,11 +1,20 @@
 """Build both public ZIPs deterministically from an explicit list of source files."""
 from argparse import ArgumentParser
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1] / 'afk-lobbies'
 DEST = SITE / 'downloads'
+BACKUPS = {'catalog.json': ('items', list), 'calculated-cards.json': ('cards', dict)}
+
+
+def validate_data(name, content):
+    data = json.loads(content)
+    field, kind = BACKUPS[name]
+    if data.get('version') != 1 or not isinstance(data.get(field), kind) or not data[field]:
+        raise ValueError(f'Invalid AFK catalog format in {name}')
 
 
 def shared_block(page, start, end):
@@ -20,7 +29,9 @@ def catalog():
     css = shared_block(page, '/* Begin shared AFK catalog */', '/* End shared AFK catalog */')
     dialogs = shared_block(page, '<!-- Begin shared AFK catalog -->', '<!-- End shared AFK catalog -->')
     files = {name: (SITE / name).read_text(encoding='utf8')
-             for name in ('loot-catalog.js', 'catalog.json', 'calculated-cards.json')}
+             for name in ('loot-catalog.js', *BACKUPS)}
+    for name in BACKUPS:
+        validate_data(name, files[name])
     files['catalog.css'] = (HERE / 'catalog-base.css').read_text(encoding='utf8') + '\n' + css
     files['catalog-picker.js'] = (HERE / 'catalog-picker.js').read_text(encoding='utf8')
     return dialogs, files
@@ -40,10 +51,14 @@ def package(kind, frontend, dialogs, shared, check):
     files.update({'public/' + name: content for name, content in shared.items()})
     path = DEST / f'afk-player-{kind}.zip'
     if check:
-        # Compare extracted contents so different zlib versions give identical results.
+        # A live data refresh doesn't require a ZIP rebuild. Check the offline
+        # snapshots for compatibility and all other files for exact parity.
         with ZipFile(path) as archive:
+            for name in BACKUPS:
+                validate_data(name, archive.read('public/' + name))
             if sorted(archive.namelist()) != sorted(files) or any(
-                    archive.read(name) != content.encode('utf8') for name, content in files.items()):
+                    archive.read(name) != content.encode('utf8') for name, content in files.items()
+                    if name.removeprefix('public/') not in BACKUPS):
                 raise SystemExit(f'{path.name} is out of date. Run python tools/afk-partners/package.py')
         return
     with ZipFile(path, 'w') as archive:

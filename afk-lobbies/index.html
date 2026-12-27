@@ -127,6 +127,7 @@ dialog .note{font-size:13px;color:var(--soft)}
 .lootRefs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:5px}
 #catalogUsage{color:var(--aqua);font-size:14px;font-weight:bold}
 #catalogAlert{color:#ffc18b;font-size:14px}
+#catalogSaved{color:#ffc18b;font-size:13px}
 #catalogRows>p{grid-column:1/-1;padding:20px;text-align:center}
 #catalogSize{width:auto;min-height:36px;margin:0;padding:5px 8px;font-size:14px}
 #catalogPager{justify-content:center;color:var(--soft);font-size:14px}
@@ -327,9 +328,26 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 #api{scroll-margin-top:16px;margin-top:24px;padding:clamp(16px,3vw,26px);border:1px solid #365662;border-radius:16px;background:linear-gradient(115deg,#132b32,#131d27 70%)}
 #api h2{margin:3px 0 6px;font-size:clamp(22px,3.3vw,30px);letter-spacing:-.025em}
 #api p{font-size:15px;color:var(--soft)}
-#api .api-endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;margin:16px 0;background:#09151f;border:1px solid var(--line);border-radius:10px}
-#api .api-endpoint b{font:bold 14px monospace;color:var(--aqua)}
-#apiEndpoint{flex:1 1 280px;font:14px/1.6 monospace;color:var(--ink);overflow-wrap:anywhere}
+#api .routes{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#09151f}
+#api .api-endpoint{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:3px 14px;padding:13px 15px}
+#api .api-endpoint+.api-endpoint{border-top:1px solid var(--line)}
+#api .api-endpoint b{font:bold 13px monospace;color:var(--aqua);background:#123733;text-align:center;padding:5px;border-radius:5px;grid-row:1/3}
+#api .api-endpoint b.post{color:var(--orange);background:#37291e}
+#api .route-title{font-size:15px}
+#api .route-url{grid-column:2;grid-row:2;font:14px/1.5 monospace;color:var(--soft);word-break:break-all;user-select:all}
+#api .api-endpoint button{grid-column:3;grid-row:1/3}
+#api .api-endpoint [role=status]{grid-column:2/-1;text-align:right}
+#api .api-endpoint a:hover{color:var(--aqua)}
+#api :is(p,dd,summary,th,td,.route-title){overflow-wrap:anywhere}
+#api :is(p,dd) code{color:var(--ink)}
+#api table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;text-align:left}
+#api :is(th,td){padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#api th{color:var(--aqua);background:#0b1822}
+#api td:first-child{color:var(--orange);font-family:monospace}
+#api td:nth-child(2){color:var(--soft)}
+#api .setup li{padding:0;margin:0;display:list-item;background:none;font-size:15px}
+#api .setup strong{color:var(--ink)}
+#api #afk-player,#api #afk-downloads{scroll-margin-top:18px}
 #api button{min-height:42px;font-size:14px;color:var(--aqua)}
 #api details{border-top:1px solid var(--line)}
 #api summary{padding:13px 0;cursor:pointer;font-weight:700;color:var(--aqua)}
@@ -350,15 +368,24 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 #api h3{font-size:20px;margin:24px 0 5px}
 #api h4{font-size:18px;margin:0}
 #api .kits p{margin:0 0 8px}
-#api .setup{margin:0;padding:0 0 0 1.4rem;overflow-wrap:anywhere}
+#api .setup{display:block;list-style:decimal;margin:12px 0;padding:0 0 0 1.4rem;overflow-wrap:anywhere}
 #api .setup li::marker{font-weight:700;color:var(--aqua)}
 #api .setup p{margin:3px 0 12px}
 #api .setup pre,#api #sdkExample{margin:6px 0 14px}
 #api dt{overflow-wrap:anywhere}
-@media(max-width:560px){
+@media(max-width:640px){
   #api dl{grid-template-columns:1fr;gap:4px}
   #api dd{margin-bottom:8px}
-  #apiEndpoint{flex-basis:100%}
+  #api .api-endpoint{grid-template-columns:46px 1fr auto;padding:11px;gap:6px 9px}
+  #api .api-endpoint b,#api .api-endpoint button{grid-row:1}
+  #api .route-url{grid-column:1/-1;font-size:13px}
+  #api .api-endpoint button{font-size:13px;padding:5px 8px}
+  #api .api-endpoint [role=status]{grid-column:1/-1}
+  #api .route-title{font-size:14px}
+  #api table{font-size:13px}
+  #api :is(th,td){padding:8px 4px}
+  #api td:first-child{width:33%}
+  #api td:last-child{width:33%}
 }
 .activity{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(105deg,#132d34,#112130 65%)}
 .activity dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 500px;margin:0}
@@ -466,13 +493,150 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 <section id="api" aria-labelledby="apiTitle">
   <small>For developers</small>
   <h2 id="apiTitle">Public lobby API</h2>
-  <p>List live BL4 AFK lobbies in your Discord bot or website with this JSON feed. Use AFK Player below to let guests customize a visit. Both are open to everyone.</p>
-  <div class="api-endpoint">
-    <b>GET</b>
-    <a id="apiEndpoint" href="https://msbt-community-library.screename53.workers.dev/afk/lobbies" target="_blank" rel="noopener noreferrer">https://msbt-community-library.screename53.workers.dev/afk/lobbies</a>
-    <button type="button" data-copy="apiEndpoint">Copy URL</button>
-    <span role="status"></span>
+  <p>Build your own BL4 lobby list, Discord bot or visit form. Use these public endpoints for free. No download, API key, approval, iframe or backlink is required.</p>
+  <div class="routes">
+    <div class="api-endpoint">
+      <b>GET</b>
+      <strong class="route-title">Live lobbies and host limits</strong>
+      <a class="route-url" id="apiEndpoint" href="https://msbt-community-library.screename53.workers.dev/afk/lobbies" target="_blank" rel="noopener noreferrer">https://msbt-community-library.screename53.workers.dev/afk/lobbies</a>
+      <button type="button" data-copy="apiEndpoint">Copy URL</button>
+      <span role="status"></span>
+    </div>
+    <div class="api-endpoint">
+      <b>GET</b>
+      <strong class="route-title">Live item catalog</strong>
+      <a class="route-url" id="catalogEndpoint" href="https://www.funkyoushift.com/afk-lobbies/catalog.json" target="_blank" rel="noopener noreferrer">https://www.funkyoushift.com/afk-lobbies/catalog.json</a>
+      <button type="button" data-copy="catalogEndpoint">Copy URL</button>
+      <span role="status"></span>
+    </div>
+    <div class="api-endpoint">
+      <b class="post">POST</b>
+      <strong class="route-title">Guest request</strong>
+      <code class="route-url" id="guestEndpoint">https://msbt-community-library.screename53.workers.dev/afk/partners/requests</code>
+      <button type="button" data-copy="guestEndpoint">Copy URL</button>
+      <span role="status"></span>
+    </div>
   </div>
+  <h3 id="afk-player">Connect your website</h3>
+  <ol class="setup">
+    <li><strong>Choose an open lobby</strong>
+      <p>Read lobbies from the first endpoint. Hide expired entries and show the host’s SHiFT name. Offer customization only for a current lobbyId with limits or selectable builds.</p>
+    </li>
+    <li><strong>Build the controls from limits</strong>
+      <p>Use offers for defaults and limits for allowed choices. If limits.level is 40, the level picker allows 0 through 40. If level is missing, hide it. Load items only when limits.serials allows custom codes.</p>
+    </li>
+    <li><strong>Send once after the player confirms</strong>
+      <p>Hash the exact SHiFT name in the browser. Send the lobby ID, hash and choices as JSON. Show the response deadline and remind the player to join that host in game.</p>
+    </li>
+  </ol>
+  <details id="afk-ranges">
+    <summary>Host settings and allowed ranges</summary>
+    <p>These are API ceilings. Use the lower limit advertised by each host. Omit a field to keep its default. Use whole numbers. Zero skips a boost or loot. Item level starts at 1.</p>
+    <table>
+      <thead><tr><th scope="col">Preference</th><th scope="col">Setting</th><th scope="col">Allowed values</th></tr></thead>
+      <tbody>
+        <tr><td>level</td><td>Character level</td><td>0–70</td></tr>
+        <tr><td>spec</td><td>Specialization</td><td>0–701</td></tr>
+        <tr><td>mayhem</td><td>Mayhem rank</td><td>0–20</td></tr>
+        <tr><td>uvhm</td><td>UVHM tier</td><td>0–7</td></tr>
+        <tr><td>vault_levels</td><td>Vault Card level</td><td>0–9,999</td></tr>
+        <tr><td>cash</td><td>Cash</td><td>0–2,147,483,647</td></tr>
+        <tr><td>eridium</td><td>Eridium</td><td>0–2,147,483,647</td></tr>
+        <tr><td>keys</td><td>Keys per card</td><td>0–2,147,483,647</td></tr>
+        <tr><td>loot</td><td>Loot quantity</td><td>0–10,000</td></tr>
+        <tr><td>item_level</td><td>Item level</td><td>1–70</td></tr>
+        <tr><td>sdu</td><td>Max SDUs</td><td>true / false</td></tr>
+        <tr><td>cosmetics</td><td>Cosmetics and skins</td><td>true / false</td></tr>
+        <tr><td>serials</td><td>Item codes</td><td>Code count set by host</td></tr>
+      </tbody>
+    </table>
+    <p>Show the sdu and cosmetics toggles only when the corresponding limit is true. Send true or false as a JSON boolean.</p>
+  </details>
+  <details id="afk-items">
+    <summary>Custom items and card images</summary>
+    <p>Read the items array in the version 1 catalog on demand. Display name, type, listing and level as plain text. Use card.url for a preview when present. The catalog includes both Legit and Modded listings.</p>
+    <p>Send the selected serial values in preferences.serials as a nonempty array of complete @U codes. Preserve case, order and duplicates. Honor limits.serials, which is a count or "unlimited".</p>
+    <p>Each code allows up to limits.serial_chars characters, or 1,024 if missing. Never send serial_chars. The compact JSON array is limited to 131,072 bytes, even for unlimited hosts. The entire request may use up to 135,168 bytes.</p>
+    <p>An explicit loot quantity caps the number of codes. Omit loot to use a bulk allowance above 60 codes or "unlimited" beyond the host’s normal loot quantity. With loot set to 0, omit serials, item_level and any build.</p>
+  </details>
+  <details id="afk-requests">
+    <summary>Request format, builds and rate limits</summary>
+    <p>POST JSON with Content-Type application/json. Omit cookies, authorization headers and query parameters. Include lobbyId and nameHash, plus a nonempty preferences object, a hunter and buildId pair, or both.</p>
+    <dl>
+      <dt>lobbyId</dt><dd>Copy the ID from the selected lobby. Never use a host name or preview ID here.</dd>
+      <dt>nameHash</dt><dd>Use lowercase SHA-256 hex of the UTF-8 bytes of lobbyId, one newline and the trimmed SHiFT name. Preserve capitalization. Never send the plain name.</dd>
+      <dt>hunter · buildId</dt><dd>For a selectable build, call GET /afk/builds?lobby={lobbyId} on the lobby API host. Choose a returned hunter key and its option’s id. Send both fields at the top level. Fixed builds stay with the host.</dd>
+      <dt>lootPreview</dt><dd>When offered, call GET /afk/loot-preview?lobby={previewId}&page=0 on the same host. Use lootPreview.previewId. This lists the host’s own loot pool.</dd>
+    </dl>
+    <p>A response with ok set to true confirms acceptance. The latest request can be claimed once within five minutes. Use expiresAt in Unix milliseconds. The player still needs to join.</p>
+    <p>Limit submissions to six attempts per minute per site and per IP, including rejected attempts. On 429, wait at least one minute. Never retry a submission automatically.</p>
+    <p>For 400, check the host’s current limits and request fields. For 404, refresh the lobby list. For 413, reduce the request size. For 415, send JSON.</p>
+  </details>
+  <details id="afk-web-example">
+    <summary>Browser example without an SDK</summary>
+    <p>Use this on HTTPS or localhost. Call listHosts() to populate your host picker. Call listItems() when someone opens your catalog. Pass the chosen row, name and choices to sendVisit() only on confirmation.</p>
+    <div class="copy-row">
+      <button type="button" data-copy="webExample">Copy example</button>
+      <span role="status"></span>
+    </div>
+    <pre tabindex="0"><code id="webExample">const apiRoot = 'https://msbt-community-library.screename53.workers.dev/afk/';
+const catalogURL = 'https://www.funkyoushift.com/afk-lobbies/catalog.json';
+
+async function readJSON(url) {
+  const res = await fetch(url, {credentials: 'omit', cache: 'no-cache'});
+  if (!res.ok) throw Error('Read failed (' + res.status + ')');
+  return res.json();
+}
+
+async function listHosts() {
+  const data = await readJSON(apiRoot + 'lobbies');
+  if (!data.ok || !Array.isArray(data.lobbies)) throw Error('Invalid lobby list');
+  return data.lobbies.filter(row =&gt; row.expiresAt &gt; Date.now());
+}
+
+async function listItems() {
+  const data = await readJSON(catalogURL);
+  if (data.version !== 1 || !Array.isArray(data.items)) throw Error('Invalid catalog');
+  return data.items;
+}
+
+// Call only from the player's Send button. Pass a number, an item, or both.
+async function sendVisit(row, shiftName, {level, item} = {}) {
+  const {lobbyId, limits = {}} = row;
+  if (!lobbyId || !(row.expiresAt &gt; Date.now())) throw Error('Refresh the lobby list');
+  const name = shiftName.trim();
+  if (!name) throw Error('Enter your exact SHiFT name');
+  const preferences = {};
+  if (level !== undefined) {
+    if (!limits.level || !Number.isInteger(level) || level &lt; 0 || level &gt; limits.level)
+      throw Error('Check the host’s level limit');
+    preferences.level = level;
+  }
+  if (item) {
+    if (!limits.serials || typeof item.serial !== 'string' ||
+        !item.serial.startsWith('@U') || item.serial.length &gt; (limits.serial_chars ?? 1024))
+      throw Error('Choose an item this host accepts');
+    preferences.serials = [item.serial];
+    if (limits.loot) preferences.loot = 1;
+  }
+  if (!Object.keys(preferences).length) throw Error('Choose a level or item');
+  const bytes = new TextEncoder().encode(lobbyId + '\n' + name);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const nameHash = Array.from(new Uint8Array(digest),
+    byte =&gt; byte.toString(16).padStart(2, '0')).join('');
+  const res = await fetch(apiRoot + 'partners/requests', {
+    method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({lobbyId, nameHash, preferences})
+  });
+  const receipt = await res.json().catch(() =&gt; null);
+  if (!res.ok || !receipt?.ok) throw Error(receipt?.message || 'Request failed (' + res.status + ')');
+  return receipt.expiresAt;
+}
+
+// Example inside your Send handler, for a host that allows both choices
+// const deadline = await sendVisit(selectedHost, shiftName, {level: 20, item: selectedItem});</code></pre>
+  </details>
   <details>
     <summary>Response fields and refresh timing</summary>
     <p>A successful response includes <code>ok: true</code> and the array <code>lobbies</code>. An empty array means no public lobbies are listed.</p>
@@ -480,72 +644,10 @@ body.winter.snowfall-enabled .winter-snow{display:block}
       <dt>hostName</dt><dd>The host’s SHiFT name. Display it as plain text and disable Discord mentions.</dd>
       <dt>offers</dt><dd>Default boosts and loot targets. An empty list can still allow custom requests.</dd>
       <dt>lootType</dt><dd>Host-reported loot type, when available. Treat missing or unknown labels as unverified.</dd>
-      <dt>builds · limits</dt><dd>Optional builds and guest settings. Use the AFK Player SDK to customize visits on your own site.</dd>
+      <dt>builds · limits</dt><dd>Read each host’s permissions before showing settings or builds.</dd>
       <dt>expiresAt</dt><dd>Expiry time in Unix milliseconds. Hide expired rows before displaying the list.</dd>
     </dl>
     <p>Wait at least 45 seconds between automatic checks, or 90 seconds when the list is empty. Share one read across channels. Back off on HTTP 429 and show an unavailable message if a read fails.</p>
-  </details>
-  <h3 id="afk-player">AFK Player for your website</h3>
-  <p>Both downloads run on your own website. No approval, API key, backend, iframe or backlink is required.</p>
-  <p>When a host accepts custom items, both downloads include the compact loot catalog. Browse 100 items per page by default, switch to 25, 50 or 200, and tap a card to enlarge it.</p>
-  <div class="kits">
-    <article>
-      <h4>Self-hosted controller</h4>
-      <p>Use the complete lobby list, loot preview and visit form. Edit the HTML, CSS and JavaScript to match your site.</p>
-      <a href="./downloads/afk-player-controller.zip?v=compact-catalog-1" download>Download controller ZIP</a>
-    </article>
-    <article>
-      <h4>JavaScript SDK</h4>
-      <p>Build your own controls with a browser module. The example lets players choose a level, select items or do both.</p>
-      <a href="./downloads/afk-player-sdk.zip?v=compact-catalog-1" download>Download SDK ZIP</a>
-    </article>
-  </div>
-  <details id="afk-setup">
-    <summary>Set up the controller or SDK</summary>
-    <ol class="setup">
-      <li><strong>Publish the files</strong>
-        <p>Extract either ZIP and upload the contents of public/ to a folder on your HTTPS site. Keep the files together. Open index.html to browse lobbies and send guest requests.</p>
-      </li>
-      <li><strong>Customize your interface</strong>
-        <p>Edit index.html, controller.css and controller.js for the full controller. For your own interface, import afk-player.js and use example.js as a starting point.</p>
-      </li>
-      <li><strong>Test locally (optional)</strong>
-        <p>With Python installed, run this command in the extracted folder and open http://127.0.0.1:8000/. The example uses live lobbies. Only send a request if you intend to join.</p>
-        <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory public</code></pre>
-      </li>
-    </ol>
-    <p>Already hosting a copy? Back up your edits and update the entire public/ folder. Both ZIPs include a local copy of the catalog. Download a fresh ZIP for catalog updates.</p>
-  </details>
-  <details id="afk-sdk">
-    <summary>SDK calls and guest settings</summary>
-    <p>Import the module from your own site. Use the selected host’s limits and only submit after a player confirms.</p>
-    <div class="copy-row">
-      <button type="button" data-copy="sdkExample">Copy SDK code</button>
-      <span role="status"></span>
-    </div>
-    <pre tabindex="0"><code id="sdkExample">import {createAfkClient} from './afk-player.js';
-const api = createAfkClient();
-const {lobbies} = await api.lobbies();
-const open = lobbies.filter(row =&gt; row.expiresAt &gt; Date.now());
-
-async function requestLevel(row, shiftName, level) {
-  if (!row.lobbyId || row.expiresAt &lt;= Date.now() ||
-      !row.limits?.level || !Number.isInteger(level) ||
-      level &lt; 0 || level &gt; row.limits.level) {
-    throw Error('Choose an available host and level.');
-  }
-  return api.submit({lobbyId:row.lobbyId, shiftName,
-    preferences:{level}});
-}</code></pre>
-    <dl>
-      <dt>api.builds(lobbyId)</dt><dd>Load selectable builds for the chosen host. Pass hunter and buildId together when submitting a build.</dd>
-      <dt>api.communityBuilds(hunter)</dt><dd>Choose community gear when the host accepts item codes. Use api.communityCodes(build) to verify and load the selected set.</dd>
-      <dt>api.lootPreview(previewId, page)</dt><dd>Read the host’s loot preview on demand. Use lootPreview.previewId and start at page zero.</dd>
-      <dt>api.submit(selection)</dt><dd>Omit settings for host defaults. Zero skips a boost. The SDK hashes the SHiFT name in the browser and sends the choices directly to the guest API.</dd>
-    </dl>
-    <p>Each site and each IP address can submit up to six attempts per minute. Respect the host’s limits. Each accepted request is valid once for five minutes. Players still join in game.</p>
-    <pre tabindex="0"><code>POST https://msbt-community-library.screename53.workers.dev/afk/partners/requests
-Content-Type: application/json</code></pre>
   </details>
   <details>
     <summary>Add !lobbies to a Discord.js bot</summary>
@@ -603,6 +705,65 @@ client.on('messageCreate', async msg =&gt; {
     allowedMentions: { parse: [] }
   }).catch(() =&gt; console.warn('Could not send the lobby list.'));
 });</code></pre>
+  </details>
+  <h3 id="afk-downloads">Optional downloads</h3>
+  <p>Both starters load the live item catalog when a player opens it. They check again on the next open after five minutes. During an outage, a labeled saved copy keeps the picker usable.</p>
+  <p>When a host accepts custom items, both downloads include the compact loot catalog. Browse 100 items per page by default, switch to 25, 50 or 200, and tap a card to enlarge it.</p>
+  <div class="kits">
+    <article>
+      <h4>Self-hosted controller</h4>
+      <p>Use the complete lobby list, loot preview and visit form. Edit the HTML, CSS and JavaScript to match your site.</p>
+      <a href="./downloads/afk-player-controller.zip?v=live-catalog-1" download>Download controller ZIP</a>
+    </article>
+    <article>
+      <h4>JavaScript SDK</h4>
+      <p>Build your own controls with a browser module. The example lets players choose a level, select items or do both.</p>
+      <a href="./downloads/afk-player-sdk.zip?v=live-catalog-1" download>Download SDK ZIP</a>
+    </article>
+  </div>
+  <details id="afk-setup">
+    <summary>Set up the controller or SDK</summary>
+    <ol class="setup">
+      <li><strong>Publish the files</strong>
+        <p>Extract either ZIP and upload the contents of public/ to a folder on your HTTPS site. Keep the files together. Open index.html to browse lobbies and send guest requests.</p>
+      </li>
+      <li><strong>Customize your interface</strong>
+        <p>Edit index.html, controller.css and controller.js for the full controller. For your own interface, import afk-player.js and use example.js as a starting point.</p>
+      </li>
+      <li><strong>Test locally (optional)</strong>
+        <p>With Python installed, run this command in the extracted folder and open http://127.0.0.1:8000/. The example uses live lobbies. Only send a request if you intend to join.</p>
+        <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory public</code></pre>
+      </li>
+    </ol>
+    <p>Already hosting an older version? Back up your edits and update the entire public/ folder once. Future catalog changes arrive automatically.</p>
+  </details>
+  <details id="afk-sdk">
+    <summary>SDK calls and guest settings</summary>
+    <p>Import the module from your own site. Use the selected host’s limits and only submit after a player confirms.</p>
+    <div class="copy-row">
+      <button type="button" data-copy="sdkExample">Copy SDK code</button>
+      <span role="status"></span>
+    </div>
+    <pre tabindex="0"><code id="sdkExample">import {createAfkClient} from './afk-player.js';
+const api = createAfkClient();
+const {lobbies} = await api.lobbies();
+const open = lobbies.filter(row =&gt; row.expiresAt &gt; Date.now());
+
+async function requestLevel(row, shiftName, level) {
+  if (!row.lobbyId || row.expiresAt &lt;= Date.now() ||
+      !row.limits?.level || !Number.isInteger(level) ||
+      level &lt; 0 || level &gt; row.limits.level) {
+    throw Error('Choose an available host and level.');
+  }
+  return api.submit({lobbyId:row.lobbyId, shiftName,
+    preferences:{level}});
+}</code></pre>
+    <dl>
+      <dt>api.builds(lobbyId)</dt><dd>Load selectable builds for the chosen host. Pass hunter and buildId together when submitting a build.</dd>
+      <dt>api.communityBuilds(hunter)</dt><dd>Choose community gear when the host accepts item codes. Use api.communityCodes(build) to verify and load the selected set.</dd>
+      <dt>api.lootPreview(previewId, page)</dt><dd>Read the host’s loot preview on demand. Use lootPreview.previewId and start at page zero.</dd>
+      <dt>api.submit(selection)</dt><dd>Omit settings for host defaults. Zero skips a boost. The SDK hashes the SHiFT name in the browser and sends the choices directly to the guest API.</dd>
+    </dl>
   </details>
 </section>
 <section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
@@ -722,6 +883,7 @@ client.on('messageCreate', async msg =&gt; {
     <button type="button" id="catalogClear">Clear filters</button>
   </div>
   <div id="catalogFilters" hidden></div>
+  <p id="catalogSaved" role="status" hidden>Live update unavailable. Showing a saved catalog.</p>
   <div id="catalogRows" tabindex="0" role="region" aria-label="Loot items"></div>
   <p id="catalogUsage" role="status"></p>
   <p id="catalogAlert" role="alert" hidden></p>
@@ -766,7 +928,7 @@ client.on('messageCreate', async msg =&gt; {
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=compact-catalog-1" defer></script>
+<script src="./page-preferences.js?v=live-catalog-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -916,7 +1078,7 @@ function card(row) {
     view.onclick=async()=>{
       view.disabled=true;
       try {
-        const {openHostGallery}=await import('./host-loot-gallery.js?v=compact-catalog-1');
+        const {openHostGallery}=await import('./host-loot-gallery.js?v=live-catalog-1');
         openHostGallery(row,element,view);
       } catch {view.textContent='Gallery unavailable · retry';}
       finally {view.disabled=false;}
@@ -1092,7 +1254,7 @@ async function browseLoot(event) {
   button.disabled=true;
   button.textContent='Loading loot catalog…';
   try {
-    const {browse}=await import('./loot-catalog.js?v=compact-catalog-1');
+    const {browse}=await import('./loot-catalog.js?v=live-catalog-1');
     if (!picker.open || field!==fields.get('serials') || field.matches(':disabled') || completed) return;
     browse({codes:checkCodes().codes,validCode,serialLimit:serialChars(),inspectCodes,element,apply(codes) {
       field.value=codes.join('\n');
