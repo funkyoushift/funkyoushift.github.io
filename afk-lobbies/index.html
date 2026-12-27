@@ -819,7 +819,7 @@ async function requestLevel(row, shiftName, level) {
       </div>
       <div id="skillRequest" hidden>
         <label><input id="buildSkills" type="checkbox" disabled aria-describedby="skillHelp"><span id="skillLabel"></span></label>
-        <p class="note" id="skillHelp">Only character skill ranks are affected. You keep your current ranks and need enough unspent points to reach the saved ranks. There is no respec.</p>
+        <p class="note" id="skillHelp">You keep your current ranks. If you have too few unspent points, the host sends the gear and skips skills. For a fresh level 70 setup, respec before joining and leave all 69 character points unspent.</p>
       </div>
       <section id="settings" hidden>
         <h3>Customize this visit</h3>
@@ -1087,7 +1087,7 @@ function card(row) {
   box.append(offers);
   if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
   if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
-  if (hostSkills(row)) box.append(element('p','The host applies saved character ranks when available. You can skip them for your visit.','defaultNote'));
+  if (hostSkills(row)) box.append(element('p','Build skills use unspent points only. Switching builds at level 70? Respec before joining and leave all 69 character points unspent, or skip skills for this visit.','defaultNote'));
   if (ids.has('loot') && /^[a-f0-9]{32}$/.test(row.lootPreview?.previewId || '') &&
       ['all','random'].includes(row.lootPreview?.mode)) {
     const view=element('button','View offered loot','choose');
