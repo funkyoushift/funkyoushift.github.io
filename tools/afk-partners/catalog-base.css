@@ -1,0 +1,31 @@
+/* Shared dialog defaults. The catalog grid and breakpoints follow from the lobby page. */
+body:has(:is(#lootCatalog,#catalogCard)[open]) { overflow:hidden }
+:where(#lootCatalog,#catalogCard), :where(#lootCatalog,#catalogCard) * { box-sizing:border-box }
+:where(#lootCatalog,#catalogCard) [hidden] { display:none!important }
+dialog:where(#lootCatalog,#catalogCard) {
+  --aqua:#66f1d5; --orange:#ffaf57; --ink:#f4f5f6; --soft:#b4bec6; --line:#36444c;
+  color-scheme:dark; color:var(--ink); background:#102132; font:16px/1.5 Arial,Helvetica,sans-serif;
+  max-height:92dvh; border:1px solid #396071; border-radius:14px; padding:clamp(14px,4vw,25px);
+}
+:where(#lootCatalog,#catalogCard)::backdrop { background:#03080ed9 }
+:where(#lootCatalog,#catalogCard) h2 { line-height:1.35; font-size:24px; margin:5px 0 9px; letter-spacing:normal }
+:where(#lootCatalog,#catalogCard) p { margin:0 0 10px; font-size:15px; overflow-wrap:anywhere; max-width:none }
+:where(#lootCatalog,#catalogCard) a { color:var(--aqua) }
+:where(#lootCatalog,#catalogCard) label { display:block; font:bold 14px/1.5 Arial,sans-serif; margin:13px 0 }
+:where(#lootCatalog,#catalogCard) button {
+  display:inline-block; font:inherit; font-weight:600; min-height:0; border:1px solid var(--line);
+  background:#102435; color:inherit; padding:8px 13px; border-radius:8px; cursor:pointer;
+}
+:where(#lootCatalog,#catalogCard) :is(input,select) {
+  display:block; min-width:0; width:100%; min-height:44px; margin-top:4px; font:16px Arial,sans-serif;
+  padding:11px 10px; color:var(--ink); background:#08131e; border:1px solid #577080; border-radius:7px;
+}
+:where(#lootCatalog,#catalogCard) select { cursor:pointer }
+:where(#lootCatalog,#catalogCard) :is(button,select):hover { border-color:var(--aqua) }
+:where(#lootCatalog,#catalogCard) :disabled { opacity:.6; cursor:default }
+:where(#lootCatalog,#catalogCard) :focus-visible { outline:3px solid var(--orange); outline-offset:3px }
+:where(#lootCatalog,#catalogCard) summary { padding:0; font-weight:400; color:inherit }
+:where(#lootCatalog,#catalogCard) .note { font-size:13px; color:var(--soft); margin:0 }
+:where(#lootCatalog,#catalogCard) .actions { display:flex; gap:10px; flex-wrap:wrap; margin:0; align-items:stretch }
+:where(#lootCatalog,#catalogCard) .choose { flex:1; background:var(--orange); color:#191e23; border:0; font-weight:bold; min-height:44px }
+:where(#lootCatalog,#catalogCard) .choose:hover { background:#ffcd91 }

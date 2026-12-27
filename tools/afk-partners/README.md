@@ -5,14 +5,22 @@ Both downloads run on your own website. Customize the layout, colors and wording
 ## Install
 
 1. Extract the ZIP. Upload the contents of `public/` together to a folder on any HTTPS website. Open its `index.html`. The page reads live listings and can submit a guest request immediately.
-2. For the controller, edit `index.html`, `controller.css` and `controller.js`. For a custom interface, use the SDK ZIP's level picker in `example.js` or import just `afk-player.js` from your own browser module.
+2. For the controller, edit `index.html`, `controller.css` and `controller.js`. For a custom interface, start with the SDK ZIP's level and gear picker in `example.js`. You can also import just `afk-player.js` if you only need the API client.
 3. To try the package locally with Python installed, run the command below in the extracted folder. Visit `http://127.0.0.1:8000/`. Browser modules and hashing need an HTTP loopback address or HTTPS. The example uses the live service, so only submit when you intend to join.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-If you used the first release, replace the old public files with the new ones. The separate proxy and private configuration can be retired. Keep private files out of the public directory.
+To upgrade, back up your edits, update the whole `public/` folder and reapply your changes. The original proxy can be retired. Keep private files out of the public directory.
+
+## Browse the loot catalog
+
+Choose a host that accepts custom item codes and select **Browse loot catalog**. In the controller, open **Customize visit** first and keep loot enabled. The catalog starts at 100 items per page. Choose 25, 50, 100 or 200 without losing selections. Tap a preview for the full-size card. **Use codes** applies your choices to the form. Only the Send button submits a request.
+
+The compact grid, search, filters and item details are included in both ZIPs. The lobby list is live. The catalog uses the bundled `catalog.json` and `calculated-cards.json` files on your own site. Get a new ZIP to update the catalog. Preview images load from their original providers.
+
+To keep the picker in your own interface, retain the two dialogs in `index.html`, the `catalog.css` stylesheet, both JSON files and the three modules `afk-player.js`, `catalog-picker.js` and `loot-catalog.js` together. Call `openLootCatalog({codes, limits: row.limits, apply})` from `catalog-picker.js` on a button click. Pass an array of existing codes and an `apply(items)` callback to save the confirmed array. Pass the optional `quantity` when the player sets a loot quantity.
 
 ## Use the SDK in your own interface
 
@@ -37,7 +45,7 @@ async function setLevel(row, shiftName, level) {
 * For a selectable build, call `await api.builds(row.lobbyId)` on demand. Choose from `builds[hunter]` and pass the exact `hunter` and `buildId` to `submit`. Supply preferences, a build, or both. For host loot use `await api.lootPreview(row.lootPreview.previewId, 0)` when advertised. Pages start at zero. Use `api.lootCardUrl(previewId, card.serialHash, card.contentHash)` for an existing generated card.
 * When the host accepts item codes, use `await api.communityBuilds('Vex')` to list published gear for a hunter. Pass the selected result to `await api.communityCodes(build)` to verify the current folder and obtain its ordered codes for `preferences.serials`. Check host limits before adding the gear.
 * The SDK hashes the trimmed, case-sensitive SHiFT name in the browser for this lobby. Do not log the name or add analytics to the input. The hash matches a request to a guest and cannot verify their identity. The latest selection can be claimed once for five minutes. A receipt confirms acceptance. The player still needs to join in game before `expiresAt` (Unix milliseconds).
-* Allow `https://msbt-community-library.screename53.workers.dev` in your site's connect-src and img-src if you set a Content Security Policy.
+* If you use a Content Security Policy, allow your own origin and `https://msbt-community-library.screename53.workers.dev` in connect-src and img-src. For catalog images, also allow `https://save-editor.be`, `https://godroll.the-tacklebox.fish` and `https://cdn.prod.website-files.com` in img-src.
 
 ## Direct guest API
 

@@ -1,4 +1,5 @@
 import { createAfkClient } from './afk-player.js';
+import { openLootCatalog, inspectCodes as codeBudget } from './catalog-picker.js';
 
 const api = createAfkClient();
 const $ = id => document.getElementById(id);
@@ -114,6 +115,7 @@ function checkVisit() {
   const options = r => JSON.stringify([r.offers, r.limits, r.builds]);
   if (!current || options(row) !== options(current)) {
     active.stale = true;
+    $('lootCatalog').close();
     $('options').disabled = $('submit').disabled = true;
     $('preview').hidden = true;
     result('Lobby details changed or became unavailable. Close this panel and refresh the list.', true);
@@ -181,18 +183,8 @@ const skippingLoot = () => fields.get('loot')?.valueAsNumber === 0;
 const codes = () => $('pref-serials').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
 
 function inspectCodes(list) {
-  const limits = active.row.limits;
-  const cap = limits.serials === 'unlimited' ? Infinity : limits.serials;
-  const quantity = fields.get('loot')?.valueAsNumber;
-  const max = Number.isInteger(quantity) ? Math.min(cap, quantity) : cap;
-  const bytes = list.length ? new TextEncoder().encode(JSON.stringify(list)).length : 0;
-  let error = '';
-  if (list.length > max) error = 'Remove codes or increase the loot quantity.';
-  else if (bytes > 131072) error = 'The code list exceeds 128 KiB.';
-  else if (list.some(code => code.length > (limits.serial_chars ?? 1024))) error = 'A code exceeds this host’s character limit.';
-  else if (list.some(code => !code.startsWith('@U'))) error = 'Each code must start with @U.';
-  $('meter').textContent = list.length + (Number.isFinite(max) ? ' / ' + max : '') + ' codes · ' +
-    bytes.toLocaleString() + ' / 131,072 bytes' + (error ? ' · ' + error : '');
+  const {error, usage} = codeBudget(list, active.row.limits, fields.get('loot')?.valueAsNumber);
+  $('meter').textContent = usage + (error ? ' · ' + error : '');
   $('meter').classList.toggle('error', !!error);
   return error;
 }
@@ -203,6 +195,7 @@ function syncLoot() {
   $('hunter').disabled = skip;
   $('buildChoice').disabled = skip || !$('hunter').value;
   $('pref-serials').disabled = skip;
+  $('browseLoot').hidden = skip;
   $('community').hidden = skip;
   $('meter').hidden = skip;
   if (!skip && !$('codes').hidden) inspectCodes(codes());
@@ -265,6 +258,7 @@ async function preview(page) {
 }
 
 function resetCommunity() {
+  $('browseLoot').disabled = false;
   $('community').open = false;
   $('classChoice').value = $('folderStatus').textContent = '';
   $('folder').replaceChildren();
@@ -272,7 +266,21 @@ function resetCommunity() {
   active.lookup = null;
 }
 
+$('browseLoot').onclick = () => {
+  const visit = active;
+  if (!visit || visit.sending || visit.done || skippingLoot() || !checkVisit()) return;
+  openLootCatalog({
+    codes: codes(), limits: visit.row.limits, quantity: fields.get('loot')?.valueAsNumber,
+    apply(items) {
+      if (active !== visit || !checkVisit()) return;
+      $('pref-serials').value = items.join('\n');
+      inspectCodes(items);
+    }
+  });
+};
+
 $('classChoice').onchange = async () => {
+  $('browseLoot').disabled = false;
   const hunter = $('classChoice').value;
   const lookup = active.lookup = {};
   const folder = $('folder');
@@ -302,7 +310,7 @@ $('addSet').onclick = async () => {
   const lookup = active.lookup;
   const build = lookup?.builds?.[$('folder').selectedIndex];
   if (!build || skippingLoot()) return;
-  $('folder').disabled = $('addSet').disabled = true;
+  $('folder').disabled = $('addSet').disabled = $('browseLoot').disabled = true;
   $('folderStatus').textContent = 'Checking item codes…';
   try {
     const items = await api.communityCodes(build);
@@ -322,7 +330,7 @@ $('addSet').onclick = async () => {
   } catch (error) {
     if (active?.lookup === lookup) $('folderStatus').textContent = error.message;
   } finally {
-    if (active?.lookup === lookup) $('folder').disabled = $('addSet').disabled = false;
+    if (active?.lookup === lookup) $('folder').disabled = $('addSet').disabled = $('browseLoot').disabled = false;
   }
 };
 

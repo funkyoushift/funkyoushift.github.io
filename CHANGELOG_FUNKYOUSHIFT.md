@@ -1,3 +1,9 @@
+## 2026-12-26 — Compact loot catalog in both AFK Player ZIPs
+
+The controller previously offered host previews and manual codes, and the SDK example only offered levels. Both [API downloads](https://www.funkyoushift.com/afk-lobbies/#afk-player) now include the website’s compact item picker for hosts that accept codes. The picker supports 25, 50, 100 or 200 items per page and defaults to 100. Existing installations can back up their edits and update the full public/ folder. The bundled catalog is a snapshot. Live listings and submissions use the same API.
+
+`python tools/afk-partners/package.py` packages the shared dialogs, CSS, script and data. Site validation compares both extracted archives with their sources. Chrome checks via `node tools/afk-partners/test-downloads.cjs` covered the extracted ZIPs at four screen widths, enlarged cards, page sizes, cancellation, host limits and simulated submissions. No guest requests were sent to a live host.
+
 ## 2026-12-26 — Compact AFK loot catalog
 
 Large previews and a fixed page size of 25 made the BL4 [AFK lobby](https://www.funkyoushift.com/afk-lobbies/) catalog slow to browse. The picker now shows 100 items by default, with choices of 25, 50, 100 or 200. The grid fits six cards across at 1440 pixels and two on phones. Tap a preview to see every page of the full card. Changing the page size preserves your selections and opens the page containing the previous page’s first item.

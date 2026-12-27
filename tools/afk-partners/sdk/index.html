@@ -5,21 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live AFK lobbies · SDK example</title>
   <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="./index.html">
+  <style>
+    main {max-width:34rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui;overflow-wrap:anywhere}
+    #level-request fieldset {min-width:0;margin:0;padding:0;border:0}
+    #level-request label {display:block;font-weight:600}
+    #level-request :is(input,select,button) {box-sizing:border-box;max-width:100%;font:inherit;padding:.5rem .7rem}
+    #level-request :is(input,select) {display:block;width:100%;margin:.3rem 0 .8rem}
+    #level-request button {cursor:pointer}
+    #gear {margin:1rem 0}
+    #gear p {margin:.4rem 0}
+  </style>
   <script type="module" src="./example.js"></script>
 </head>
 <body>
   <main>
     <h1>Live AFK lobbies</h1>
-    <p>This example lists open hosts and lets you choose a level where the host allows it.</p>
+    <p>Choose a level, pick items from the loot catalog or do both, depending on what your host allows.</p>
     <p id="status" role="status">Loading lobbies…</p>
     <ul id="hosts"></ul>
     <form id="level-request" hidden>
-      <label>Host <select id="host" required></select></label>
-      <label>Level <input id="level" type="number" min="0" required></label>
-      <label>Exact SHiFT name <input id="guest" autocomplete="off" required></label>
-      <p>Zero skips the level boost. Only a lobby-specific hash of your name leaves this page.</p>
-      <button>Send my request</button>
+      <fieldset id="choices">
+        <label>Host <select id="host" required></select></label>
+        <div id="levelChoice" hidden>
+          <label>Level <input id="level" type="number" min="0" placeholder="Host default"></label>
+          <small>Zero skips the level boost. Leave blank to keep the host’s default.</small>
+        </div>
+        <div id="gear" hidden>
+          <button type="button" id="browseLoot">Browse loot catalog</button>
+          <button type="button" id="clearGear" hidden>Clear items</button>
+          <p id="itemCount" role="status"></p>
+        </div>
+        <label>Exact SHiFT name <input id="guest" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+        <p>Only a lobby-specific hash of your name leaves this page.</p>
+        <button type="submit">Send my request</button>
+      </fieldset>
     </form>
     <p id="result" role="status"></p>
   </main>

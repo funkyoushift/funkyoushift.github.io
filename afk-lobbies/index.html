@@ -84,6 +84,7 @@ dialog .note{font-size:13px;color:var(--soft)}
 #codeMeter{font-size:14px;color:var(--aqua);margin:6px 0;overflow-wrap:anywhere}
 #result.problem,#codeMeter.problem{color:#ffc18b}
 #browseLoot{width:100%;color:var(--aqua);border-color:#418d87;background:#13373c;min-height:44px}
+/* Begin shared AFK catalog */
 #lootCatalog{width:min(1440px,97vw);max-width:97vw;padding:clamp(10px,1vw,14px);height:96dvh;max-height:96dvh}
 #lootCatalog[open]{display:flex;flex-direction:column;gap:7px}
 #lootCatalog h2,#lootCatalog label,#lootCatalog p{margin:0}
@@ -239,6 +240,7 @@ button.cardSurface{cursor:zoom-in}
   #catalogRows summary{font-size:11px}
 }
 @media(max-height:650px){#catalogInfo{display:none}#lootCatalog{overflow:auto}#catalogRows{min-height:260px}}
+/* End shared AFK catalog */
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0;margin:12px 0 0;border-top:1px solid var(--line)}
 li{padding:4px 9px;background:#1a3348;color:#dbeaf3;border-radius:5px;font-size:13px}
 li b{color:var(--aqua)}
@@ -485,16 +487,17 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   </details>
   <h3 id="afk-player">AFK Player for your website</h3>
   <p>Both downloads run on your own website. No approval, API key, backend, iframe or backlink is required.</p>
+  <p>When a host accepts custom items, both downloads include the compact loot catalog. Browse 100 items per page by default, switch to 25, 50 or 200, and tap a card to enlarge it.</p>
   <div class="kits">
     <article>
       <h4>Self-hosted controller</h4>
       <p>Use the complete lobby list, loot preview and visit form. Edit the HTML, CSS and JavaScript to match your site.</p>
-      <a href="./downloads/afk-player-controller.zip" download>Download controller ZIP</a>
+      <a href="./downloads/afk-player-controller.zip?v=compact-catalog-1" download>Download controller ZIP</a>
     </article>
     <article>
       <h4>JavaScript SDK</h4>
-      <p>Build your own controls with a browser module. Includes a working example that lets players choose a level.</p>
-      <a href="./downloads/afk-player-sdk.zip" download>Download SDK ZIP</a>
+      <p>Build your own controls with a browser module. The example lets players choose a level, select items or do both.</p>
+      <a href="./downloads/afk-player-sdk.zip?v=compact-catalog-1" download>Download SDK ZIP</a>
     </article>
   </div>
   <details id="afk-setup">
@@ -511,7 +514,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
         <pre><code>python -m http.server 8000 --bind 127.0.0.1 --directory public</code></pre>
       </li>
     </ol>
-    <p>Upgrading from the first release? Replace the old public files with the new ones. You can retire the old proxy and its private configuration.</p>
+    <p>Already hosting a copy? Back up your edits and update the entire public/ folder. Both ZIPs include a local copy of the catalog. Download a fresh ZIP for catalog updates.</p>
   </details>
   <details id="afk-sdk">
     <summary>SDK calls and guest settings</summary>
@@ -673,6 +676,7 @@ client.on('messageCreate', async msg =&gt; {
     </div>
   </form>
 </dialog>
+<!-- Begin shared AFK catalog -->
 <dialog id="lootCatalog" aria-labelledby="catalogTitle" aria-describedby="catalogInfo">
   <div class="catalogBar">
     <h2 id="catalogTitle">Loot catalog</h2>
@@ -735,6 +739,7 @@ client.on('messageCreate', async msg =&gt; {
     <button type="button" id="cardPick" class="choose">Add</button>
   </div>
 </dialog>
+<!-- End shared AFK catalog -->
 <dialog id="hostLootGallery" aria-labelledby="hostLootTitle">
   <small>Public host offering</small>
   <h2 id="hostLootTitle">Offered loot</h2>
@@ -761,7 +766,7 @@ client.on('messageCreate', async msg =&gt; {
 <script src="./leaderboard.js?v=public-host-names-2" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./guest-builds.js"></script>
-<script src="./page-preferences.js?v=afk-player-open-2" defer></script>
+<script src="./page-preferences.js?v=compact-catalog-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';

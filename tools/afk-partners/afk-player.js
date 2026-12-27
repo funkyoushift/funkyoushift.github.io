@@ -6,6 +6,10 @@ const buildPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0
 const serialPattern = /^@U[0-9A-Za-z!#$%&()*+\-;<=>?@^_\x60{/}~]+$/;
 const encoder = new TextEncoder();
 
+export function validItemCode(code) {
+  return typeof code === 'string' && serialPattern.test(code);
+}
+
 function hexId(value, length = 32) {
   if (typeof value !== 'string' || value.length !== length || !/^[0-9a-f]+$/.test(value)) {
     throw new Error('Invalid lobby, preview or card ID.');
@@ -30,7 +34,7 @@ function preferencesForHost(input) {
       result.serials = [];
       let bytes = 1;
       for (const code of value) {
-        if (typeof code !== 'string' || !serialPattern.test(code)) throw new Error('Use complete @U item codes.');
+        if (!validItemCode(code)) throw new Error('Use complete @U item codes.');
         bytes += code.length + 3; // Encoded items are ASCII and need no JSON escaping.
         if (bytes > 131072) throw new Error('The item list exceeds 128 KiB.');
         result.serials.push(code);

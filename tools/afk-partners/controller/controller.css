@@ -70,6 +70,7 @@ textarea, input, select { width: 100%; padding: .65rem; margin-top: .4rem; backg
 textarea { resize: vertical; font-family: ui-monospace, monospace }
 #builds, #identity, #preview, #codes { margin-top: 1.35rem }
 #community { margin-bottom: 1rem }
+#browseLoot { width: 100%; margin-bottom: .5rem }
 #community label, #addSet { margin-top: .8rem }
 #community select { text-overflow: ellipsis }
 #preview { border-block: 1px solid var(--line) }

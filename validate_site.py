@@ -148,6 +148,9 @@ def main() -> int:
             if value in text:
                 errors.append(f"{page}: contains retired reference {value}")
 
+    if subprocess.run([sys.executable, "tools/afk-partners/package.py", "--check"], cwd=ROOT).returncode:
+        errors.append("Rebuild the AFK Player downloads with python tools/afk-partners/package.py")
+
     if errors:
         print("Site validation failed:")
         for error in errors:
