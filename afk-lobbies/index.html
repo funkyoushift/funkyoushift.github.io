@@ -72,10 +72,12 @@ dialog fieldset{border:0;min-width:0;padding:0;margin:0}
 .preset b{font-weight:600;color:var(--aqua)}
 .inputs label:has(:disabled),#codes:has(:disabled),#buildFields:has(:disabled){opacity:.65}
 #buildHelp strong{display:block;color:var(--ink);overflow-wrap:anywhere;margin-bottom:.3rem}
-#skillRequest{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}
-#skillRequest label{display:flex;align-items:center;gap:10px;min-height:40px;margin:0}
+.respecNote{margin:12px 0 0;padding:11px 13px;border:1px solid #986137;border-left:4px solid var(--orange);border-radius:8px;background:#302219;color:#ffe7c6;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.respecNote strong{display:block;color:#ffbf70;font-size:16px;margin-bottom:4px}
+.respecNote p{margin:0}
+.respecNote p+p{margin-top:7px}
+#skillRequest label{display:flex;align-items:center;gap:10px;min-height:44px;margin:10px 0 0;padding-top:8px;border-top:1px solid #875b38;color:var(--ink);font-size:15px;cursor:pointer}
 #skillRequest input{width:19px;height:19px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--aqua)}
-#skillRequest p{margin:4px 0 0}
 .defaultLabel{margin:15px 0 0;color:var(--soft)}
 article .defaultLabel+ul{margin-top:6px;padding-top:0;border-top:none}
 .defaultNote{font-size:14px;color:var(--aqua);margin-top:10px}
@@ -552,10 +554,12 @@ body.winter.snowfall-enabled .winter-snow{display:block}
         <tr><td>item_level</td><td>Item level</td><td>1–70</td></tr>
         <tr><td>sdu</td><td>Max SDUs</td><td>true / false</td></tr>
         <tr><td>cosmetics</td><td>Cosmetics and skins</td><td>true / false</td></tr>
+        <tr><td>build_skills</td><td>Saved character skills</td><td>true / false</td></tr>
         <tr><td>serials</td><td>Item codes</td><td>Code count set by host</td></tr>
       </tbody>
     </table>
     <p>Show the sdu and cosmetics toggles only when the corresponding limit is true. Send true or false as a JSON boolean.</p>
+    <p>When limits.build_skills is true, warn guests that applying a saved build may automatically refund and reassign character skill points. Specialization choices are kept. Send build_skills as false to skip the host’s build skills. Send true only when requesting skills with a complete matching save in preferences.serials.</p>
   </details>
   <details id="afk-items">
     <summary>Custom items and card images</summary>
@@ -817,9 +821,9 @@ async function requestLevel(row, shiftName, level) {
         <label id="choiceLabel">Build<select id="buildChoice"></select></label>
         <p id="buildHelp" class="note" hidden></p>
       </div>
-      <div id="skillRequest" hidden>
+      <div id="skillRequest" class="respecNote" hidden>
+        <p id="skillHelp"><strong>Build skills may trigger an automatic respec</strong><span id="skillEffect"></span> Older hosts may need unspent points.</p>
         <label><input id="buildSkills" type="checkbox" disabled aria-describedby="skillHelp"><span id="skillLabel"></span></label>
-        <p class="note" id="skillHelp">You keep your current ranks. If you have too few unspent points, the host sends the gear and skips skills. For a fresh level 70 setup, respec before joining and leave all 69 character points unspent.</p>
       </div>
       <section id="settings" hidden>
         <h3>Customize this visit</h3>
@@ -999,6 +1003,8 @@ function skillsSupported(row) {
 function hostSkills(row) {
   return skillsSupported(row) && hunters.some(key=>row.builds?.[key]?.mode==='fixed' || eligible(row,key));
 }
+const respecEffect='If your current skills block the build, the host may refund and reassign your character skill points. Your specialization choices stay the same.';
+const skipSkillsLabel='Skip the host’s build skills';
 const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
 function allowed(row) {
@@ -1068,6 +1074,14 @@ function card(row) {
   if (ids.has('loot') && (ids.has('random_build') || ids.has('random_build_some'))) {
     box.append(element('p',ids.has('random_build') ? 'Full random build every visit' : 'Random builds for select classes','build'));
   }
+  if (hostSkills(row)) {
+    const warning=element('div',null,'respecNote');
+    warning.setAttribute('role','note');
+    warning.append(element('strong','Joining with defaults may reset your skills'),
+      element('p',respecEffect),
+      element('p','For gear only, select “'+skipSkillsLabel+'” and send your request before joining.'));
+    box.append(warning);
+  }
   const offers=element('ul');
   for (const {id,value} of row.offers) {
     if (id==='random_build' || id==='random_build_some') continue;
@@ -1087,7 +1101,6 @@ function card(row) {
   box.append(offers);
   if (customizable) box.append(element('p','Customize your visit, or join as usual for these defaults.','defaultNote'));
   if (ids.has('loot') && (row.builds || cap)) box.append(buildPanel(row));
-  if (hostSkills(row)) box.append(element('p','Build skills use unspent points only. Switching builds at level 70? Respec before joining and leave all 69 character points unspent, or skip skills for this visit.','defaultNote'));
   if (ids.has('loot') && /^[a-f0-9]{32}$/.test(row.lootPreview?.previewId || '') &&
       ['all','random'].includes(row.lootPreview?.mode)) {
     const view=element('button','View offered loot','choose');
@@ -1243,8 +1256,9 @@ function updateBuildSkills() {
   if (toggle.selectionKey!==key || !mode) toggle.checked=false;
   toggle.selectionKey=key;
   byId('skillRequest').hidden=toggle.disabled=!mode;
-  byId('skillLabel').textContent=mode==='save' ? 'Use my unspent points for this save’s skill ranks'
-    : 'Skip the host’s saved skill ranks for this visit';
+  byId('skillEffect').textContent=(mode==='host' ? 'Joining with defaults includes build skills when available. ' : '')+respecEffect;
+  byId('skillLabel').textContent=mode==='save' ? 'Apply saved skills using unspent points or a respec (leave off for gear only)'
+    : skipSkillsLabel+' (gear only)';
   return mode;
 }
 function skipBuildSkills() {
@@ -1410,8 +1424,8 @@ function previewVisit() {
   else if (build?.source==='community') summary.push((count+build.count).toLocaleString()+' selected items only');
   else if (count && !hunter.value) summary.push(count+' selected items only');
   const mode=updateBuildSkills();
-  if (mode==='save') summary.push(byId('buildSkills').checked?'Saved character ranks requested':'Gear only');
-  if (mode==='host') summary.push(byId('buildSkills').checked?'Saved ranks skipped':'Host ranks if available');
+  if (mode==='save') summary.push(byId('buildSkills').checked?'Saved skills requested (may respec)':'Gear only');
+  if (mode==='host') summary.push(byId('buildSkills').checked?'Build skills skipped':'Host build skills if available (may respec)');
   byId('visitPreview').textContent=summary.join(' · ');
 }
 byId('pickFields').addEventListener('input',previewVisit);
