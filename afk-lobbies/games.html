@@ -33,10 +33,10 @@
 }</script>
 
 <link rel="stylesheet" href="./game-switch.css">
-<link rel="stylesheet" href="./directory.css?v=shared-layout-1">
+<link rel="stylesheet" href="./directory.css?v=bl3-activity-1">
 <link rel="stylesheet" href="./visit.css?v=shared-layout-1">
 <link rel="stylesheet" href="./guest-gear.css">
-<script type="module" src="./live/directory.mjs?v=guest-gear-1"></script>
+<script type="module" src="./live/directory.mjs?v=bl3-activity-1"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to lobbies</a>
@@ -83,6 +83,29 @@
       </div>
       <noscript>Enable JavaScript to see active lobbies.</noscript>
       <section id="list" aria-label="Available lobbies"></section>
+      <section class="activity" aria-label="Borderlands 3 website activity">
+        <dl aria-live="polite" aria-atomic="true">
+          <div>
+            <dt>Page visits</dt>
+            <dd>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5q4 1 4 5.5"/></svg>
+              <strong id="pageVisitors">…</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>Customization requests</dt>
+            <dd>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+              <strong id="customVisitors">…</strong>
+            </dd>
+          </div>
+        </dl>
+        <p id="activityError" role="status" hidden>Counts unavailable</p>
+        <details>
+          <summary>How we count</summary>
+          <p>Totals for the Borderlands 3 lobby page since December 28, 2026. Opening or reloading this page counts as a visit. Refreshing the lobby list does not. Each accepted request for settings, a build or gear counts once, including repeat submissions. One person can visit or submit more than once. In-game joins are tracked separately.</p>
+        </details>
+      </section>
       <section id="leaderboard" class="leaderboard" aria-labelledby="game-rankings-heading">
         <div class="leader-head">
           <h2 id="game-rankings-heading">AFK leaderboard</h2>

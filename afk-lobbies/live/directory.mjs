@@ -355,6 +355,7 @@ function customize(row, trigger, push = true) {
       if (items && result.visitGear !== true) throw Error('Your items were not confirmed. Refresh before joining.');
       if (numeric && result.visitTargets !== true) throw new Error('This directory could not confirm your amounts.');
       if (!isCurrent()) return;
+      void refreshActivity();
       heading.textContent = 'Preferences saved';
       const deadline = prior.startedAt + VISIT_MS;
       message.textContent = deadline > Date.now()
@@ -509,7 +510,34 @@ async function refreshRankings() {
   }
 }
 
+let lastActivity, nextActivityRead=0;
+async function refreshActivity(countLoad=false) {
+  nextActivityRead=Date.now()+300_000;
+  try {
+    const response=await fetch(API_PATH+'/bl3/activity',{
+      credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
+      signal:AbortSignal.timeout(8000),
+      ...(countLoad ? {method:'POST',headers:{'Content-Type':'application/json'},body:'{}',keepalive:true} : {})
+    });
+    if (!response.ok) throw Error('Counts unavailable');
+    const {ok,activity}=await response.json();
+    const {visits,customizations}=activity||{};
+    if (!ok || ![visits,customizations].every(n=>Number.isSafeInteger(n)&&n>=0)) throw Error('Invalid counts');
+    if (lastActivity && (visits<lastActivity.visits || customizations<lastActivity.customizations)) return;
+    lastActivity=activity;
+    byId('pageVisitors').textContent=visits.toLocaleString();
+    byId('customVisitors').textContent=customizations.toLocaleString();
+    byId('activityError').hidden=true;
+  } catch {
+    // A lost POST response may have committed. Recovery is always read-only.
+    if (countLoad) return refreshActivity();
+    if (!lastActivity) byId('pageVisitors').textContent=byId('customVisitors').textContent='—';
+    byId('activityError').hidden=false;
+  }
+}
+
 async function refresh() {
+  if (Date.now()>=nextActivityRead) void refreshActivity();
   if (document.hidden || inFlight) return;
   clearTimeout(poll);
   inFlight = true;
@@ -558,6 +586,8 @@ if (requested !== null && requested !== game) {
   byId('unsupported-game').hidden = false;
   state.hidden = true;
 } else {
+  // This is the only load-counting call. All later refreshes are reads.
+  void refreshActivity(true);
   filter.addEventListener('change', render);
   refreshButton.addEventListener('click', refresh);
   byId('game-rankings-refresh').addEventListener('click', refreshRankings);
