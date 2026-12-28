@@ -1,11 +1,14 @@
 import { visitBuilds } from './visit-builds.mjs';
-import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs';
+import { browseGear, visitGear } from './gear-picker.mjs';
+import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=guest-gear-1';
 
 const requested = new URLSearchParams(location.search).get('game');
 const game = 'bl3';
 const { title, offers } = GAMES[game];
 const byId = (id) => document.getElementById(id);
 const endpoint = new URL(API_PATH, location.origin);
+byId('browse-gear').hidden=game!=='bl3';
+byId('browse-gear').onclick=()=>browseGear();
 endpoint.searchParams.set('game', game);
 
 const list = byId('list');
@@ -219,14 +222,17 @@ function customize(row, trigger, push = true) {
   byId('visit-options').replaceChildren(...groupChoices(choices, choice => choice.line, 'options'));
 
   const builds = visitBuilds(row, choices, isCurrent);
+  const gear = game==='bl3' ? visitGear(row,choices,builds,isCurrent) : null;
 
   function updateCount() {
     builds?.sync();
+    gear?.sync();
     const selected = choices.filter(choice => choice.include.checked).length;
     byId('visit-count').textContent = `${selected} of ${choices.length} selected`;
   }
   function setAll(on) {
     builds?.reset();
+    gear?.reset();
     for (const choice of choices) {
       if (choice.optional) choice.include.checked = on;
       if (on && choice.setMax) choice.setMax(true);
@@ -276,8 +282,10 @@ function customize(row, trigger, push = true) {
       const targets = Object.fromEntries(choices.filter(c => c.amount && c.include.checked && !c.max.checked)
         .map(c => [c.offer.id, c.amount.valueAsNumber]));
       const build = builds?.reference();
-      if (build) delete targets.loot;
-      const visit = preferences(row, skip, targets, build);
+      const codes = gear?.selection();
+      if (build || codes) delete targets.loot;
+      const visit = preferences(row, skip, targets, build, codes);
+      if (codes && !visit.gear) throw Error('Refresh the page to request your items.');
       if (build && !visit.build) throw Error('This site cannot confirm build requests. Refresh before joining.');
       const signature = JSON.stringify([key, visit]);
       selection = { key, ...visit, signature };
@@ -287,6 +295,10 @@ function customize(row, trigger, push = true) {
         const skipped = visit.skip.includes(offer.id);
         const value = visit.targets[offer.id] ?? offer.value;
         const item = element('div', null, 'visit-summary-row');
+        if (offer.id === 'loot' && visit.gear) {
+          item.append(element('span','Your gear · '+visit.gear.length),element('strong',gear.summary()));
+          return item;
+        }
         if (offer.id === 'loot' && build) {
           item.append(element('span', 'Community build'), element('strong', builds.summary(builds.selected())));
           return item;
@@ -301,7 +313,7 @@ function customize(row, trigger, push = true) {
           skipped ? 'visit-skipped' : undefined));
         return item;
       }, 'summary'));
-      const changed = Boolean(build || visit.skip.length || Object.keys(visit.targets).length);
+      const changed = Boolean(build || visit.gear || visit.skip.length || Object.keys(visit.targets).length);
       submit.hidden = !changed;
       done.hidden = Boolean(changed);
       message.textContent = changed ? '' : 'You selected the host’s regular offer. No request is needed.';
@@ -322,24 +334,25 @@ function customize(row, trigger, push = true) {
       message.textContent = 'This lobby is no longer listed. Go back and refresh before joining.';
       return;
     }
-    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults]);
+    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults, listing.gearLimit]);
     if (terms(current) !== terms(row)) {
       message.textContent = 'The host changed the offer. Go back and open the current listing before joining.';
       return;
     }
     submit.disabled = edit.disabled = true;
-    const {key, skip, targets, build, signature} = selection;
+    const {key, skip, targets, build, signature, gear:items} = selection;
     if (prior?.signature !== signature) prior = {signature, requestId:crypto.randomUUID(), startedAt:Date.now()};
     try {
       const numeric = Object.keys(targets).length > 0;
       const response = await fetch(`${API_PATH}/${game}/${row.id}/visits`, {
         method:'POST', credentials:'omit', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(8_000),
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(numeric ? {targets} : {}), ...(build ? {build} : {})}),
+        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(numeric ? {targets} : {}), ...(build ? {build} : {}), ...(items ? {gear:items} : {})}),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'The request could not be saved.');
       if (build && result.visitBuilds !== true) throw Error('This directory could not confirm your build.');
+      if (items && result.visitGear !== true) throw Error('Your items were not confirmed. Refresh before joining.');
       if (numeric && result.visitTargets !== true) throw new Error('This directory could not confirm your amounts.');
       if (!isCurrent()) return;
       heading.textContent = 'Preferences saved';
@@ -375,34 +388,47 @@ function element(tag, text, css) {
   return node;
 }
 
-function card(row) {
+function card(row, expanded) {
   const box = element('article');
   box.style.setProperty('--tone', lootColors[row.lootType]);
-  const heading = element('h2');
-  heading.append(element('bdi', row.hostName));
-  box.append(element('small', 'SHiFT host'), heading,
-    element('p', `${LOOT_LABELS[row.lootType]} · Host-reported`, 'kind'),
-    element('p', row.openSlots === 1 ? '1 open slot' : `${row.openSlots} open slots`, 'open-slots'));
+  const host = element('h2');
+  host.append(element('bdi', row.hostName));
+  const heading = element('div', null, 'hostHeading');
+  heading.append(element('small', 'SHiFT host'), element('p', `${LOOT_LABELS[row.lootType]} · Host-reported`, 'kind'));
+  box.append(heading, host, element('p', row.openSlots === 1 ? '1 open slot' : `${row.openSlots} open slots`, 'open-slots'));
   if (row.activity) box.append(element('p', `${number(row.activity.joins)} tracked visits · ${number(row.activity.items)} verified items this run`, 'caution'));
-  if (row.guaranteedCount || row.classMatching || row.builds || row.buildLootOnly || row.buildDefaults) box.append(element('p', lootDetails(row), 'caution'));
-  const items = element('ul');
-  for (const { id, value } of row.offers) {
-    const isBuild = id==='loot' && row.buildLootOnly;
-    const label = element('li', isBuild ? 'Community build gear' : offers[id][0]);
-    if (!isBuild && typeof value === 'number') label.append(element('b', ` ${value.toLocaleString()}`));
-    items.append(label);
-  }
-  const copy = element('button', 'Copy SHiFT name', 'choose');
-  copy.type = 'button';
-  copy.addEventListener('click', () => copyHost(row.hostName, byId('copy-status')));
-  box.append(copy);
-  if (row.optional?.length || row.builds) {
-    const visit = element('button', 'Customize My Visit', 'choose visit-button');
+  const lootNote = lootDetails(row);
+  if (lootNote) box.append(element('p', lootNote, 'caution'));
+
+  const actions = element('div', null, 'hostActions');
+  const customizable = Boolean(row.optional?.length || row.builds);
+  if (customizable) {
+    if(row.gearLimit) actions.append(element('span','Choose your own items · up to '+row.gearLimit,'gear-tag'));
+    const visit = element('button', 'Customize my visit', 'choose visitAction visit-button');
     visit.type = 'button';
     visit.addEventListener('click', () => customize(row, visit));
-    box.append(visit);
+    actions.append(visit);
   }
-  box.append(items);
+  const copy = element('button', 'Copy SHiFT name', customizable ? 'secondaryAction' : 'choose visitAction');
+  const feedback = element('p', null, 'hint');
+  feedback.setAttribute('role', 'status');
+  copy.type = 'button';
+  copy.addEventListener('click', () => copyHost(row.hostName, feedback));
+  actions.append(copy);
+  box.append(actions, feedback);
+
+  const items = element('ul', null, 'hostOffers');
+  for (const { id, value } of row.offers) {
+    const isBuild = id === 'loot' && row.buildLootOnly;
+    const label = element('li', isBuild ? 'Community build gear' : offers[id][0]);
+    if (!isBuild && typeof value === 'number') label.append(element('b', ` ${number(value)}`));
+    items.append(label);
+  }
+  const details = element('details', null, 'hostDetails');
+  details.dataset.lobby = row.id;
+  details.open = expanded ?? (!customizable || matchMedia('(min-width: 840px)').matches);
+  details.append(element('summary', 'Host defaults'), items);
+  box.append(details);
   return box;
 }
 
@@ -417,14 +443,26 @@ function render() {
   const signature = JSON.stringify([status, rows.length, shown.map(({ localExpiry, ...row }) => row)]);
   if (signature !== lastRender) {
     lastRender = signature;
-    if (shown.length) list.replaceChildren(...shown.map(card));
+    if (shown.length) {
+      const expanded = new Map([...list.querySelectorAll('.hostDetails')].map(details => [details.dataset.lobby, details.open]));
+      list.replaceChildren(...shown.map(row => card(row, expanded.get(row.id))));
+    }
     else {
       const empty = element('div', null, 'empty');
       const [heading, hint] = status === 'offline' ? ['Directory unavailable', 'Try Refresh again.'] :
         status === 'loading' ? ['Checking for hosts…', 'Looking for active AFK sessions.'] :
         rows.length ? ['No matches', 'Choose another loot type or select All lobbies.'] :
-        ['No public lobbies right now', 'Check back when a host is accepting players.'];
+        ['No public lobbies right now', 'Browse shared gear or find other players in the community while you wait.'];
       empty.append(element('h2', heading), element('p', hint));
+      if (status === 'ready' && !rows.length) {
+        const links = element('div', null, 'more');
+        for (const [href, label] of [['/borderlands-3-item-codes.html', 'Browse BL3 gear'], ['/borderlands-discord.html', 'Find players on Discord']]) {
+          const link = element('a', label);
+          link.href = href;
+          links.append(link);
+        }
+        empty.append(links);
+      }
       list.replaceChildren(empty);
     }
   }

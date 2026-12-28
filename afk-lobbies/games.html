@@ -32,10 +32,11 @@
   }
 }</script>
 
-<link rel="stylesheet" href="./directory.css">
 <link rel="stylesheet" href="./game-switch.css">
-<link rel="stylesheet" href="./visit.css">
-<script type="module" src="./live/directory.mjs"></script>
+<link rel="stylesheet" href="./directory.css?v=shared-layout-1">
+<link rel="stylesheet" href="./visit.css?v=shared-layout-1">
+<link rel="stylesheet" href="./guest-gear.css">
+<script type="module" src="./live/directory.mjs?v=guest-gear-1"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to lobbies</a>
@@ -48,16 +49,18 @@
 </div></nav>
 <main id="main-content">
   <div id="directory-view">
-    <header>
+    <header class="directory-header">
       <div class="brand">
-        <img src="./fu-face.png" alt="" width="58" height="58">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./fu-face.png"><img src="./fu-spin.webp" alt="" width="58" height="58"></picture>
         <div><small id="game-title">Borderlands 3</small><h1>Live AFK lobbies</h1></div>
       </div>
       <span id="state" role="status">Connecting…</span>
     </header>
-    <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
-      <a href="./games.html" id="bl3-game-link" aria-current="page">Borderlands 3</a>
-      <a href="./">Borderlands 4</a>
+    <div class="lobbyOptions">
+      <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
+        <a href="./games.html" id="bl3-game-link" aria-current="page">Borderlands 3</a>
+        <a href="./">Borderlands 4</a>
+      </div>
     </div>
     <section class="empty" id="unsupported-game" hidden>
       <h2>AFK listings are unavailable for this game</h2>
@@ -66,6 +69,7 @@
     <div id="game-content">
       <p class="intro">Check open slots, boosts and loot, then search for the host’s exact SHiFT name in Borderlands 3. Guests don’t need to install any tools.</p>
       <div class="tools">
+        <button type="button" id="browse-gear" class="choose">Item catalog</button>
         <strong id="count" aria-live="polite"></strong>
         <label>Loot <select id="filter">
           <option value="all">All lobbies</option>
@@ -77,25 +81,23 @@
         </select></label>
         <button type="button" id="refresh">Refresh</button>
       </div>
-      <p class="hint" id="copy-status" role="status"></p>
       <noscript>Enable JavaScript to see active lobbies.</noscript>
       <section id="list" aria-label="Available lobbies"></section>
-      <section id="leaderboard" class="game-leaderboard" aria-labelledby="game-rankings-heading">
-        <div class="game-rankings-header">
+      <section id="leaderboard" class="leaderboard" aria-labelledby="game-rankings-heading">
+        <div class="leader-head">
           <h2 id="game-rankings-heading">AFK leaderboard</h2>
-          <div class="game-rankings-tools">
-            <label for="game-rankings-metric">Rank by</label>
-            <select id="game-rankings-metric">
+          <div class="leader-controls">
+            <label for="game-rankings-metric">Rank by <select id="game-rankings-metric">
               <option value="joins">Guest visits</option>
               <option value="items">Verified items</option>
               <option value="runs">Tracked runs</option>
-            </select>
+            </select></label>
             <button type="button" id="game-rankings-refresh">Refresh rankings</button>
           </div>
         </div>
         <p>Ranks hosts who opt in when listing a run. Rejoins count as visits. Item totals come from host-reported delivery receipts.</p>
-        <p id="game-rankings-status" role="status">Loading rankings…</p>
-        <table id="game-rankings-table" hidden>
+        <p id="game-rankings-status" class="leader-status" role="status">Loading rankings…</p>
+        <table id="game-rankings-table" class="game-rankings-table" hidden>
           <thead><tr><th scope="col">Rank</th><th scope="col">SHiFT host</th><th scope="col">Visits</th><th scope="col">Verified items</th><th scope="col">Runs</th></tr></thead>
           <tbody></tbody>
         </table>

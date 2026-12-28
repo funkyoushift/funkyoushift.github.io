@@ -1,19 +1,15 @@
 body.visit-open {
-  --visit-bg: #151516;
-  --visit-panel: #202021;
-  --visit-surface: #272728;
-  --visit-line: #3b3b3d;
-  --visit-accent: #ffce4c;
-  --visit-text: #f4f1e9;
-  --visit-muted: #c3bfb5;
-  background: var(--visit-bg);
-  color: var(--visit-text);
-  font: 15px/1.5 system-ui, sans-serif;
+  --visit-bg: #101316;
+  --visit-panel: #102132;
+  --visit-surface: #142b38;
+  --visit-input: #08131e;
+  --visit-control-line: #577080;
+  --visit-line: var(--line);
+  --visit-accent: var(--orange);
+  --visit-text: var(--ink);
+  --visit-muted: var(--soft);
 }
-.visit-open nav { background: #1a1a1b; border-top: 4px solid var(--visit-accent); border-bottom-color: var(--visit-line); }
-.visit-open .bar { max-width: 1136px; min-height: 67px; }
-.visit-open .bar .logo { color: var(--visit-accent); width: auto; margin: 0; font-size: 18px; }
-#visit-nav-label { margin-right: auto; border-left: 1px solid #48484a; padding-left: 16px; font-weight: 700; }
+#visit-nav-label { margin-right: auto; border-left: 1px solid var(--visit-line); padding-left: 16px; font-weight: 700; }
 #visit-page { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 30px; align-items: start; }
 #visit-page[hidden], #visit-page [hidden], #directory-view[hidden], #visit-nav-label[hidden] { display: none; }
 .visit-sidebar { position: sticky; top: 24px; }
@@ -56,10 +52,10 @@ body.visit-open {
 #visit-host-details, #visit-description, #visit-confirm-guest, #visit-join-note, #visit-copy-status { color: var(--visit-muted); font-size: 14px; }
 #visit-copy-status:empty { display: none; }
 #visit-back { margin: 12px 0 0; padding-inline: 4px; background: transparent; border-color: transparent; color: var(--visit-muted); }
-#visit-page button { min-height: 40px; font-size: 13px; border-color: #555557; background-color: #2a2a2b; }
+#visit-page button { min-height: 40px; font-size: 13px; border-color: var(--visit-control-line); background-color: #102435; }
 #visit-page button:hover { border-color: var(--visit-accent); }
 #visit-page button.choose { background: var(--visit-accent); color: #211a08; font-weight: 800; }
-#visit-page button.choose:hover { background: #ffdc78; }
+#visit-page button.choose:hover { background: #ffcd91; }
 #visit-page button:disabled { opacity: .63; }
 #visit-page #visit-back { background: transparent; border-color: transparent; }
 #visit-page #visit-back:hover { color: var(--visit-accent); }
@@ -67,8 +63,8 @@ body.visit-open {
 #visit-title { font-size: clamp(28px, 3.4vw, 35px); line-height: 1.12; letter-spacing: -.04em; margin: 7px 0 9px; }
 .visit-name-label { display: block; margin: 18px 0 5px; font-weight: 650; }
 #visit-name, .visit-amount {
-  background: #141415;
-  border: 1px solid #555557;
+  background: var(--visit-input);
+  border: 1px solid var(--visit-control-line);
   border-radius: 6px;
   color: inherit;
   min-height: 40px;
@@ -139,7 +135,7 @@ body.visit-open {
 .visit-build-fields > div { min-width: 0; }
 .visit-build-fields > div:last-child { grid-column: 1 / -1; }
 .visit-build-fields label { display: block; margin-bottom: 5px; font-weight: 650; font-size: 13px; }
-.visit-build-fields :is(input,select) { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; border: 1px solid #626268; border-radius: 7px; background: var(--visit-bg); color: var(--visit-text); text-overflow: ellipsis; color-scheme: dark; }
+.visit-build-fields :is(input,select) { display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; border: 1px solid var(--visit-control-line); border-radius: 7px; background: var(--visit-bg); color: var(--visit-text); text-overflow: ellipsis; color-scheme: dark; }
 .visit-build-fields :is(input,select):disabled { opacity: .55; }
 .visit-build-fields :is(input,select):focus-visible { outline: 2px solid var(--visit-accent); outline-offset: 1px; }
 .visit-builds p { margin: 10px 0 0; color: var(--visit-muted); font-size: 14px; }

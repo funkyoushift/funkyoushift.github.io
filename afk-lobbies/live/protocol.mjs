@@ -1,3 +1,4 @@
+import {checkGear} from './guest-items.mjs';
 export const API_PATH = '/afk-lobbies/api/v1/lobbies';
 export const LEASE_MS = 90_000;
 export const HEARTBEAT_MS = 30_000;
@@ -120,6 +121,10 @@ export function normalizeListing(game, input) {
     Number.isSafeInteger(distinct) && distinct > 0 && distinct <= GAMES.bl3.offers.loot[1] ? distinct : undefined;
   const stats = normalizeStats(input.stats);
   const loot = game === 'bl3' && publicOffers.find(offer => offer.id === 'loot');
+  const gearLimit = input.gearLimit;
+  if (gearLimit !== undefined && (!loot || !optional.includes('loot') || input.buildLootOnly ||
+      lootType !== 'unverified' || !Number.isSafeInteger(gearLimit) || gearLimit < 1 || gearLimit > Math.min(20,loot.value)))
+    throw new TypeError('Guest items require a customizable BL3 gear pool.');
   if (input.builds !== undefined && !loot) throw new TypeError('Only BL3 hosts offering loot may offer builds.');
   const builds = input.builds === undefined ? undefined : buildOffer(input.builds);
   let buildDefaults;
@@ -143,7 +148,7 @@ export function normalizeListing(game, input) {
     ...(optional.length ? { optional } : {}), ...(distinctLootCount ? { distinctLootCount } : {}),
     ...(guaranteedCount ? { guaranteedCount } : {}), ...(classMatching ? { classMatching } : {}),
     ...(builds ? { builds } : {}), ...(input.buildLootOnly ? { buildLootOnly:true } : {}),
-    ...(buildDefaults ? {buildDefaults} : {}),
+    ...(buildDefaults ? {buildDefaults} : {}), ...(gearLimit ? {gearLimit} : {}),
     ...(stats ? { stats } : {}) };
 }
 
@@ -156,7 +161,7 @@ export function normalizeSkip(listing, skip) {
 }
 
 // Validate at submission, claim and desktop receipt. Never substitute host defaults for a bad target.
-export function preferences(listing, skip, targets = {}, build = undefined) {
+export function preferences(listing, skip, targets = {}, build = undefined, gear = undefined) {
   if (!Array.isArray(skip) || !targets || typeof targets !== 'object' || Array.isArray(targets))
     throw new TypeError('Invalid visit preferences.');
   const ids = skip.length ? normalizeSkip(listing, skip) : [];
@@ -167,6 +172,11 @@ export function preferences(listing, skip, targets = {}, build = undefined) {
     if (!listing.adjustable?.includes(id) || ids.includes(id) || !Number.isSafeInteger(max) ||
         !Number.isSafeInteger(value) || value < 1 || value > max) throw new TypeError('Invalid visit amount.');
     amounts[id] = value;
+  }
+  if (gear !== undefined) {
+    if (build !== undefined || ids.includes('loot') || Object.hasOwn(amounts,'loot'))
+      throw new TypeError('Choose either a build, custom items, or host loot.');
+    return {skip:ids, targets:amounts, gear:checkGear(gear,listing.gearLimit)};
   }
   if (build === undefined) return { skip: ids, targets: amounts };
   if (ids.includes('loot') || Object.hasOwn(amounts, 'loot'))
