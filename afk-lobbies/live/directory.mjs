@@ -1,13 +1,25 @@
 import { visitBuilds } from './visit-builds.mjs';
-import { browseGear, visitGear } from './gear-picker.mjs';
-import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=guest-gear-1';
+import { browseGear, visitGear } from './gear-picker.mjs?v=ttw-visits-2b';
+import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=ttw-visits-2b';
 
 const requested = new URLSearchParams(location.search).get('game');
-const game = 'bl3';
+const game = requested === 'ttw' ? 'ttw' : 'bl3';
 const { title, offers } = GAMES[game];
 const byId = (id) => document.getElementById(id);
 const endpoint = new URL(API_PATH, location.origin);
-byId('browse-gear').hidden=game!=='bl3';
+if (game === 'ttw') {
+  document.title = 'Live Wonderlands AFK lobbies | FunkYouSHiFT';
+  document.body.classList.add('ttw');
+  document.querySelector('.brand source').srcset='./ttw-die.png';
+  document.querySelector('.brand img').src='./ttw-roll.webp';
+  byId('bl3-game-link').removeAttribute('aria-current');
+  byId('ttw-game-link').setAttribute('aria-current','page');
+  byId('game-title').textContent = title;
+  byId('game-rankings-link').hidden = true;
+  byId('leaderboard').hidden = true;
+  document.querySelector('.activity').hidden = true;
+  document.querySelector('.intro').textContent = 'Customize your visit before joining. Find the host by SHiFT name in Wonderlands. Already in the lobby? Ask the host for a one-off run.';
+}
 byId('browse-gear').onclick=()=>browseGear();
 endpoint.searchParams.set('game', game);
 
@@ -28,7 +40,12 @@ let directoryScroll = 0;
 let rankingRequest = 0;
 let lastRankingRefresh = 0;
 
-const visitGroups = [
+const visitGroups = game === 'ttw' ? [
+  ['Gear', ['loot','backpack']],
+  ['Character', ['level','class','class_earned','hero_stats','hero_max','sdus','equipment','skills']],
+  ['Myth', ['myth_rank','myth']],
+  ['Currencies', ['gold','wallet','moon_orbs','lost_souls']]
+] : [
   ['Guest loot', ['loot']],
   ['Guardian Rank', ['guardian', 'guardian_tokens', 'guardian_stats']],
   ['Character', ['level', 'skills', 'passive', 'sdus', 'equipment', 'mayhem', 'cosmetics']],
@@ -38,9 +55,43 @@ const visitGroups = [
 const number = value => value.toLocaleString();
 const visitLabel = (offer, row) => ({
   guardian_tokens:'Tokens left after spending',
-  level:`Reach level ${offer.value}`,
-  loot:row.buildLootOnly ? 'Community build gear' : row.adjustable?.includes('loot') ? 'Random items per visit' : 'Items per visit'
+  level:game === 'ttw' ? 'Character level' : 'Reach level '+offer.value,
+  loot:game === 'ttw' ? 'Host item list' : row.buildLootOnly ? 'Community build gear' : row.adjustable?.includes('loot') ? 'Random items per visit' : 'Items per visit'
 })[offer.id] ?? offers[offer.id][0];
+
+const level40Labels = {
+  hero_max:'Max Hero stats', hero_stats:'Spend Hero Points', myth_rank:'Myth XP', myth:'Myth minimum'
+};
+function updateReadiness(choices, target) {
+  const note = byId(target);
+  if (game !== 'ttw' || !note) return;
+  const selected = choices.filter(c=>c.include.checked);
+  const dependent = selected.filter(c=>level40Labels[c.offer.id]);
+  const leveling = choices.find(c=>['class','class_earned','level'].includes(c.offer.id));
+  const level = leveling?.include.checked
+    ? leveling.offer.id === 'level' ? (leveling.amount?.valueAsNumber ?? leveling.offer.value) : 40
+    : 0;
+  const needs40 = level !== 40;
+  note.hidden = dependent.length === 0;
+  note.dataset.already = String(needs40);
+  const context = !leveling ? 'No level boost is offered.' : !leveling.include.checked ? 'You skipped leveling.'
+    : !Number.isInteger(level) || level < 1 || level > 40 ? 'Check your level target.'
+    : 'Your level target is ' + level + '.';
+  const reason = needs40
+    ? context + ' Keep these choices if you are already level 40. The host skips them below level 40.'
+    : 'Your plan includes leveling. The game checks your level when each step runs.';
+  const heading = 'Level 40 required · ' + dependent.map(c=>level40Labels[c.offer.id]).join(' · ');
+  if (note.hidden) note.replaceChildren();
+  else if (note.textContent !== heading + reason)
+    note.replaceChildren(element('strong',heading),document.createTextNode(reason));
+  if (target === 'ttw-readiness') {
+    for (const c of choices.filter(c=>level40Labels[c.offer.id])) {
+      const label = c.line.querySelector('.ttw-note');
+      label.hidden = !c.include.checked;
+      label.textContent = needs40 ? 'Already level 40? Keep this selected. Otherwise it will be skipped.' : 'Requires level 40';
+    }
+  }
+}
 
 function visitChoice(offer, row) {
   const line = element('div', null, 'visit-choice');
@@ -55,10 +106,16 @@ function visitChoice(offer, row) {
   const name = element('span');
   const text = element('span', labelText);
   name.append(text);
+  if (game === 'ttw' && level40Labels[offer.id]) {
+    const hint = element('span','Requires level 40','visit-cap ttw-note');
+    hint.id = 'need-40-' + offer.id;
+    include.setAttribute('aria-describedby',hint.id);
+    name.append(hint);
+  }
   label.append(include, name);
   line.append(label);
   if (!row.adjustable?.includes(offer.id)) {
-    const value = typeof offer.value === 'number' && offer.id !== 'level' && !(offer.id === 'loot' && row.buildLootOnly) ? number(offer.value) : '';
+    const value = typeof offer.value === 'number' && (game === 'ttw' || offer.id !== 'level') && !(offer.id === 'loot' && row.buildLootOnly) ? number(offer.value) : '';
     line.append(element('span', [value, optional ? '' : 'Locked'].filter(Boolean).join(' · '), 'visit-fixed'));
     return { offer, optional, include, line, text, labelText };
   }
@@ -124,6 +181,14 @@ async function copyHost(name, feedback) {
 
 function lootDetails(row) {
   const details = [];
+  if (game === 'ttw') {
+    if (row.offers.some(o => o.id === 'myth')) details.push('Myth needs level 40. For a staged allocation, spend one point, save and rejoin.');
+    if (row.offers.some(o => o.id === 'backpack') && row.offers.some(o => o.id === 'loot'))
+      details.push('The host’s item list and backpack are separate. Choose either or both. Backpack contents depend on the host’s inventory.');
+    if (row.offers.some(o => o.id === 'myth_rank')) details.push('Myth Rank adds XP and preserves current allocations. Myth requires level 40.');
+    if (row.offers.some(o => o.id === 'hero_max')) details.push('Max Hero stats require level 40. Your unspent points can go negative.');
+    if (row.offers.some(o => o.id === 'hero_stats')) details.push('Spending available Hero Points requires level 40.');
+  }
   if (row.builds) details.push(row.builds.skills ? 'Choose a level 72 build with gear and saved passive ranks.' : 'Choose a level 72 gear set for your Vault Hunter.');
   if (row.buildDefaults) {
     const who = row.buildDefaults.hunters.join(', ');
@@ -149,7 +214,7 @@ function showHost(row) {
   const stats = [];
   if (loot && !row.buildLootOnly) stats.push([row.buildDefaults || row.builds ? 'Regular loot' : 'Items per visit', loot.value]);
   if (row.distinctLootCount) stats.push(['Distinct serials', row.distinctLootCount]);
-  for (const [id, label] of [['guardian', 'Guardian Rank'], ['guardian_tokens', 'Tokens left'], ['myth', 'Myth floor per stat']]) {
+  for (const [id, label] of [['guardian', 'Guardian Rank'], ['guardian_tokens', 'Tokens left'], ['myth', 'Myth floor per stat'], ['myth_rank', 'Myth Rank target']]) {
     const offer = row.offers.find(offer => offer.id === id);
     if (offer) stats.push([label, offer.value]);
   }
@@ -162,7 +227,7 @@ function showHost(row) {
   byId('visit-host-details').textContent = [
     'The host’s defaults apply when there’s no saved request for your arrival.',
     ...(row.adjustable?.length ? ['Balances use minimum targets.'] : []),
-    ...(loot && row.adjustable?.includes('loot') ? ['Random loot is drawn on each eligible visit.'] : []),
+    ...(game === 'bl3' && loot && row.adjustable?.includes('loot') ? ['Random loot is drawn on each eligible visit.'] : []),
     lootDetails(row)
   ].join(' ');
 }
@@ -221,10 +286,17 @@ function customize(row, trigger, push = true) {
   byId('visit-back').onclick = closeVisit;
   byId('visit-options').replaceChildren(...groupChoices(choices, choice => choice.line, 'options'));
 
-  const builds = visitBuilds(row, choices, isCurrent);
-  const gear = game==='bl3' ? visitGear(row,choices,builds,isCurrent) : null;
+  const builds = game === 'bl3' ? visitBuilds(row, choices, isCurrent) : null;
+  const gear = visitGear(row,choices,builds,isCurrent);
 
+  const levelChoice = choices.find(c=>c.offer.id==='level');
+  if (game === 'ttw' && levelChoice?.amount) {
+    const refreshEligibility = ()=>updateReadiness(choices,'ttw-readiness');
+    levelChoice.amount.addEventListener('input',refreshEligibility);
+    levelChoice.max.addEventListener('change',refreshEligibility);
+  }
   function updateCount() {
+    updateReadiness(choices,'ttw-readiness');
     builds?.sync();
     gear?.sync();
     const selected = choices.filter(choice => choice.include.checked).length;
@@ -290,6 +362,7 @@ function customize(row, trigger, push = true) {
       const signature = JSON.stringify([key, visit]);
       selection = { key, ...visit, signature };
       heading.textContent = 'Review your visit';
+      updateReadiness(choices,'ttw-review-readiness');
       byId('visit-confirm-guest').textContent = displayName + ' joining ' + row.hostName;
       byId('visit-summary').replaceChildren(...groupChoices(choices, ({offer, optional}) => {
         const skipped = visit.skip.includes(offer.id);
@@ -309,7 +382,7 @@ function customize(row, trigger, push = true) {
         }
         const amount = typeof value === 'number' && !(row.buildLootOnly && offer.id === 'loot') ? number(value) : '';
         item.append(element('span', visitLabel(offer, row)), element('strong',
-          skipped ? 'Skip' : [amount, optional ? (amount ? '' : 'Included') : 'Locked'].filter(Boolean).join(' · '),
+          skipped ? 'Skip' : [amount, game === 'ttw' && level40Labels[offer.id] ? 'At level 40' : optional ? (amount ? '' : 'Included') : 'Locked'].filter(Boolean).join(' · '),
           skipped ? 'visit-skipped' : undefined));
         return item;
       }, 'summary'));
@@ -334,7 +407,7 @@ function customize(row, trigger, push = true) {
       message.textContent = 'This lobby is no longer listed. Go back and refresh before joining.';
       return;
     }
-    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults, listing.gearLimit]);
+    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults, listing.gearLimit, listing.ttwVisits, listing.ttwGearLimit]);
     if (terms(current) !== terms(row)) {
       message.textContent = 'The host changed the offer. Go back and open the current listing before joining.';
       return;
@@ -351,6 +424,7 @@ function customize(row, trigger, push = true) {
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'The request could not be saved.');
+      if (row.ttwVisits && result.ttwVisits !== row.ttwVisits) throw Error('This directory could not confirm Wonderlands visits.');
       if (build && result.visitBuilds !== true) throw Error('This directory could not confirm your build.');
       if (items && result.visitGear !== true) throw Error('Your items were not confirmed. Refresh before joining.');
       if (numeric && result.visitTargets !== true) throw new Error('This directory could not confirm your amounts.');
@@ -404,7 +478,8 @@ function card(row, expanded) {
   const actions = element('div', null, 'hostActions');
   const customizable = Boolean(row.optional?.length || row.builds);
   if (customizable) {
-    if(row.gearLimit) actions.append(element('span','Choose your own items · up to '+row.gearLimit,'gear-tag'));
+    const gearLimit = row.ttwGearLimit || row.gearLimit;
+    if(gearLimit) actions.append(element('span','Choose your own items · up to '+gearLimit,'gear-tag'));
     const visit = element('button', 'Customize my visit', 'choose visitAction visit-button');
     visit.type = 'button';
     visit.addEventListener('click', () => customize(row, visit));
@@ -453,11 +528,11 @@ function render() {
       const [heading, hint] = status === 'offline' ? ['Directory unavailable', 'Try Refresh again.'] :
         status === 'loading' ? ['Checking for hosts…', 'Looking for active AFK sessions.'] :
         rows.length ? ['No matches', 'Choose another loot type or select All lobbies.'] :
-        ['No public lobbies right now', 'Browse shared gear or find other players in the community while you wait.'];
+        ['No public lobbies right now', game === 'ttw' ? 'In Wonderlands Boosting Tools, open AFK → Automation, choose Check public hosting, then enable List on FunkYouSHiFT before you start.' : 'Browse shared gear or find other players in the community while you wait.'];
       empty.append(element('h2', heading), element('p', hint));
       if (status === 'ready' && !rows.length) {
         const links = element('div', null, 'more');
-        for (const [href, label] of [['/borderlands-3-item-codes.html', 'Browse BL3 gear'], ['/borderlands-discord.html', 'Find players on Discord']]) {
+        for (const [href, label] of [game === 'ttw' ? ['/wonderlands/', 'Wonderlands Boosting Tools'] : ['/borderlands-3-item-codes.html', 'Browse BL3 gear'], ['/borderlands-discord.html', 'Find players on Discord']]) {
           const link = element('a', label);
           link.href = href;
           links.append(link);
@@ -471,6 +546,7 @@ function render() {
 }
 
 async function refreshRankings() {
+  if (game === 'ttw') return;
   const sequence = ++rankingRequest;
   const metric = byId('game-rankings-metric').value;
   const message = byId('game-rankings-status');
@@ -512,6 +588,7 @@ async function refreshRankings() {
 
 let lastActivity, nextActivityRead=0;
 async function refreshActivity(countLoad=false) {
+  if (game === 'ttw') return;
   nextActivityRead=Date.now()+300_000;
   try {
     const response=await fetch(API_PATH+'/bl3/activity',{

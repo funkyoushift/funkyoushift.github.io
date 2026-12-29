@@ -1,3 +1,4 @@
+import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,ttwMetadata,verifyWonderlandsItems} from './ttw-items.mjs';
 import {checkGear} from './guest-items.mjs';
 export const API_PATH = '/afk-lobbies/api/v1/lobbies';
 export const LEASE_MS = 90_000;
@@ -49,7 +50,7 @@ export const GAMES = {
   },
   ttw: {
     title: "Tiny Tina's Wonderlands",
-    offers: { ...shared, level: ['Level target', 40], gold: ['Gold', M], moon_orbs: ['Moon Orbs', 16_000],
+    offers: { ...shared, ...TTW_EXTRA, level: ['Level target', 40], gold: ['Gold', M], moon_orbs: ['Moon Orbs', 16_000],
       lost_souls: ['Lost Souls', M], chaos: ['Chaos tier', 100], hero_stats: ['Spend available Hero Points', true],
       skills: ['Skill points', M], wallet: ['Gold and Moon Orbs', true], class: ['Level 40 and active class trees', true],
       equipment: ['Unlock equipment slots', true], myth: ['Myth floor per stat · finish in game', M],
@@ -65,7 +66,7 @@ export function validGame(game) {
   return typeof game === 'string' && Object.hasOwn(GAMES, game);
 }
 
-function normalizeStats(stats) {
+export function normalizeStats(stats) {
   if (stats === undefined) return undefined;
   if (typeof stats?.runId !== 'string' || !/^[a-f0-9]{32}$/.test(stats.runId)) throw new TypeError('Invalid tracked run.');
   const {runId, joins, finished, items} = stats;
@@ -112,10 +113,12 @@ export function normalizeListing(game, input) {
   if (!Array.isArray(optional) || optional.length > seen.size || new Set(optional).size !== optional.length ||
       optional.some(id => !seen.has(id))) throw new TypeError('Each optional offer must be advertised once.');
   // Only hosts with a target-aware SDK may advertise adjustable amounts.
+  const metadata = ttwMetadata(game,input,publicOffers,optional);
   const adjustable = input.adjustable ?? [];
   if (!Array.isArray(adjustable) || new Set(adjustable).size !== adjustable.length ||
-      adjustable.some(id => game !== 'bl3' || !optional.includes(id) || ['level', 'mayhem'].includes(id) ||
-        GAMES[game].offers[id][1] === true)) throw new TypeError('Invalid adjustable offers.');
+      adjustable.some(id => !optional.includes(id) || (game === 'bl3'
+        ? ['level','mayhem'].includes(id) || GAMES[game].offers[id][1] === true
+        : metadata.ttwVisits !== TTW_VISITS || !TTW_AMOUNTS.includes(id)))) throw new TypeError('Invalid adjustable offers.');
   const distinct = input.distinctLootCount;
   const distinctLootCount = game === 'bl3' && seen.has('loot') &&
     Number.isSafeInteger(distinct) && distinct > 0 && distinct <= GAMES.bl3.offers.loot[1] ? distinct : undefined;
@@ -144,7 +147,7 @@ export function normalizeListing(game, input) {
   const guaranteedCount = loot && Number.isSafeInteger(input.guaranteedCount) &&
     input.guaranteedCount > 0 && input.guaranteedCount <= loot.value ? input.guaranteedCount : undefined;
   const classMatching = loot && ['all', 'random'].includes(input.classMatching) ? input.classMatching : undefined;
-  return { hostName, openSlots, lootType, offers: publicOffers, ...(adjustable.length ? { adjustable } : {}),
+  return { hostName, openSlots, lootType, offers: publicOffers, ...metadata, ...(adjustable.length ? { adjustable } : {}),
     ...(optional.length ? { optional } : {}), ...(distinctLootCount ? { distinctLootCount } : {}),
     ...(guaranteedCount ? { guaranteedCount } : {}), ...(classMatching ? { classMatching } : {}),
     ...(builds ? { builds } : {}), ...(input.buildLootOnly ? { buildLootOnly:true } : {}),
@@ -176,7 +179,8 @@ export function preferences(listing, skip, targets = {}, build = undefined, gear
   if (gear !== undefined) {
     if (build !== undefined || ids.includes('loot') || Object.hasOwn(amounts,'loot'))
       throw new TypeError('Choose either a build, custom items, or host loot.');
-    return {skip:ids, targets:amounts, gear:checkGear(gear,listing.gearLimit)};
+    return {skip:ids, targets:amounts, gear:listing.ttwVisits === TTW_VISITS
+      ? verifyWonderlandsItems(gear,listing.ttwGearLimit) : checkGear(gear,listing.gearLimit)};
   }
   if (build === undefined) return { skip: ids, targets: amounts };
   if (ids.includes('loot') || Object.hasOwn(amounts, 'loot'))

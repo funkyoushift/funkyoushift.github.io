@@ -1,6 +1,9 @@
-import {normalizeGear} from './guest-items.mjs';
+import {normalizeGear as bl3Gear} from './guest-items.mjs';
+import {verifyWonderlandsItems} from './ttw-items.mjs';
+const ttw=new URLSearchParams(location.search).get('game')==='ttw';
+const normalizeGear=ttw ? code=>verifyWonderlandsItems([code],1)[0] : bl3Gear;
 
-const base='https://save-editor.be/GZO/Borderlands3/';
+const base=ttw?'https://save-editor.be/GZO/TTW/':'https://save-editor.be/GZO/Borderlands3/';
 let catalog;
 const el=(tag,text,cls)=>{
   const node=document.createElement(tag);
@@ -48,11 +51,11 @@ async function load(){
 
 export function browseGear(cart){
   const d=el('dialog',null,'gear-dialog');
-  d.setAttribute('aria-label','Borderlands 3 item catalog');
+  d.setAttribute('aria-label',ttw?'Wonderlands item catalog':'Borderlands 3 item catalog');
   const head=el('div',null,'gear-row'), bar=el('div',null,'gear-tools'), results=el('div',null,'gear-grid');
   const query=el('input'),type=el('select'),list=el('select'),feedback=el('span'),foot=el('div',null,'gear-row');
   const finish=button('Done',()=>d.close(),'choose');
-  head.append(el('h2','BL3 item catalog'),button('Close',()=>d.close()));
+  head.append(el('h2',ttw?'Wonderlands item catalog':'BL3 item catalog'),button('Close',()=>d.close()));
   query.type='search';query.placeholder='Search gear, creators or codes';
   query.setAttribute('aria-label','Search catalog');type.setAttribute('aria-label','Item type');list.setAttribute('aria-label','GZO section');
   type.add(new Option('All types',''));
@@ -124,7 +127,7 @@ export function visitGear(row,choices,builds,current){
   const loot=choices.find(c=>c.offer.id==='loot');
   if(!loot)return;
   const box=el('section',null,'gear-box');
-  const limit=row.gearLimit;
+  const limit=ttw?row.ttwGearLimit:row.gearLimit;
   loot.line.after(box);
   const title=el('div',null,'gear-row');
   title.append(el('h4','Your own gear'));
@@ -144,9 +147,9 @@ export function visitGear(row,choices,builds,current){
   const toggle=button('Paste codes',()=>{extra.hidden=!extra.hidden;toggle.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)paste.focus()});
   toggle.setAttribute('aria-expanded','false');
   tools.append(catalogButton,toggle,clear);
-  paste.rows=3;paste.spellcheck=false;paste.maxLength=12000;
-  paste.placeholder='BL3(…)  —  one item per line';
-  paste.setAttribute('aria-label','Paste BL3 item codes');
+  paste.rows=3;paste.spellcheck=false;paste.maxLength=ttw?1040000:12000;
+  paste.placeholder=ttw?'WL(…) • one item per line':'BL3(…)  —  one item per line';
+  paste.setAttribute('aria-label',ttw?'Paste WL item codes':'Paste BL3 item codes');
   extra.hidden=true;
   extra.append(paste,button('Add codes',()=>{
     if(!loot.include.checked)return;
@@ -157,10 +160,10 @@ export function visitGear(row,choices,builds,current){
       for(const raw of codes){
         i++;
         const code=normalizeGear(raw);
-        if(!pool.has(code))additions.set(code,{name:'Pasted item · '+code.slice(4,11)+'…'+code.slice(-7,-1),code});
+        if(ttw||!pool.has(code))additions.set(ttw?Symbol():code,{name:'Pasted item · '+code.slice(4,11)+'…'+code.slice(-7,-1),code});
       }
       if(additions.size+pool.size>limit)throw Error('Only '+(limit-pool.size)+' spaces left.');
-      for(const item of additions.values())pool.set(item.code,item);
+      for(const [key,item] of additions)pool.set(key,item);
       paste.value='';
       extra.hidden=true;
       toggle.setAttribute('aria-expanded','false');
@@ -169,7 +172,7 @@ export function visitGear(row,choices,builds,current){
       status.textContent=additions.size+' added.'+(dupes?' '+dupes+' duplicates skipped.':'');
     }catch(e){status.textContent='Code '+i+' · '+e.message+' Nothing added.'}
   }));
-  box.append(el('p','Choose up to '+limit+' distinct items instead of the host’s gear or a build. Your other boosts stay selected. Codes may be modded.'),tools,extra,status,list);
+  box.append(el('p',ttw?'Choose up to '+limit+' items to replace the regular gear. Paste repeated codes for extra copies. The host game checks acceptance.':'Choose up to '+limit+' distinct items instead of the host’s gear or a build. Your other boosts stay selected. Codes may be modded.'),tools,extra,status,list);
   const cart={limit,size:()=>pool.size,has:code=>pool.has(code),
     add(item){if(current()&&pool.size<limit){pool.set(item.code,item);sync()}},
     remove(code){pool.delete(code);sync()}};
@@ -195,15 +198,15 @@ export function visitGear(row,choices,builds,current){
     clear.hidden=!picked;catalogButton.disabled=toggle.disabled=!enabled;
     status.textContent=enabled?'':'Turn on guest loot to choose items.';
     list.replaceChildren();
-    for(const {name,code} of pool.values()){
+    for(const [key,{name,code}] of pool.entries()){
       const li=el('li',null,'gear-row');
-      const remove=button('Remove',()=>cart.remove(code));
+      const remove=button('Remove',()=>cart.remove(key));
       remove.setAttribute('aria-label','Remove '+name);
       li.append(el('span',name),remove);list.append(li);
     }
   }
   return {sync,reset,selection(){
     if(paste.value.trim()){extra.hidden=false;paste.focus();throw Error('Select Add codes or clear the unsubmitted codes before reviewing.')}
-    return pool.size?[...pool.keys()]:undefined;
+    return pool.size?[...pool.values()].map(item=>item.code):undefined;
   },summary:()=>[...pool.values()].map(i=>i.name).join(' · ')};
 }

@@ -108,6 +108,7 @@ body.funk-trial{background:#101316!important;background-image:none!important;col
 .home-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .funk-trial .home-pair .button{padding:11px 8px!important;line-height:1.3;text-align:center}
 .funk-trial .home-pair .button.primary{font-size:16px}
+.home-join .home-pair>:last-child:nth-child(odd){grid-column:1/-1}
 .funk-trial .home-pair .button.secondary{color:var(--text)!important;background:var(--panel)!important}
 .funk-trial .home-pair .button:hover{border-color:var(--primary)!important;filter:brightness(1.12);transform:none}
 .home-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px}

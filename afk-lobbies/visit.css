@@ -144,3 +144,26 @@ body.visit-open {
 @media(max-width:570px) { .visit-build-fields { grid-template-columns: 1fr; } .visit-build-fields :is(input,select) { font-size: 16px; } }
 .visit-choice.using-build :is(.visit-amount, .visit-max, .visit-cap, .visit-fixed),
 .visit-choice.using-ranks :is(.visit-amount, .visit-cap, .visit-fixed) { display: none; }
+
+/* Keep the shared BL3 page unchanged outside the Wonderlands route. */
+body.ttw { --aqua:#f4cc7a; --orange:#ffb0cf; --line:#4f395b; --visit-accent:#ffd788;
+  background:radial-gradient(ellipse at top right,#432246,transparent 40rem),#19131f; }
+.ttw [hidden]{display:none!important}
+.ttw .visit-readiness{padding:12px 15px;margin:12px 0;color:#f9f1ff;background:#382541;border:1px solid #684578;border-radius:10px;font-size:14px;line-height:1.45}
+.ttw .visit-readiness[data-already="true"]{border-color:#daa85b;background:#392733}
+.ttw .visit-readiness strong{display:block;color:#ffd788}
+.ttw .visit-cap.ttw-note{display:block;line-height:1.4;color:#ffd788;white-space:normal}
+.ttw nav,.ttw .hostDetails,.ttw #list article,.ttw .visit-host-card,.ttw .visit-group{background:#241a2e}
+.ttw .empty{background:linear-gradient(120deg,#32203b,#241a2e);border-color:var(--line)}
+.ttw .game-switch a,.ttw .tools select,.ttw #refresh,.ttw .hostOffers li{background:#36243e;color:#fff4fe}
+.ttw .game-switch [aria-current="page"]{background:#513040;color:var(--aqua)}
+.ttw.visit-open{--visit-bg:#19131f;--visit-panel:#241a2e;--visit-surface:#382541;--visit-input:#19121f;--visit-control-line:#926fa1}
+.ttw #state.ok:before{box-shadow:0 0 10px #ffd78877}
+.ttw .choose { background:#ffd788; color:#241a2e; }
+.ttw #visit-page .visit-banner{background:url("./ttw-roll.webp") no-repeat 94% center / 25% auto,
+  linear-gradient(145deg,#421e48,#281832);color:#ffe5a7;justify-content:center;
+  padding-inline-end:31%;text-shadow:none;font-family:Georgia,serif;letter-spacing:0;line-height:1.12}
+.ttw .visit-banner strong{font:700 13px Arial,sans-serif;letter-spacing:.12em;margin-top:9px}
+@media (prefers-reduced-motion:reduce){
+ .ttw #visit-page .visit-banner{background-image:url("./ttw-die.png"),linear-gradient(145deg,#421e48,#281832)}
+}

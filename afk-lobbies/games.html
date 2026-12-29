@@ -34,9 +34,9 @@
 
 <link rel="stylesheet" href="./game-switch.css">
 <link rel="stylesheet" href="./directory.css?v=bl3-activity-1">
-<link rel="stylesheet" href="./visit.css?v=shared-layout-1">
+<link rel="stylesheet" href="./visit.css?v=ttw-visits-2b">
 <link rel="stylesheet" href="./guest-gear.css">
-<script type="module" src="./live/directory.mjs?v=bl3-activity-1"></script>
+<script type="module" src="./live/directory.mjs?v=ttw-visits-2b"></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to lobbies</a>
@@ -60,11 +60,12 @@
       <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
         <a href="./games.html" id="bl3-game-link" aria-current="page">Borderlands 3</a>
         <a href="./">Borderlands 4</a>
+        <a href="./games.html?game=ttw" id="ttw-game-link" data-game="ttw">Wonderlands</a>
       </div>
     </div>
     <section class="empty" id="unsupported-game" hidden>
       <h2>AFK listings are unavailable for this game</h2>
-      <p>Choose Borderlands 3 or Borderlands 4 above.</p>
+      <p>Choose Borderlands 3, Borderlands 4 or Wonderlands above.</p>
     </section>
     <div id="game-content">
       <p class="intro">Check open slots, boosts and loot, then search for the host’s exact SHiFT name in Borderlands 3. Guests don’t need to install any tools.</p>
@@ -163,11 +164,13 @@
             <button id="visit-clear" type="button" title="Keep only locked host offers">Clear optional</button>
           </div>
         </div>
+        <p class="visit-readiness" id="ttw-readiness" role="status" aria-live="polite" hidden></p>
         <div id="visit-options"></div>
       </form>
       <section id="visit-confirm" aria-labelledby="visit-confirm-title" hidden>
         <h2 id="visit-confirm-title" tabindex="-1">Review your visit</h2>
         <p id="visit-confirm-guest"></p>
+        <p class="visit-readiness" id="ttw-review-readiness" hidden></p>
         <div id="visit-summary"></div>
         <p id="visit-join-note">This request applies to one arrival. Join with the exact SHiFT name shown above.</p>
       </section>
