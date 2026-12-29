@@ -50,6 +50,18 @@
     #bl3-release-notes { margin-top: 1.2rem; border-top: 1px solid #554461; padding-top: 1.2rem; }
     .notes { padding-left: 1.2rem; }
     .notes li + li { margin-top: .4rem; }
+    #tobgun1 { margin-top: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); background: #2a2036; border-left: .3rem solid #e7bb7d; }
+    #tobgun1 .byline { margin: 0 0 .45rem; font-size: .9rem; color: #f4cc95; font-weight: 650; }
+    #tobgun1 h2 { font-size: clamp(1.55rem, 4vw, 2.1rem); }
+    #tobgun1 p { max-width: 76ch; line-height: 1.6; }
+    #tobgun1 > p:last-child { margin-bottom: 0; color: #fff1dc; }
+    @media (min-width: 53rem) {
+      #tobgun1 { display: grid; grid-template-columns: minmax(14rem, 1fr) 2.5fr; column-gap: clamp(1.5rem, 4vw, 3rem); }
+      #tobgun1 header { grid-row: 1 / span 3; }
+      #tobgun1 header + p { margin-top: 0; }
+      #tobgun1 p { margin-bottom: .35rem; }
+      #tobgun1 h2 a { display: block; width: fit-content; }
+    }
     #bl4-release-notes { margin-top: 1rem; }
     #bl4-release-notes p, #bl4-release-notes h3 { max-width: 78ch; }
     #bl4-release-notes h3 { margin-top: 1.4rem; }
@@ -70,6 +82,7 @@
         <a href="#bl3">Borderlands 3</a>
         <a href="#wonderlands">Wonderlands</a>
         <a href="#android">Android</a>
+        <a href="#tobgun1">Credits</a>
       </nav>
     </div>
     <aside class="visitors" aria-label="AFK lobby visitors">
@@ -96,6 +109,7 @@
       <a href="https://downloads.funkyoushift.com/msbt-v3.3.0/bl4-SHA256SUMS.txt">SHA-256 checksums for desktop downloads</a>
       <p class="help">Use the desktop app to host a lobby. Android and <a href="#pairing">Web Remote</a> control your PC from a phone or tablet.</p>
       <p class="help">PC setup requires Borderlands 4 and <a href="https://github.com/bl-sdk/oak2-mod-manager/releases/tag/v0.3" rel="noopener">oak2-mod-manager v0.3</a>. Restart the game after an SDK update. Live gameplay on Proton is unverified.</p>
+      <p class="help">Special thanks to <a href="#tobgun1">Tobgun1</a> for reviewing every MSBT release.</p>
       <a href="#bl4-release-notes">BL4 setup, mobile pairing and release notes</a>
     </section>
 
@@ -109,6 +123,7 @@
       <a href="https://downloads.funkyoushift.com/bl3-v0.7.1/bl3-SHA256SUMS.txt">SHA-256 checksums for BL3 downloads</a>
       <p class="help">The installer includes the SDK mod. Choose the standalone ZIP only if you manage the mod separately.</p>
       <p>If your Windows app reports <strong>Install failed</strong> in Updates or cannot find updates, close the app and run the 0.7.1 Windows installer above once. Future releases can be installed from the Updates tab.</p>
+      <p class="help"><a href="#tobgun1">Tobgun1</a> helped develop the BL3 app and its custom AFK boost targets.</p>
       <h3 id="bl3-release-notes">What's new in 0.7.1</h3>
       <ul class="notes">
         <li><strong>AFK travel guard.</strong> Watch for guest requests to change maps while players load and between boosts. Pause the guard before you move the party. Guests can still quit or disconnect.</li>
@@ -130,7 +145,17 @@
         <li><a href="https://github.com/funkyoushift/FunkYou-Downloads/releases/download/wonderlands-v0.1.0-rc.34/Wonderlands-Boosting-Tools-0.1.0-rc.34-win-x64.zip">Portable ZIP</a></li>
       </ul>
       <p>RC34 adds public AFK lobbies, Customize my visit and guest travel protection. Close the game and run Companion Setup for every installation you host from.</p>
+      <p class="help"><a href="#tobgun1">Tobgun1</a> helped develop Wonderlands Boosting Tools, including repairs for older item codes.</p>
       <p><a href="/wonderlands/">Wonderlands setup, AFK profiles and release notes</a></p>
+    </section>
+    <section id="tobgun1" aria-labelledby="thanks-title">
+      <header>
+        <p class="byline">A note from FunkYouSHiFT</p>
+        <h2 id="thanks-title">Thank you, <a href="https://github.com/Tobgun1">Tobgun1</a></h2>
+      </header>
+      <p>You helped me develop <strong>FunkYouBoostingTools for Borderlands&nbsp;3</strong> and <strong>Wonderlands Boosting Tools</strong>. Your work lets BL3 guests choose their own AFK boost targets and helps Wonderlands hosts repair older item codes with Give Serials.</p>
+      <p>With every <strong>MSBT</strong> release, you went through the app with a fine-toothed comb. You looked for security issues and risks to players. You found features that didn’t work and pointed out where the interface made things harder than they needed to be.</p>
+      <p>What meant the most to me was that you kept coming back, release after release. Your feedback shaped all three apps from the start. I couldn’t have made them this polished without you.</p>
     </section>
     <section id="bl4-release-notes" aria-labelledby="bl4-notes-title">
       <h2 id="bl4-notes-title">Borderlands 4 setup and release notes</h2>
