@@ -143,3 +143,123 @@ test('Wonderlands visits show Myth preset scope and save a lower Hero via Myth m
     await browser.close();
   }
 });
+
+test('Wonderlands guests can keep, replace, or skip a Myth preset and set a Skeleton Key minimum', async () => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  try {
+    const page = await browser.newPage({viewport: {width:320,height:800}, locale:'en-US'});
+    page.setDefaultTimeout(5000);
+    const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const gearCode = 'WL(BQAAAADAP4A78mFAgToEtPhIUnwYAQAACA==)';
+    const errors = [], submissions = [];
+    let defaultPreset = 'myth_gzo_modded';
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/*', route => {
+      const req = route.request();
+      const url = new URL(req.url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname.endsWith('/activity')) return route.fulfill({json:{ok:true,activity:{visits:1,customizations:0}}});
+      if (url.pathname === api) {
+        if (url.searchParams.get('view') === 'rankings') return route.fulfill({json:{ok:true,game:'ttw',rankings:[]}});
+        const serverTime = Date.now();
+        const offers = [
+          {id:'loot',value:2}, {id:'myth_rank',value:3500}, {id:defaultPreset,value:true},
+          {id:'myth_hero',value:4_947_015}, {id:'hero_stats',value:true}, {id:'skeleton_keys',value:500}
+        ];
+        return route.fulfill({json:{ok:true,game:'ttw',serverTime,lobbies:[{
+          id, hostName:'Preset host', openSlots:1, expiresAt:serverTime + 60_000, lootType:'unverified',
+          ttwVisits:2, ttwMythChoice:true, ttwGearLimit:2, offers, optional:offers.map(offer => offer.id),
+          adjustable:['loot','myth_rank','myth_hero','skeleton_keys']
+        }]}});
+      }
+      if (url.pathname === `${api}/ttw/${id}/visits`) {
+        submissions.push(req.postDataJSON());
+        return route.fulfill({json:{ok:true,visitTargets:true,visitGear:true,ttwVisits:2}});
+      }
+      if (req.method() !== 'GET' || !url.pathname.startsWith('/afk-lobbies/')) return route.abort();
+      return route.fulfill({path:path.join(root,url.pathname), ...(url.pathname.endsWith('.mjs') ? {contentType:'text/javascript'} : {})});
+    });
+
+    const form = page.locator('#visit-form');
+    const picker = form.getByRole('group', {name:'Ynot / GZO Myth preset'});
+    const summary = page.locator('#visit-summary');
+    const review = async () => {
+      await page.getByRole('button', {name:'Review visit'}).click();
+      await page.getByRole('heading', {name:'Review your visit'}).waitFor();
+    };
+    const save = async () => {
+      await page.getByRole('button', {name:'Save preferences'}).click();
+      await page.getByRole('heading', {name:'Preferences saved'}).waitFor();
+    };
+    const openVisit = async name => {
+      await page.goto(origin + ttw);
+      await page.getByRole('button', {name:'Customize my visit', exact:true}).click();
+      await form.getByRole('textbox', {name:'Your exact SHiFT display name'}).fill(name);
+    };
+    const edit = () => page.getByRole('button', {name:'Edit selection'}).click();
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+    await openVisit('Preset guest');
+    assert.equal(await picker.getByRole('radio').count(),4);
+    for (const points of ['2,400', '5,910', '21,100,089']) {
+      await picker.getByRole('radio',{name:new RegExp(`${points} points`)}).waitFor();
+    }
+    const modded = picker.getByRole('radio',{name:/^Modded Myth.*Host default/});
+    assert.equal(await modded.isChecked(),true);
+    assert.match(await picker.textContent(),/higher node ranks stay/);
+    await form.getByRole('checkbox',{name:'Myth Rank target (XP only)',exact:true}).waitFor();
+    await form.getByRole('checkbox',{name:/^Hero via Myth/}).waitFor();
+    await form.getByRole('checkbox',{name:'Spend available Hero Points',exact:true}).waitFor();
+    assert.equal(await fits(),true);
+    await review();
+    assert.match(await summary.textContent(),/Modded Myth · Host default · 5,910 points/);
+    assert.equal(await page.getByRole('button',{name:'Save preferences'}).isVisible(),false);
+    assert.equal(submissions.length,0);
+    await edit();
+    await modded.press('ArrowRight');
+    const crazy = picker.getByRole('radio',{name:/^Crazy modded Myth/});
+    assert.equal(await crazy.isChecked(),true);
+    await review();
+    assert.match(await summary.textContent(),/Crazy modded Myth · 21,100,089 points/);
+    assert.match(await page.locator('#ttw-review-readiness').textContent(),/Crazy modded Myth/);
+    assert.equal(await fits(),true);
+    await save();
+    assert.deepEqual(submissions[0].skip,[]);
+    assert.deepEqual(submissions[0].targets,{myth_preset:'myth_gzo_crazy'});
+
+    await page.setViewportSize({width:1280,height:800});
+    defaultPreset = 'myth_gzo_crazy';
+    await openVisit('Another preset guest');
+    const skip = picker.getByRole('radio',{name:'Skip this preset'});
+    await page.getByRole('button',{name:'Clear optional'}).click();
+    assert.equal(await skip.isChecked(),true);
+    await page.getByRole('button',{name:'Use host defaults'}).click();
+    assert.equal(await crazy.isChecked(),true);
+    assert.equal(await fits(),true);
+    await picker.getByRole('radio',{name:/^Max legit Myth/}).check();
+    await form.getByRole('checkbox',{name:'Max Skeleton Keys',exact:true}).uncheck();
+    await form.getByRole('spinbutton',{name:'Skeleton Keys target',exact:true}).fill('42');
+    await form.getByRole('button',{name:'Paste codes'}).click();
+    await form.getByRole('textbox',{name:'Paste WL item codes'}).fill(gearCode);
+    await form.getByRole('button',{name:'Add codes'}).click();
+    await review();
+    assert.match(await summary.textContent(),/Max legit Myth · 2,400 points/);
+    assert.match(await summary.textContent(),/Skeleton Keys42/);
+    await save();
+    assert.deepEqual(submissions[1].skip,[]);
+    assert.deepEqual(submissions[1].targets,{myth_preset:'myth_gzo_legit',skeleton_keys:42});
+    assert.deepEqual(submissions[1].gear,[gearCode]);
+
+    await openVisit('Skip preset guest');
+    await skip.check();
+    await form.getByRole('checkbox',{name:'Skeleton Keys',exact:true}).uncheck();
+    await review();
+    assert.match(await summary.textContent(),/Ynot \/ GZO Myth presetSkip/);
+    await save();
+    assert.deepEqual(submissions[2].skip,['myth_gzo_crazy','skeleton_keys']);
+    assert.equal(Object.hasOwn(submissions[2],'targets'),false);
+    assert.deepEqual(errors,[]);
+  } finally {
+    await browser.close();
+  }
+});

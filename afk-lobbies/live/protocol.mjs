@@ -1,4 +1,4 @@
-import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,ttwMetadata,verifyWonderlandsItems} from './ttw-items.mjs?v=ttw-myth-1';
+import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,TTW_MYTH_PRESETS,ttwMetadata,ttwMythOffer,verifyWonderlandsItems} from './ttw-items.mjs?v=ttw-myth-2';
 import {BL3_MAX_GEAR,checkGear} from './guest-items.mjs?v=bl3-gear-1';
 export const API_PATH = '/afk-lobbies/api/v1/lobbies';
 export const LEASE_MS = 90_000;
@@ -119,6 +119,8 @@ export function normalizeListing(game, input) {
       adjustable.some(id => !optional.includes(id) || (game === 'bl3'
         ? ['level','mayhem'].includes(id) || GAMES[game].offers[id][1] === true
         : metadata.ttwVisits !== TTW_VISITS || !TTW_AMOUNTS.includes(id)))) throw new TypeError('Invalid adjustable offers.');
+  if (seen.has('skeleton_keys') && !adjustable.includes('skeleton_keys'))
+    throw new TypeError('Skeleton Keys must be optional and adjustable.');
   const distinct = input.distinctLootCount;
   const distinctLootCount = game === 'bl3' && seen.has('loot') &&
     Number.isSafeInteger(distinct) && distinct > 0 && distinct <= GAMES.bl3.offers.loot[1] ? distinct : undefined;
@@ -168,24 +170,31 @@ export function preferences(listing, skip, targets = {}, build = undefined, gear
   if (!Array.isArray(skip) || !targets || typeof targets !== 'object' || Array.isArray(targets))
     throw new TypeError('Invalid visit preferences.');
   const ids = skip.length ? normalizeSkip(listing, skip) : [];
-  const amounts = {};
+  const choices = {};
   for (const id of Object.keys(targets).sort()) {
     const value = targets[id];
+    if (id === 'myth_preset') {
+      const offeredPreset = ttwMythOffer(listing);
+      if (!offeredPreset || ids.includes(offeredPreset) || !TTW_MYTH_PRESETS.includes(value))
+        throw new TypeError('Choose a supported Wonderlands Myth preset or skip the offered preset.');
+      choices[id] = value;
+      continue;
+    }
     const max = listing.offers.find(offer => offer.id === id)?.value;
     if (!listing.adjustable?.includes(id) || ids.includes(id) || !Number.isSafeInteger(max) ||
         !Number.isSafeInteger(value) || value < 1 || value > max) throw new TypeError('Invalid visit amount.');
-    amounts[id] = value;
+    choices[id] = value;
   }
   if (gear !== undefined) {
-    if (build !== undefined || ids.includes('loot') || Object.hasOwn(amounts,'loot'))
+    if (build !== undefined || ids.includes('loot') || Object.hasOwn(choices,'loot'))
       throw new TypeError('Choose either a build, custom items, or host loot.');
-    return {skip:ids, targets:amounts, gear:listing.ttwVisits === TTW_VISITS
+    return {skip:ids, targets:choices, gear:listing.ttwVisits === TTW_VISITS
       ? verifyWonderlandsItems(gear,listing.ttwGearLimit) : checkGear(gear,listing.gearLimit)};
   }
-  if (build === undefined) return { skip: ids, targets: amounts };
-  if (ids.includes('loot') || Object.hasOwn(amounts, 'loot'))
+  if (build === undefined) return { skip: ids, targets: choices };
+  if (ids.includes('loot') || Object.hasOwn(choices, 'loot'))
     throw new TypeError('A build replaces the loot selection. Clear the custom loot amount or skip.');
-  return { skip: ids, targets: amounts, build:buildChoice(listing, build) };
+  return { skip: ids, targets: choices, build:buildChoice(listing, build) };
 }
 
 export async function visitKey(session, displayName) {

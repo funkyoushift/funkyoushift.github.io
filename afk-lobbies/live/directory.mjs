@@ -1,6 +1,7 @@
 import { visitBuilds } from './visit-builds.mjs';
 import { browseGear, visitGear } from './gear-picker.mjs?v=game-pages-1';
-import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=ttw-myth-1';
+import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=ttw-myth-2';
+import { TTW_MYTH_PRESETS, ttwMythOffer } from './ttw-items.mjs?v=ttw-myth-2';
 
 const requested = new URLSearchParams(location.search).get('game');
 // Older cached games.html did not set data-game.
@@ -28,12 +29,18 @@ let directoryScroll = 0;
 let rankingRequest = 0;
 let lastRankingRefresh = 0;
 
-const mythAllocations = ['myth','myth_gzo_legit','myth_gzo_modded','myth_gzo_crazy','myth_hero'];
+const mythPresets = {
+  myth_gzo_legit: ['Max legit Myth', 2_400],
+  myth_gzo_modded: ['Modded Myth', 5_910],
+  myth_gzo_crazy: ['Crazy modded Myth', 21_100_089]
+};
+const mythAllocations = ['myth', ...TTW_MYTH_PRESETS, 'myth_hero'];
 const visitGroups = game === 'ttw' ? [
   ['Gear', ['loot','backpack']],
   ['Character', ['level','class','class_earned','hero_stats','hero_max','sdus','equipment','skills']],
   ['Myth', ['myth_rank', ...mythAllocations]],
-  ['Currencies', ['gold','wallet','moon_orbs','lost_souls']]
+  ['Currencies', ['gold','wallet','moon_orbs','lost_souls']],
+  ['Keys', ['skeleton_keys']]
 ] : [
   ['Guest loot', ['loot']],
   ['Guardian Rank', ['guardian', 'guardian_tokens', 'guardian_stats']],
@@ -50,13 +57,15 @@ const visitLabel = (offer, row) => ({
 
 const level40Labels = {
   hero_max:'Max Hero stats', hero_stats:'Spend Hero Points', myth_rank:'Myth XP', myth:'Myth minimum',
-  myth_gzo_legit:'Max legit Myth', myth_gzo_modded:'Modded Myth', myth_gzo_crazy:'Crazy modded Myth',
+  ...Object.fromEntries(TTW_MYTH_PRESETS.map(id => [id, mythPresets[id][0]])),
   myth_hero:'Hero via Myth'
 };
+const includesOffer = choice => choice.preset ? Boolean(choice.preset.selected()) : choice.include.checked;
+
 function updateReadiness(choices, target) {
   const note = byId(target);
   if (game !== 'ttw' || !note) return;
-  const selected = choices.filter(c=>c.include.checked);
+  const selected = choices.filter(includesOffer);
   const dependent = selected.filter(c=>level40Labels[c.offer.id]);
   const leveling = choices.find(c=>['class','class_earned','level'].includes(c.offer.id));
   const level = leveling?.include.checked
@@ -71,17 +80,52 @@ function updateReadiness(choices, target) {
   const reason = needs40
     ? context + ' Keep these choices if you are already level 40. The host skips them below level 40.'
     : 'Your plan includes leveling. The game checks your level when each step runs.';
-  const heading = 'Level 40 required · ' + dependent.map(c=>level40Labels[c.offer.id]).join(' · ');
+  const heading = 'Level 40 required · ' + dependent.map(c=>level40Labels[c.preset?.selected() ?? c.offer.id]).join(' · ');
   if (note.hidden) note.replaceChildren();
   else if (note.textContent !== heading + reason)
     note.replaceChildren(element('strong',heading),document.createTextNode(reason));
   if (target === 'ttw-readiness') {
     for (const c of choices.filter(c=>level40Labels[c.offer.id])) {
       const label = c.line.querySelector('.ttw-note');
-      label.hidden = !c.include.checked;
+      label.hidden = !includesOffer(c);
       label.textContent = needs40 ? 'Already level 40? Keep this selected. Otherwise it will be skipped.' : 'Requires level 40';
     }
   }
+}
+
+function mythChoice(offer) {
+  const labelText = 'Ynot / GZO Myth preset';
+  const line = element('div', null, 'visit-choice visit-myth');
+  const picker = element('fieldset');
+  const guide = element('p', 'Each preset sets minimum node ranks. Your higher node ranks stay.', 'visit-myth-guide');
+  const hint = element('span', 'Requires level 40', 'visit-cap ttw-note');
+  guide.id = 'visit-myth-guide';
+  hint.id = 'visit-myth-level';
+  picker.setAttribute('aria-describedby', `${guide.id} ${hint.id}`);
+  const options = element('div', null, 'visit-myth-options');
+  const inputs = new Map();
+  for (const id of [...TTW_MYTH_PRESETS, '']) {
+    const label = element('label', null, 'visit-myth-option');
+    const input = element('input');
+    Object.assign(input, {type:'radio', name:'visit-myth-preset', value:id, checked:id === offer.id});
+    const detail = element('span', null, 'visit-myth-detail');
+    if (id) {
+      const [title, points] = mythPresets[id];
+      detail.append(element('span', title), element('span', `${number(points)} points`, 'visit-cap'));
+      if (id === offer.id) detail.append(element('span', 'Host default', 'visit-myth-default'));
+    } else {
+      detail.append(element('span', 'Skip this preset'));
+    }
+    label.append(input, detail);
+    options.append(label);
+    inputs.set(id, input);
+  }
+  picker.append(element('legend', labelText), guide, hint, options);
+  line.append(picker);
+  return { offer, line, labelText, preset: {
+    selected: () => picker.querySelector('input:checked').value,
+    reset: on => { inputs.get(on ? offer.id : '').checked = true; }
+  } };
 }
 
 function visitChoice(offer, row) {
@@ -264,7 +308,9 @@ function customize(row, trigger, push = true) {
   const jump = byId('visit-focus');
   const defaults = byId('visit-defaults');
   const version = ++visitVersion;
-  const choices = row.offers.map(offer => visitChoice(offer, row));
+  const defaultPreset = ttwMythOffer(row);
+  const choices = row.offers.map(offer => offer.id === defaultPreset ? mythChoice(offer) : visitChoice(offer, row));
+  const preset = choices.find(choice => choice.preset)?.preset;
   const isCurrent = () => activeVisit && version === visitVersion;
   let prior;
   let selection;
@@ -299,21 +345,22 @@ function customize(row, trigger, push = true) {
     updateReadiness(choices,'ttw-readiness');
     builds?.sync();
     gear?.sync();
-    const selected = choices.filter(choice => choice.include.checked).length;
+    const selected = choices.filter(includesOffer).length;
     byId('visit-count').textContent = `${selected} of ${choices.length} selected`;
   }
   function setAll(on) {
     builds?.reset();
     gear?.reset();
     for (const choice of choices) {
+      choice.preset?.reset(on);
       if (choice.optional) choice.include.checked = on;
       if (on && choice.setMax) choice.setMax(true);
       choice.sync?.();
     }
     updateCount();
   }
-  for (const choice of choices) choice.include.onchange = () => {
-    if (choice.offer.id==='loot' && !choice.include.checked) builds?.reset();
+  for (const choice of choices) (choice.include ?? choice.line).onchange = () => {
+    if (choice.offer.id==='loot' && !includesOffer(choice)) builds?.reset();
     choice.sync?.();
     updateCount();
   };
@@ -350,9 +397,11 @@ function customize(row, trigger, push = true) {
     try {
       const key = await visitKey(row.id, displayName);
       if (!isCurrent()) return;
-      const skip = choices.filter(choice => !choice.include.checked).map(choice => choice.offer.id);
+      const skip = choices.filter(choice => !includesOffer(choice)).map(choice => choice.offer.id);
       const targets = Object.fromEntries(choices.filter(c => c.amount && c.include.checked && !c.max.checked)
         .map(c => [c.offer.id, c.amount.valueAsNumber]));
+      const presetId = preset?.selected();
+      if (presetId && presetId !== defaultPreset) targets.myth_preset = presetId;
       const build = builds?.reference();
       const codes = gear?.selection();
       if (build || codes) delete targets.loot;
@@ -364,10 +413,19 @@ function customize(row, trigger, push = true) {
       heading.textContent = 'Review your visit';
       updateReadiness(choices,'ttw-review-readiness');
       byId('visit-confirm-guest').textContent = displayName + ' joining ' + row.hostName;
-      byId('visit-summary').replaceChildren(...groupChoices(choices, ({offer, optional}) => {
+      byId('visit-summary').replaceChildren(...groupChoices(choices, ({offer, optional, labelText, preset}) => {
         const skipped = visit.skip.includes(offer.id);
         const value = visit.targets[offer.id] ?? offer.value;
         const item = element('div', null, 'visit-summary-row');
+        if (preset) {
+          const presetId = visit.targets.myth_preset ?? offer.id;
+          const [title, points] = mythPresets[presetId];
+          const defaultLabel = presetId === offer.id ? ' · Host default' : '';
+          const summary = `${title}${defaultLabel} · ${number(points)} points · At level 40`;
+          item.append(element('span', labelText), element('strong', skipped ? 'Skip' : summary,
+            skipped ? 'visit-skipped' : undefined));
+          return item;
+        }
         if (offer.id === 'loot' && visit.gear) {
           const summary = element('strong',gear.summary());
           if (game === 'bl3') summary.classList.add('bl3-gear-scroll');
@@ -409,7 +467,7 @@ function customize(row, trigger, push = true) {
       message.textContent = 'This lobby is no longer listed. Go back and refresh before joining.';
       return;
     }
-    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults, listing.gearLimit, listing.ttwVisits, listing.ttwGearLimit]);
+    const terms = listing => JSON.stringify([listing.offers, listing.optional, listing.adjustable, listing.builds, listing.buildLootOnly, listing.buildDefaults, listing.gearLimit, listing.ttwVisits, listing.ttwGearLimit, listing.ttwMythChoice]);
     if (terms(current) !== terms(row)) {
       message.textContent = 'The host changed the offer. Go back and open the current listing before joining.';
       return;
@@ -418,18 +476,18 @@ function customize(row, trigger, push = true) {
     const {key, skip, targets, build, signature, gear:items} = selection;
     if (prior?.signature !== signature) prior = {signature, requestId:crypto.randomUUID(), startedAt:Date.now()};
     try {
-      const numeric = Object.keys(targets).length > 0;
+      const hasTargets = Object.keys(targets).length > 0;
       const response = await fetch(`${API_PATH}/${game}/${row.id}/visits`, {
         method:'POST', credentials:'omit', redirect:'error', cache:'no-store', signal:AbortSignal.timeout(8_000),
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(numeric ? {targets} : {}), ...(build ? {build} : {}), ...(items ? {gear:items} : {})}),
+        body:JSON.stringify({guestKey:key, requestId:prior.requestId, skip, ...(hasTargets ? {targets} : {}), ...(build ? {build} : {}), ...(items ? {gear:items} : {})}),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'The request could not be saved.');
       if (row.ttwVisits && result.ttwVisits !== row.ttwVisits) throw Error('This directory could not confirm Wonderlands visits.');
       if (build && result.visitBuilds !== true) throw Error('This directory could not confirm your build.');
       if (items && result.visitGear !== true) throw Error('Your items were not confirmed. Refresh before joining.');
-      if (numeric && result.visitTargets !== true) throw new Error('This directory could not confirm your amounts.');
+      if (hasTargets && result.visitTargets !== true) throw new Error('This directory could not confirm your selected targets.');
       if (!isCurrent()) return;
       void refreshActivity();
       heading.textContent = 'Preferences saved';

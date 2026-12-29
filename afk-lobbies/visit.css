@@ -153,6 +153,25 @@ body.ttw { --aqua:#f4cc7a; --orange:#ffb0cf; --line:#4f395b; --visit-accent:#ffd
 .ttw .visit-readiness[data-already="true"]{border-color:#daa85b;background:#392733}
 .ttw .visit-readiness strong{display:block;color:#ffd788}
 .ttw .visit-cap.ttw-note{display:block;line-height:1.4;color:#ffd788;white-space:normal}
+.visit-myth fieldset { width: 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.visit-myth legend { padding: 0; font-weight: 750; }
+.visit-myth-guide { margin: 4px 0; color: var(--visit-muted); font-size: 13px; }
+.visit-myth-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 9px 0 3px; }
+.visit-choice .visit-myth-option {
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: 1px solid var(--visit-control-line);
+  border-radius: 8px;
+  background: var(--visit-input);
+  cursor: pointer;
+}
+.visit-choice .visit-myth-option:has(:checked) { border-color: var(--visit-accent); background: var(--visit-surface); }
+.visit-choice .visit-myth-option:has(:focus-visible) { outline: 2px solid var(--visit-accent); outline-offset: 1px; }
+.visit-myth-option input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--visit-accent); }
+.visit-myth-detail { font-size: 14px; overflow-wrap: anywhere; }
+.visit-myth-default { display: block; color: var(--visit-accent); font-size: 12px; }
+@media (max-width: 420px) { .visit-myth-options { grid-template-columns: minmax(0, 1fr); } }
 .ttw nav,.ttw .hostDetails,.ttw #list article,.ttw .visit-host-card,.ttw .visit-group{background:#241a2e}
 .ttw .empty{background:linear-gradient(120deg,#32203b,#241a2e);border-color:var(--line)}
 .ttw .game-switch a,.ttw .tools select,.ttw #refresh,.ttw .hostOffers li{background:#36243e;color:#fff4fe}

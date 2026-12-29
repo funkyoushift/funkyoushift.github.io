@@ -1,18 +1,20 @@
 // The website checks the same WL envelope used by gear-item-card.js. Native
 // acceptance, short-footer repair and recipient verification stay on the host.
 export const TTW_VISITS = 2;
-export const TTW_AMOUNTS = ['level','gold','moon_orbs','lost_souls','myth','myth_rank','myth_hero','loot'];
-const mythOptions = {
+export const TTW_AMOUNTS = ['level','gold','moon_orbs','lost_souls','skeleton_keys','myth','myth_rank','myth_hero','loot'];
+const mythPresets = {
   myth_gzo_legit: ['Ynot / GZO Max legit Myth · 2,400-point preset', true],
   myth_gzo_modded: ['Ynot / GZO Modded Myth · 5,910-point preset', true],
-  myth_gzo_crazy: ['Ynot / GZO Crazy modded Myth · 21,100,089-point preset', true],
-  myth_hero: ['Hero via Myth · minimum per Hero node (six nodes)', 4_947_015]
+  myth_gzo_crazy: ['Ynot / GZO Crazy modded Myth · 21,100,089-point preset', true]
 };
+export const TTW_MYTH_PRESETS = Object.freeze(Object.keys(mythPresets));
 export const TTW_EXTRA = {
   class_earned: ['Level 40 and spend available skill points', true],
   hero_max: ['Max Hero stats (Modded) · Hero Points may go negative', true],
   myth_rank: ['Myth Rank target (XP only)', 2_147_483_647],
-  ...mythOptions
+  skeleton_keys: ['Skeleton Keys', 2_147_483_647],
+  myth_hero: ['Hero via Myth · minimum per Hero node (six nodes)', 4_947_015],
+  ...mythPresets
 };
 
 const table = Array.from({length:256}, (_, index) => {
@@ -54,22 +56,35 @@ export function verifyWonderlandsItems(gear, limit) {
   });
 }
 
-// This identifier never appears on BL3 or an older Wonderlands listing.
+export function ttwMythOffer({ttwVisits, ttwMythChoice, offers, optional}) {
+  if (ttwVisits !== TTW_VISITS || ttwMythChoice !== true) return undefined;
+  const presets = offers.filter(({id}) => TTW_MYTH_PRESETS.includes(id));
+  const offer = presets[0];
+  if (presets.length === 1 && offer.value === true && optional?.includes(offer.id)) return offer.id;
+}
+
+// These fields never appear on BL3 or an older Wonderlands listing.
 export function ttwMetadata(game, input, offers, optional) {
-  const {ttwVisits, ttwGearLimit} = input;
-  if (ttwVisits === undefined && ttwGearLimit === undefined) {
+  const {ttwVisits, ttwGearLimit, ttwMythChoice} = input;
+  if (ttwVisits === undefined && ttwGearLimit === undefined && ttwMythChoice === undefined) {
     if (game === 'ttw' && offers.some(o => Object.hasOwn(TTW_EXTRA, o.id)))
       throw new TypeError('Use the current Wonderlands visit protocol for this profile.');
     return {};
   }
   if (game !== 'ttw' || ttwVisits !== TTW_VISITS)
     throw new TypeError('Unsupported Wonderlands visit protocol.');
-  if (offers.some(({id}) => Object.hasOwn(mythOptions, id) && !optional.includes(id)))
+  if (offers.some(({id}) => (id === 'myth_hero' || TTW_MYTH_PRESETS.includes(id)) && !optional.includes(id)))
     throw new TypeError('Myth preset and Hero via Myth offers must be skippable.');
-  if (ttwGearLimit === undefined) return {ttwVisits};
+  const metadata = {ttwVisits};
+  if (ttwMythChoice !== undefined) {
+    if (!ttwMythOffer({ttwVisits,ttwMythChoice,offers,optional}))
+      throw new TypeError('Myth preset selection requires one optional GZO preset offer.');
+    metadata.ttwMythChoice = true;
+  }
+  if (ttwGearLimit === undefined) return metadata;
   const draw = offers.find(o => o.id === 'loot')?.value;
   if (!Number.isSafeInteger(draw) || !Number.isSafeInteger(ttwGearLimit) || ttwGearLimit < 1 ||
       ttwGearLimit > draw || !optional.includes('loot') || input.lootType !== 'unverified')
     throw new TypeError('Guest items require an optional Wonderlands item list.');
-  return {ttwVisits,ttwGearLimit};
+  return {...metadata,ttwGearLimit};
 }
