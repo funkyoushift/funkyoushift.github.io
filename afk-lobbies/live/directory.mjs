@@ -536,7 +536,6 @@ function render() {
 }
 
 async function refreshRankings() {
-  if (game === 'ttw') return;
   const sequence = ++rankingRequest;
   const metric = byId('game-rankings-metric').value;
   const message = byId('game-rankings-status');
@@ -566,6 +565,7 @@ async function refreshRankings() {
     table.hidden = !rows.length;
     message.textContent = rows.length
       ? `Showing ${number(rows.length)} of ${number(data.total)} ranked hosts for ${title}.`
+      : game === 'ttw' ? 'No ranked visits yet. Hosts appear after the first new guest joins a shared run.'
       : `No hosts have opted in to the ${title} rankings yet.`;
   } catch {
     if (sequence !== rankingRequest) return;
@@ -655,7 +655,7 @@ if (game === 'bl3' && requested === 'ttw') {
   byId('game-title').textContent = 'Choose a game';
   byId(game + '-game-link').removeAttribute('aria-current');
   byId('game-content').hidden = true;
-  if (game === 'bl3') byId('game-rankings-link').hidden = true;
+  byId('game-rankings-link').hidden = true;
   byId('unsupported-game').hidden = false;
   state.hidden = true;
 } else {
@@ -663,10 +663,8 @@ if (game === 'bl3' && requested === 'ttw') {
   void refreshActivity(true);
   filter.addEventListener('change', render);
   refreshButton.addEventListener('click', refresh);
-  if (game === 'bl3') {
-    byId('game-rankings-refresh').addEventListener('click', refreshRankings);
-    byId('game-rankings-metric').addEventListener('change', refreshRankings);
-  }
+  byId('game-rankings-refresh').addEventListener('click', refreshRankings);
+  byId('game-rankings-metric').addEventListener('change', refreshRankings);
   if (history.state?.afkVisitId) history.replaceState(null, '', location.pathname + location.search);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

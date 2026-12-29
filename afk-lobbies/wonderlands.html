@@ -36,13 +36,14 @@
 <link rel="stylesheet" href="./directory.css?v=bl3-activity-1">
 <link rel="stylesheet" href="./visit.css?v=ttw-visits-2b">
 <link rel="stylesheet" href="./guest-gear.css?v=bl3-gear-1">
-<script type="module" src="./live/directory.mjs?v=game-pages-1"></script>
+<script type="module" src="./live/directory.mjs?v=ttw-rankings-1"></script>
 </head>
 <body class="ttw" data-game="ttw">
 <a class="skip" href="#main-content">Skip to lobbies</a>
 <nav aria-label="Main navigation"><div class="bar">
   <a class="logo" href="/">FUNKYOUSHIFT<span>.</span></a>
   <span id="visit-nav-label" hidden>AFK Lobbies</span>
+  <a href="#leaderboard" id="game-rankings-link" aria-label="Wonderlands AFK leaderboard">Leaderboard</a>
   <a href="/wonderlands/">Host a lobby</a>
   <a href="/borderlands-resources.html">Tools</a>
   <a href="/borderlands-discord.html">Discord</a>
@@ -112,6 +113,25 @@
         <p>Check the host’s open slots and offers. To use the full preset, join through SHiFT without customizing. To change the preset, enter your exact SHiFT display name and save your choices before joining. Some boosts require level 40.</p>
         <p>Want to host instead? See the <a href="/wonderlands/#setup">Windows setup guide</a> and <a href="/wonderlands/#profiles">AFK profiles</a>.</p>
       </details></div>
+      <section id="leaderboard" class="leaderboard" aria-labelledby="game-rankings-heading">
+        <div class="leader-head">
+          <h2 id="game-rankings-heading">Wonderlands AFK leaderboard</h2>
+          <div class="leader-controls">
+            <label for="game-rankings-metric">Rank by <select id="game-rankings-metric">
+              <option value="joins">Guest visits</option>
+              <option value="items">Verified items</option>
+              <option value="runs">Tracked runs</option>
+            </select></label>
+            <button type="button" id="game-rankings-refresh">Refresh rankings</button>
+          </div>
+        </div>
+        <p>Ranks hosts who opt in when listing a run. Rejoins count as visits. Item totals come from deliveries reported by the host.</p>
+        <p id="game-rankings-status" class="leader-status" role="status">Loading rankings…</p>
+        <table id="game-rankings-table" class="game-rankings-table" aria-labelledby="game-rankings-heading" hidden>
+          <thead><tr><th scope="col">Rank</th><th scope="col">SHiFT host</th><th scope="col">Visits</th><th scope="col">Verified items</th><th scope="col">Runs</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
     </div>
   </div>
   <section id="visit-page" aria-labelledby="visit-title" hidden>
