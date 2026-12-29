@@ -17,7 +17,8 @@ if (game === 'ttw') {
   byId('game-title').textContent = title;
   byId('game-rankings-link').hidden = true;
   byId('leaderboard').hidden = true;
-  document.querySelector('.activity').hidden = true;
+  document.querySelector('.activity').setAttribute('aria-label', 'Wonderlands website activity');
+  byId('activity-period').textContent = 'Wonderlands totals since December 29, 2026.';
   document.querySelector('.intro').textContent = 'Customize your visit before joining. Find the host by SHiFT name in Wonderlands. Already in the lobby? Ask the host for a one-off run.';
 }
 byId('browse-gear').onclick=()=>browseGear();
@@ -590,10 +591,9 @@ async function refreshRankings() {
 
 let lastActivity, nextActivityRead=0;
 async function refreshActivity(countLoad=false) {
-  if (game === 'ttw') return;
   nextActivityRead=Date.now()+300_000;
   try {
-    const response=await fetch(API_PATH+'/bl3/activity',{
+    const response=await fetch(API_PATH+'/'+game+'/activity',{
       credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
       signal:AbortSignal.timeout(8000),
       ...(countLoad ? {method:'POST',headers:{'Content-Type':'application/json'},body:'{}',keepalive:true} : {})

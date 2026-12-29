@@ -29,12 +29,18 @@ class PageParser(HTMLParser):
         self.metadata: dict[str, str] = {}
         self.noindex = False
         self.references: list[str] = []
+        self.game_links: list[str] = []
+        self._game_switch_depth = 0
         self.json_ld: list[str] = []
         self._json_depth = 0
         self._json_buffer: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "div" and (self._game_switch_depth or "game-switch" in (values.get("class") or "").split()):
+            self._game_switch_depth += 1
+        if tag == "a" and self._game_switch_depth:
+            self.game_links.append(values.get("href") or "")
         if tag == "title":
             self.title_depth += 1
         elif tag == "h1":
@@ -60,6 +66,8 @@ class PageParser(HTMLParser):
             self.references.extend(item.strip().split()[0] for item in values["srcset"].split(","))
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self._game_switch_depth:
+            self._game_switch_depth -= 1
         if tag == "title" and self.title_depth:
             self.title_depth -= 1
         elif tag == "script" and self._json_depth:
@@ -145,6 +153,9 @@ def main() -> int:
     for page in pages:
         parser = PageParser()
         parser.feed((ROOT / page).read_text(encoding="utf-8"))
+        if page in {"afk-lobbies/index.html", "afk-lobbies/games.html"}:
+            if parser.game_links != ["./games.html", "./games.html?game=ttw", "./"]:
+                errors.append(f"{page}: expected lobby tabs in Borderlands 3, Wonderlands, Borderlands 4 order")
         if not parser.title.strip():
             errors.append(f"{page}: missing title")
         if parser.h1_count != 1:
