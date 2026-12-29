@@ -20,6 +20,8 @@ Guests join in game without installing the hosting tools. Listings change live. 
 
 ## Tools and help
 
+- [Wonderlands Boosting Tools](https://www.funkyoushift.com/wonderlands/) — Windows hosting tools, local AFK profiles, gear delivery and setup.
+
 - [Tools and current downloads](https://www.funkyoushift.com/borderlands-resources.html) — Use the page for current versions, supported platforms and install instructions. BL3 FunkYouBoostingTools includes level 72 Community Builds. Borderlands 4 Modding Tools — Powered by Funk (MSBT, original project by Mattmab) includes desktop hosting and an Android companion. Back up saves before editing.
 - [Borderlands modding guide](https://www.funkyoushift.com/borderlands-modding.html) — Getting started with modded weapons, saves and SDK mods. Third-party tools belong to their creators.
 - [Borderlands Discord](https://www.funkyoushift.com/borderlands-discord.html) — Trading, build questions and gear help. Include the game and platform and follow the server rules.
