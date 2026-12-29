@@ -310,3 +310,7 @@ Run python validate_site.py and python scripts/check-bl4-download-parity.py. Whe
 ## 2026-12-29 — Wonderlands lobby and Windows guide
 
 Use /wonderlands/ for the host guide and /afk-lobbies/wonderlands.html for visitors. The old games.html?game=ttw link points to the visitor directory. The exact query has a Cloudflare redirect, and the shared script handles old links with extra parameters before starting the page visit counter. Keep games.html for BL3 and /afk-lobbies/ for BL4. The BL3 and Wonderlands pages share directory.mjs and gear-picker.mjs. Keep their common controls in sync and set the correct data-game on each body. Use python validate_site.py and node --test tools/test-lobby-pages.cjs for tab, route, activity and catalog checks. Keep the two llms.txt files aligned with the sitemap.
+
+### Wonderlands RC35 · Hotfix 4
+
+The current installer and portable links appear on /wonderlands/, /downloads/#wonderlands and /borderlands-resources.html#wonderlands-tools. The Wonderlands guide also carries the SoftwareApplication version and installer URL. Keep the RC34 notes under Previous release. Update /wonderlands/latest.json using the published installer’s exact URL, size and checksum.
