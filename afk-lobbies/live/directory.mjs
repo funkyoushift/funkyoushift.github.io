@@ -1,6 +1,6 @@
 import { visitBuilds } from './visit-builds.mjs';
 import { browseGear, visitGear } from './gear-picker.mjs?v=game-pages-1';
-import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=bl3-gear-1';
+import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=ttw-myth-1';
 
 const requested = new URLSearchParams(location.search).get('game');
 // Older cached games.html did not set data-game.
@@ -28,10 +28,11 @@ let directoryScroll = 0;
 let rankingRequest = 0;
 let lastRankingRefresh = 0;
 
+const mythAllocations = ['myth','myth_gzo_legit','myth_gzo_modded','myth_gzo_crazy','myth_hero'];
 const visitGroups = game === 'ttw' ? [
   ['Gear', ['loot','backpack']],
   ['Character', ['level','class','class_earned','hero_stats','hero_max','sdus','equipment','skills']],
-  ['Myth', ['myth_rank','myth']],
+  ['Myth', ['myth_rank', ...mythAllocations]],
   ['Currencies', ['gold','wallet','moon_orbs','lost_souls']]
 ] : [
   ['Guest loot', ['loot']],
@@ -48,7 +49,9 @@ const visitLabel = (offer, row) => ({
 })[offer.id] ?? offers[offer.id][0];
 
 const level40Labels = {
-  hero_max:'Max Hero stats', hero_stats:'Spend Hero Points', myth_rank:'Myth XP', myth:'Myth minimum'
+  hero_max:'Max Hero stats', hero_stats:'Spend Hero Points', myth_rank:'Myth XP', myth:'Myth minimum',
+  myth_gzo_legit:'Max legit Myth', myth_gzo_modded:'Modded Myth', myth_gzo_crazy:'Crazy modded Myth',
+  myth_hero:'Hero via Myth'
 };
 function updateReadiness(choices, target) {
   const note = byId(target);
@@ -170,10 +173,19 @@ async function copyHost(name, feedback) {
 function lootDetails(row) {
   const details = [];
   if (game === 'ttw') {
-    if (row.offers.some(o => o.id === 'myth')) details.push('Myth needs level 40. For a staged allocation, spend one point, save and rejoin.');
+    const offered = new Set(row.offers.map(o => o.id));
+    const hasAllocation = mythAllocations.some(id => offered.has(id));
+    if (hasAllocation || offered.has('myth_rank'))
+      details.push('Myth requires level 40 and changes account-wide progression.');
+    if (hasAllocation) {
+      details.push('Allocation minimums preserve higher node ranks. Updated hosts try to sync allocations automatically. Spend one point, save, and rejoin only if the host confirms a staged allocation.');
+      details.push('Large or modded Myth allocations may affect game stability.');
+    }
+    if (offered.has('myth_hero'))
+      details.push('Hero via Myth raises only the six Hero bonus nodes and preserves base Hero stats and Hero Points.');
     if (row.offers.some(o => o.id === 'backpack') && row.offers.some(o => o.id === 'loot'))
       details.push('The host’s item list and backpack are separate. Choose either or both. Backpack contents depend on the host’s inventory.');
-    if (row.offers.some(o => o.id === 'myth_rank')) details.push('Myth Rank adds XP and preserves current allocations. Myth requires level 40.');
+    if (offered.has('myth_rank')) details.push('Myth Rank adds XP and preserves current allocations.');
     if (row.offers.some(o => o.id === 'hero_max')) details.push('Max Hero stats require level 40. Your unspent points can go negative.');
     if (row.offers.some(o => o.id === 'hero_stats')) details.push('Spending available Hero Points requires level 40.');
   }
@@ -202,7 +214,7 @@ function showHost(row) {
   const stats = [];
   if (loot && !row.buildLootOnly) stats.push([row.buildDefaults || row.builds ? 'Regular loot' : 'Items per visit', loot.value]);
   if (row.distinctLootCount) stats.push(['Distinct serials', row.distinctLootCount]);
-  for (const [id, label] of [['guardian', 'Guardian Rank'], ['guardian_tokens', 'Tokens left'], ['myth', 'Myth floor per stat'], ['myth_rank', 'Myth Rank target']]) {
+  for (const [id, label] of [['guardian', 'Guardian Rank'], ['guardian_tokens', 'Tokens left'], ['myth', 'Myth floor per node'], ['myth_rank', 'Myth Rank target']]) {
     const offer = row.offers.find(offer => offer.id === id);
     if (offer) stats.push([label, offer.value]);
   }

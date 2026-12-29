@@ -1,11 +1,18 @@
 // The website checks the same WL envelope used by gear-item-card.js. Native
 // acceptance, short-footer repair and recipient verification stay on the host.
 export const TTW_VISITS = 2;
-export const TTW_AMOUNTS = ['level','gold','moon_orbs','lost_souls','myth','myth_rank','loot'];
+export const TTW_AMOUNTS = ['level','gold','moon_orbs','lost_souls','myth','myth_rank','myth_hero','loot'];
+const mythOptions = {
+  myth_gzo_legit: ['Ynot / GZO Max legit Myth · 2,400-point preset', true],
+  myth_gzo_modded: ['Ynot / GZO Modded Myth · 5,910-point preset', true],
+  myth_gzo_crazy: ['Ynot / GZO Crazy modded Myth · 21,100,089-point preset', true],
+  myth_hero: ['Hero via Myth · minimum per Hero node (six nodes)', 4_947_015]
+};
 export const TTW_EXTRA = {
   class_earned: ['Level 40 and spend available skill points', true],
   hero_max: ['Max Hero stats (Modded) · Hero Points may go negative', true],
-  myth_rank: ['Myth Rank target (XP only)', 2_147_483_647]
+  myth_rank: ['Myth Rank target (XP only)', 2_147_483_647],
+  ...mythOptions
 };
 
 const table = Array.from({length:256}, (_, index) => {
@@ -57,6 +64,8 @@ export function ttwMetadata(game, input, offers, optional) {
   }
   if (game !== 'ttw' || ttwVisits !== TTW_VISITS)
     throw new TypeError('Unsupported Wonderlands visit protocol.');
+  if (offers.some(({id}) => Object.hasOwn(mythOptions, id) && !optional.includes(id)))
+    throw new TypeError('Myth preset and Hero via Myth offers must be skippable.');
   if (ttwGearLimit === undefined) return {ttwVisits};
   const draw = offers.find(o => o.id === 'loot')?.value;
   if (!Number.isSafeInteger(draw) || !Number.isSafeInteger(ttwGearLimit) || ttwGearLimit < 1 ||

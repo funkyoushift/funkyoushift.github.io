@@ -1,4 +1,4 @@
-import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,ttwMetadata,verifyWonderlandsItems} from './ttw-items.mjs';
+import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,ttwMetadata,verifyWonderlandsItems} from './ttw-items.mjs?v=ttw-myth-1';
 import {BL3_MAX_GEAR,checkGear} from './guest-items.mjs?v=bl3-gear-1';
 export const API_PATH = '/afk-lobbies/api/v1/lobbies';
 export const LEASE_MS = 90_000;
@@ -53,7 +53,7 @@ export const GAMES = {
     offers: { ...shared, ...TTW_EXTRA, level: ['Level target', 40], gold: ['Gold', M], moon_orbs: ['Moon Orbs', 16_000],
       lost_souls: ['Lost Souls', M], chaos: ['Chaos tier', 100], hero_stats: ['Spend available Hero Points', true],
       skills: ['Skill points', M], wallet: ['Gold and Moon Orbs', true], class: ['Level 40 and active class trees', true],
-      equipment: ['Unlock equipment slots', true], myth: ['Myth floor per stat · finish in game', M],
+      equipment: ['Unlock equipment slots', true], myth: ['Myth floor per node (all 28)', M],
       backpack: ['Host backpack delivery', true] },
   },
 };
