@@ -1,6 +1,6 @@
 import { visitBuilds } from './visit-builds.mjs';
-import { browseGear, visitGear } from './gear-picker.mjs?v=ttw-visits-2b';
-import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=ttw-visits-2b';
+import { browseGear, visitGear } from './gear-picker.mjs?v=bl3-gear-1';
+import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=bl3-gear-1';
 
 const requested = new URLSearchParams(location.search).get('game');
 const game = requested === 'ttw' ? 'ttw' : 'bl3';
@@ -369,7 +369,9 @@ function customize(row, trigger, push = true) {
         const value = visit.targets[offer.id] ?? offer.value;
         const item = element('div', null, 'visit-summary-row');
         if (offer.id === 'loot' && visit.gear) {
-          item.append(element('span','Your gear · '+visit.gear.length),element('strong',gear.summary()));
+          const summary = element('strong',gear.summary());
+          if (game === 'bl3') summary.classList.add('bl3-gear-scroll');
+          item.append(element('span','Your gear · '+visit.gear.length),summary);
           return item;
         }
         if (offer.id === 'loot' && build) {

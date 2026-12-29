@@ -1,4 +1,4 @@
-import {normalizeGear as bl3Gear} from './guest-items.mjs';
+import {normalizeGear as bl3Gear} from './guest-items.mjs?v=bl3-gear-1';
 import {verifyWonderlandsItems} from './ttw-items.mjs';
 const ttw=new URLSearchParams(location.search).get('game')==='ttw';
 const normalizeGear=ttw ? code=>verifyWonderlandsItems([code],1)[0] : bl3Gear;
@@ -138,6 +138,8 @@ export function visitGear(row,choices,builds,current){
     return;
   }
   const pool=new Map(),count=el('strong'),status=el('p'),list=el('ol'),paste=el('textarea');
+  const rendered=new Map();
+  if(!ttw)list.classList.add('bl3-gear-scroll');
   const clear=button('Use host loot',reset);
   title.append(count);
   status.setAttribute('role','status');
@@ -147,7 +149,7 @@ export function visitGear(row,choices,builds,current){
   const toggle=button('Paste codes',()=>{extra.hidden=!extra.hidden;toggle.setAttribute('aria-expanded',String(!extra.hidden));if(!extra.hidden)paste.focus()});
   toggle.setAttribute('aria-expanded','false');
   tools.append(catalogButton,toggle,clear);
-  paste.rows=3;paste.spellcheck=false;paste.maxLength=ttw?1040000:12000;
+  paste.rows=3;paste.spellcheck=false;paste.maxLength=ttw?1040000:2*1024*1024;
   paste.placeholder=ttw?'WL(…) • one item per line':'BL3(…)  —  one item per line';
   paste.setAttribute('aria-label',ttw?'Paste WL item codes':'Paste BL3 item codes');
   extra.hidden=true;
@@ -197,12 +199,14 @@ export function visitGear(row,choices,builds,current){
     count.textContent=pool.size+' / '+limit;
     clear.hidden=!picked;catalogButton.disabled=toggle.disabled=!enabled;
     status.textContent=enabled?'':'Turn on guest loot to choose items.';
-    list.replaceChildren();
-    for(const [key,{name,code}] of pool.entries()){
+    // Keep existing rows when the guest edits a large selection.
+    for(const [key,row] of rendered)if(!pool.has(key)){row.remove();rendered.delete(key)}
+    for(const [key,{name}] of pool){
+      if(rendered.has(key))continue;
       const li=el('li',null,'gear-row');
       const remove=button('Remove',()=>cart.remove(key));
       remove.setAttribute('aria-label','Remove '+name);
-      li.append(el('span',name),remove);list.append(li);
+      li.append(el('span',name),remove);list.append(li);rendered.set(key,li);
     }
   }
   return {sync,reset,selection(){

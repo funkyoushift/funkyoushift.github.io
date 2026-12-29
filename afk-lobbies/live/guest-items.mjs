@@ -71,8 +71,9 @@ export function normalizeGear(value) {
   if(pickups.has(id)) throw Error('This pickup cannot be sent as backpack gear.');
   return code;
 }
+export const BL3_MAX_GEAR = 2_000;
 export function checkGear(items,limit){
-  if(!Number.isSafeInteger(limit)||limit<1||limit>20)throw Error('This host does not accept custom items.');
+  if(!Number.isSafeInteger(limit)||limit<1||limit>BL3_MAX_GEAR)throw Error('This host does not accept custom items.');
   if(!Array.isArray(items)||!items.length||items.length>limit)throw Error('Choose 1 to '+limit+' items.');
   const gear=items.map(normalizeGear);
   if(new Set(gear).size!==gear.length)throw Error('Each item can only be selected once.');

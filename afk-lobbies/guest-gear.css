@@ -2,6 +2,7 @@
 .gear-box{grid-column:1/-1;border-left:3px solid var(--orange);margin-block:8px}
 .gear-box h4,.gear-dialog h2,.gear-box ol{margin:0;padding:0}
 .gear-box strong,.gear-tag{color:var(--aqua)}
+.bl3-gear-scroll{display:block;max-height:min(24rem,48vh);overflow:auto;overflow-wrap:anywhere}
 .gear-box p,.gear-card small,.gear-dialog [role=status]{color:var(--soft);font-size:.9rem}
 .gear-box p:empty,.gear-box [hidden],.visit-builds[hidden],.custom-gear :is(.visit-fixed,.visit-cap,.visit-max,input[type=number]){display:none!important}
 .gear-box .gear-actions{margin:10px 0}

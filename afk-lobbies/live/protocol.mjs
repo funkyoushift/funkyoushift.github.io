@@ -1,5 +1,5 @@
 import {TTW_EXTRA,TTW_VISITS,TTW_AMOUNTS,ttwMetadata,verifyWonderlandsItems} from './ttw-items.mjs';
-import {checkGear} from './guest-items.mjs';
+import {BL3_MAX_GEAR,checkGear} from './guest-items.mjs?v=bl3-gear-1';
 export const API_PATH = '/afk-lobbies/api/v1/lobbies';
 export const LEASE_MS = 90_000;
 export const HEARTBEAT_MS = 30_000;
@@ -126,7 +126,7 @@ export function normalizeListing(game, input) {
   const loot = game === 'bl3' && publicOffers.find(offer => offer.id === 'loot');
   const gearLimit = input.gearLimit;
   if (gearLimit !== undefined && (!loot || !optional.includes('loot') || input.buildLootOnly ||
-      lootType !== 'unverified' || !Number.isSafeInteger(gearLimit) || gearLimit < 1 || gearLimit > Math.min(20,loot.value)))
+      lootType !== 'unverified' || !Number.isSafeInteger(gearLimit) || gearLimit < 1 || gearLimit > Math.min(BL3_MAX_GEAR,loot.value)))
     throw new TypeError('Guest items require a customizable BL3 gear pool.');
   if (input.builds !== undefined && !loot) throw new TypeError('Only BL3 hosts offering loot may offer builds.');
   const builds = input.builds === undefined ? undefined : buildOffer(input.builds);
