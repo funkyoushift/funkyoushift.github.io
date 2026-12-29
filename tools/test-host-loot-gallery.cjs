@@ -136,9 +136,16 @@ const server=http.createServer(async(req,res)=>{
     await page.getByRole('button',{name:'Vex · Fixed build'}).click();
     await page.getByText('Verified build · 1 items').waitFor();
     assert.equal(folderCalls,1);
+    // Check the initial three cards before Back recreates the lazy images.
+    assert.equal(cardCalls.length,3);
+    assert.deepEqual(new Set(cardCalls.map(url=>url.searchParams.get('serial'))),
+      new Set(['@Ugenerated','@Ufailed','@Uautomatic'].map(s=>generated(s).serialHash)));
+    const offeredCards=new Set(cardCalls.map(url=>url.href));
     await page.getByRole('button',{name:'Back to offered loot'}).click();
     await page.getByRole('heading',{name:'Custom item'}).first().waitFor();
-    assert.equal(cardCalls.length,3);
+    await generatedRow.locator('img').evaluate(img=>img.decode());
+    assert(cardCalls.every(url=>offeredCards.has(url.href)));
+    assert.equal(cardRequests.length,1);
     await page.getByRole('button',{name:'Close'}).click();
     assert.equal(await page.locator('#hostLootGallery').evaluate(el=>el.open),false);
     await page.getByRole('button',{name:'Choose build & settings'}).click();

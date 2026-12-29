@@ -34,10 +34,9 @@ test('pasting a large BL3 catalog keeps distinct codes, editable rows and host c
     find(tag){return this.tag===tag?this:this.children.map(child=>child.find(tag)).find(Boolean)}
     button(label){return this.children.find(item=>item.textContent===label)}
   }
-  const originalLocation=globalThis.location,originalDocument=globalThis.document;
-  t.after(()=>{globalThis.location=originalLocation;globalThis.document=originalDocument});
-  globalThis.location={search:'?game=bl3'};
-  globalThis.document={createElement:tag=>new Element(tag),querySelector:()=>null};
+  const originalDocument=globalThis.document;
+  t.after(()=>{globalThis.document=originalDocument});
+  globalThis.document={body:{dataset:{game:'bl3'}},createElement:tag=>new Element(tag),querySelector:()=>null};
   const {visitGear}=await import('../afk-lobbies/live/gear-picker.mjs');
   let box;
   const choice={offer:{id:'loot'},line:new Element('div'),include:new Element('input'),text:new Element('span')};

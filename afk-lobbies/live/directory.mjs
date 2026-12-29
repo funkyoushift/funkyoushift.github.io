@@ -1,26 +1,13 @@
 import { visitBuilds } from './visit-builds.mjs';
-import { browseGear, visitGear } from './gear-picker.mjs?v=bl3-gear-1';
+import { browseGear, visitGear } from './gear-picker.mjs?v=game-pages-1';
 import { API_PATH, GAMES, LEASE_MS, LOOT_LABELS, SESSION_ID, VISIT_MS, normalizeListing, preferences, visitKey } from './protocol.mjs?v=bl3-gear-1';
 
 const requested = new URLSearchParams(location.search).get('game');
-const game = requested === 'ttw' ? 'ttw' : 'bl3';
+// Older cached games.html did not set data-game.
+const game = document.body.dataset.game || 'bl3';
 const { title, offers } = GAMES[game];
 const byId = (id) => document.getElementById(id);
 const endpoint = new URL(API_PATH, location.origin);
-if (game === 'ttw') {
-  document.title = 'Live Wonderlands AFK lobbies | FunkYouSHiFT';
-  document.body.classList.add('ttw');
-  document.querySelector('.brand source').srcset='./ttw-die.png';
-  document.querySelector('.brand img').src='./ttw-roll.webp';
-  byId('bl3-game-link').removeAttribute('aria-current');
-  byId('ttw-game-link').setAttribute('aria-current','page');
-  byId('game-title').textContent = title;
-  byId('game-rankings-link').hidden = true;
-  byId('leaderboard').hidden = true;
-  document.querySelector('.activity').setAttribute('aria-label', 'Wonderlands website activity');
-  byId('activity-period').textContent = 'Wonderlands totals since December 29, 2026.';
-  document.querySelector('.intro').textContent = 'Customize your visit before joining. Find the host by SHiFT name in Wonderlands. Already in the lobby? Ask the host for a one-off run.';
-}
 byId('browse-gear').onclick=()=>browseGear();
 endpoint.searchParams.set('game', game);
 
@@ -656,12 +643,19 @@ async function refresh() {
   }
 }
 
-if (requested !== null && requested !== game) {
+if (game === 'bl3' && requested === 'ttw') {
+  // Older shared links must reach Wonderlands before any BL3 visit is counted.
+  const target = new URL('./wonderlands.html', location.href);
+  target.search = location.search;
+  target.searchParams.delete('game');
+  target.hash = location.hash;
+  location.replace(target.href);
+} else if (requested !== null && requested !== game) {
   document.title = 'AFK lobbies | FunkYouSHiFT';
   byId('game-title').textContent = 'Choose a game';
-  byId('bl3-game-link').removeAttribute('aria-current');
+  byId(game + '-game-link').removeAttribute('aria-current');
   byId('game-content').hidden = true;
-  byId('game-rankings-link').hidden = true;
+  if (game === 'bl3') byId('game-rankings-link').hidden = true;
   byId('unsupported-game').hidden = false;
   state.hidden = true;
 } else {
@@ -669,8 +663,10 @@ if (requested !== null && requested !== game) {
   void refreshActivity(true);
   filter.addEventListener('change', render);
   refreshButton.addEventListener('click', refresh);
-  byId('game-rankings-refresh').addEventListener('click', refreshRankings);
-  byId('game-rankings-metric').addEventListener('change', refreshRankings);
+  if (game === 'bl3') {
+    byId('game-rankings-refresh').addEventListener('click', refreshRankings);
+    byId('game-rankings-metric').addEventListener('change', refreshRankings);
+  }
   if (history.state?.afkVisitId) history.replaceState(null, '', location.pathname + location.search);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

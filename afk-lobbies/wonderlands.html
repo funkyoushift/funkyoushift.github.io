@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tiny Tina’s Wonderlands AFK Lobbies | FunkYouSHiFT</title>
+<meta name="description" content="Find a live Wonderlands AFK lobby, check boosts and gear, and choose your visit settings before joining the host through SHiFT. Guests need no extra software.">
+<link rel="canonical" href="https://www.funkyoushift.com/afk-lobbies/wonderlands.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiny Tina’s Wonderlands AFK Lobbies | FunkYouSHiFT">
+<meta property="og:description" content="Find a live Wonderlands AFK lobby, check boosts and gear, and choose your visit settings before joining the host through SHiFT. Guests need no extra software.">
+<meta property="og:url" content="https://www.funkyoushift.com/afk-lobbies/wonderlands.html">
+<meta property="og:image" content="https://www.funkyoushift.com/images/wonderlands-d20.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://www.funkyoushift.com/afk-lobbies/wonderlands.html#webpage",
+  "url": "https://www.funkyoushift.com/afk-lobbies/wonderlands.html",
+  "name": "Tiny Tina’s Wonderlands AFK Lobbies | FunkYouSHiFT",
+  "description": "Find a live Wonderlands AFK lobby, check boosts and gear, and choose your visit settings before joining the host through SHiFT. Guests need no extra software.",
+  "isPartOf": {
+    "@id": "https://www.funkyoushift.com/#website",
+    "@type": "WebSite",
+    "name": "FunkYouSHiFT",
+    "url": "https://www.funkyoushift.com/"
+  },
+  "about": {
+    "@type": "VideoGame",
+    "name": "Tiny Tina’s Wonderlands"
+  }
+}</script>
+
+<link rel="stylesheet" href="./game-switch.css">
+<link rel="stylesheet" href="./directory.css?v=bl3-activity-1">
+<link rel="stylesheet" href="./visit.css?v=ttw-visits-2b">
+<link rel="stylesheet" href="./guest-gear.css?v=bl3-gear-1">
+<script type="module" src="./live/directory.mjs?v=game-pages-1"></script>
+</head>
+<body class="ttw" data-game="ttw">
+<a class="skip" href="#main-content">Skip to lobbies</a>
+<nav aria-label="Main navigation"><div class="bar">
+  <a class="logo" href="/">FUNKYOUSHIFT<span>.</span></a>
+  <span id="visit-nav-label" hidden>AFK Lobbies</span>
+  <a href="/wonderlands/">Host a lobby</a>
+  <a href="/borderlands-resources.html">Tools</a>
+  <a href="/borderlands-discord.html">Discord</a>
+</div></nav>
+<main id="main-content">
+  <div id="directory-view">
+    <header class="directory-header">
+      <div class="brand">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./ttw-die.png"><img src="./ttw-roll.webp" alt="" width="58" height="58"></picture>
+        <div><small id="game-title">Tiny Tina’s Wonderlands</small><h1>Live AFK lobbies</h1></div>
+      </div>
+      <span id="state" role="status">Connecting…</span>
+    </header>
+    <div class="lobbyOptions">
+      <div class="game-switch" role="navigation" aria-label="AFK lobbies by game">
+        <a href="./games.html" id="bl3-game-link">Borderlands 3</a>
+        <a href="./wonderlands.html" id="ttw-game-link" data-game="ttw" aria-current="page">Wonderlands</a>
+        <a href="./">Borderlands 4</a>
+      </div>
+    </div>
+    <section class="empty" id="unsupported-game" hidden>
+      <h2>AFK listings are unavailable for this game</h2>
+      <p>Choose Borderlands 3, Borderlands 4 or Wonderlands above.</p>
+    </section>
+    <div id="game-content">
+      <p class="intro">Choose boosts and gear before joining, then find the host by SHiFT name in Wonderlands. Guests don’t need the desktop app. Already in the lobby? Ask the host for a one-off run.</p>
+      <div class="tools">
+        <button type="button" id="browse-gear" class="choose">Item catalog</button>
+        <strong id="count" aria-live="polite"></strong>
+        <label>Loot <select id="filter">
+          <option value="all">All lobbies</option>
+          <option value="legit">Legit</option>
+          <option value="modded">Modded</option>
+          <option value="mixed">Mixed</option>
+          <option value="unverified">Unverified</option>
+          <option value="none">No loot</option>
+        </select></label>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+      <noscript>Enable JavaScript to see active lobbies.</noscript>
+      <section id="list" aria-label="Available lobbies"></section>
+      <section class="activity" aria-label="Wonderlands website activity">
+        <dl aria-live="polite" aria-atomic="true">
+          <div>
+            <dt>Page visits</dt>
+            <dd>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5q4 1 4 5.5"/></svg>
+              <strong id="pageVisitors">…</strong>
+            </dd>
+          </div>
+          <div>
+            <dt>Customization requests</dt>
+            <dd>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+              <strong id="customVisitors">…</strong>
+            </dd>
+          </div>
+        </dl>
+        <p id="activityError" role="status" hidden>Counts unavailable</p>
+        <details>
+          <summary>How we count</summary>
+          <p><span id="activity-period">Wonderlands totals since December 29, 2026.</span> Each page load or reload counts as one visit. Refreshing the lobby list does not add a visit. Each accepted customization counts once, including repeat submissions. These counts are separate from in-game joins.</p>
+        </details>
+      </section>
+      <div class="activity"><details>
+        <summary>How do I join a Wonderlands AFK lobby?</summary>
+        <p>Check the host’s open slots and offers. To use the full preset, join through SHiFT without customizing. To change the preset, enter your exact SHiFT display name and save your choices before joining. Some boosts require level 40.</p>
+        <p>Want to host instead? See the <a href="/wonderlands/#setup">Windows setup guide</a> and <a href="/wonderlands/#profiles">AFK profiles</a>.</p>
+      </details></div>
+    </div>
+  </div>
+  <section id="visit-page" aria-labelledby="visit-title" hidden>
+    <aside class="visit-sidebar" aria-label="Selected host">
+      <div class="visit-host-card">
+        <div class="visit-banner" aria-hidden="true">
+          <span id="visit-game"></span>
+          <strong>AFK BOOST</strong>
+        </div>
+        <div class="visit-host-body">
+          <small>Host · SHiFT</small>
+          <div class="visit-host-heading">
+            <h2><bdi id="visit-host"></bdi></h2>
+            <button id="visit-copy" type="button">Copy name</button>
+          </div>
+          <dl id="visit-host-metrics"></dl>
+          <p id="visit-host-details"></p>
+          <button id="visit-focus" class="choose" type="button">Customize my visit ↓</button>
+          <button id="visit-defaults" type="button">Use host defaults</button>
+          <p id="visit-copy-status" role="status"></p>
+        </div>
+      </div>
+      <button id="visit-back" type="button">← Back to lobbies</button>
+    </aside>
+    <div class="visit-main">
+      <small>Guest preferences</small>
+      <h2 id="visit-title" tabindex="-1">Customize my visit</h2>
+      <form id="visit-form" autocomplete="off">
+        <p id="visit-description">Choose your boosts. Uncheck Max to enter a number up to the host limit. Turn off a boost to skip it.</p>
+        <label class="visit-name-label" for="visit-name">Your exact SHiFT display name</label>
+        <input id="visit-name" name="shift" required maxlength="128" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Enter your in-game name">
+        <div class="visit-toolbar">
+          <strong id="visit-count" aria-live="polite"></strong>
+          <div class="visit-controls">
+            <button id="visit-max-all" type="button">All boosts</button>
+            <button id="visit-clear" type="button" title="Keep only locked host offers">Clear optional</button>
+          </div>
+        </div>
+        <p class="visit-readiness" id="ttw-readiness" role="status" aria-live="polite" hidden></p>
+        <div id="visit-options"></div>
+      </form>
+      <section id="visit-confirm" aria-labelledby="visit-confirm-title" hidden>
+        <h2 id="visit-confirm-title" tabindex="-1">Review your visit</h2>
+        <p id="visit-confirm-guest"></p>
+        <p class="visit-readiness" id="ttw-review-readiness" hidden></p>
+        <div id="visit-summary"></div>
+        <p id="visit-join-note">This request applies to one arrival. Join with the exact SHiFT name shown above.</p>
+      </section>
+      <div class="visit-action-bar">
+        <p id="visit-status" role="status"></p>
+        <div class="visit-controls">
+          <button id="visit-review" class="choose" type="submit" form="visit-form">Review visit</button>
+          <button id="visit-edit" type="button" hidden>Edit selection</button>
+          <button id="visit-submit" class="choose" type="button" hidden>Save preferences</button>
+          <button id="visit-done" class="choose" type="button" hidden>Done</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

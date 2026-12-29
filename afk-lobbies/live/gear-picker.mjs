@@ -1,6 +1,6 @@
 import {normalizeGear as bl3Gear} from './guest-items.mjs?v=bl3-gear-1';
 import {verifyWonderlandsItems} from './ttw-items.mjs';
-const ttw=new URLSearchParams(location.search).get('game')==='ttw';
+const ttw=document.body.dataset.game==='ttw';
 const normalizeGear=ttw ? code=>verifyWonderlandsItems([code],1)[0] : bl3Gear;
 
 const base=ttw?'https://save-editor.be/GZO/TTW/':'https://save-editor.be/GZO/Borderlands3/';

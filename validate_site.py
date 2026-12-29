@@ -15,6 +15,11 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent
 SITE_ORIGIN = "https://www.funkyoushift.com"
+LOBBY_TABS = {
+    "afk-lobbies/games.html": "./games.html",
+    "afk-lobbies/wonderlands.html": "./wonderlands.html",
+    "afk-lobbies/index.html": "./",
+}
 
 
 class PageParser(HTMLParser):
@@ -30,6 +35,7 @@ class PageParser(HTMLParser):
         self.noindex = False
         self.references: list[str] = []
         self.game_links: list[str] = []
+        self.current_game_links: list[str] = []
         self._game_switch_depth = 0
         self.json_ld: list[str] = []
         self._json_depth = 0
@@ -41,6 +47,8 @@ class PageParser(HTMLParser):
             self._game_switch_depth += 1
         if tag == "a" and self._game_switch_depth:
             self.game_links.append(values.get("href") or "")
+            if values.get("aria-current") == "page":
+                self.current_game_links.append(values.get("href") or "")
         if tag == "title":
             self.title_depth += 1
         elif tag == "h1":
@@ -137,7 +145,8 @@ def check_discovery(canonicals: set[str], errors: list[str]) -> None:
     for url in sorted(links):
         if urlsplit(url).hostname in ("funkyoushift.com", "www.funkyoushift.com") and url not in canonicals:
             errors.append(f"llms.txt: link to the indexable canonical page: {url}")
-    for path in ("/", "/afk-lobbies/", "/afk-lobbies/games.html", "/community/",
+    for path in ("/", "/afk-lobbies/", "/afk-lobbies/games.html", "/afk-lobbies/wonderlands.html",
+                 "/wonderlands/", "/community/",
                  "/community/builds/", "/borderlands-resources.html", "/borderlands-3-item-codes.html"):
         if SITE_ORIGIN + path not in links:
             errors.append(f"llms.txt: missing discovery link: {path}")
@@ -153,9 +162,11 @@ def main() -> int:
     for page in pages:
         parser = PageParser()
         parser.feed((ROOT / page).read_text(encoding="utf-8"))
-        if page in {"afk-lobbies/index.html", "afk-lobbies/games.html"}:
-            if parser.game_links != ["./games.html", "./games.html?game=ttw", "./"]:
+        if page in LOBBY_TABS:
+            if parser.game_links != list(LOBBY_TABS.values()):
                 errors.append(f"{page}: expected lobby tabs in Borderlands 3, Wonderlands, Borderlands 4 order")
+            if parser.current_game_links != [LOBBY_TABS[page]]:
+                errors.append(f"{page}: wrong current lobby tab")
         if not parser.title.strip():
             errors.append(f"{page}: missing title")
         if parser.h1_count != 1:
@@ -191,6 +202,8 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 errors.append(f"{page}: invalid JSON-LD ({exc.msg})")
         for reference in parser.references:
+            if "games.html?game=ttw" in reference:
+                errors.append(f"{page}: link directly to /afk-lobbies/wonderlands.html")
             target = local_target(page, reference)
             if target and target not in tracked:
                 errors.append(f"{page}: missing local target {reference!r}")

@@ -5,7 +5,7 @@
 ## Joining a lobby
 
 - [Borderlands 3 AFK lobbies](https://www.funkyoushift.com/afk-lobbies/games.html) — Check open slots, boosts and loot. Search for the host’s exact SHiFT name in Borderlands 3.
-- [Wonderlands AFK lobbies](https://www.funkyoushift.com/wonderlands/) — Customize a visit with the options the host offers before joining through SHiFT.
+- [Tiny Tina’s Wonderlands AFK lobbies](https://www.funkyoushift.com/afk-lobbies/wonderlands.html) — Customize a visit with the options the host offers before joining through SHiFT.
 - [Borderlands 4 AFK lobbies](https://www.funkyoushift.com/afk-lobbies/) — Check the host’s offers and build options before joining. Applying skills may trigger a respec. Choose gear only to keep existing skills. The page also documents the public lobby API.
 
 Guests join in game without installing the hosting tools. Listings change live. Check the directory for current availability.
