@@ -33,6 +33,8 @@
 }</script>
 
 <link rel="stylesheet" href="./game-switch.css">
+<link rel="stylesheet" href="./guest-privacy.css?v=1">
+<script defer src="./guest-privacy.js?v=1"></script>
 <style>
 :root{color-scheme:dark;--aqua:#66f1d5;--orange:#ffaf57;--ink:#f4f5f6;--soft:#b4bec6;--line:#36444c}
 *{box-sizing:border-box}
@@ -529,6 +531,18 @@ body.winter.snowfall-enabled .winter-snow{display:block}
 </div>
 </div>
 <p class="intro">Search for the host’s SHiFT name in Borderlands 4. Guests need no extra tools. Build skills may trigger a respec. For gear only, turn off build skills before joining.</p>
+<div class="guest-privacy" id="guest-privacy" tabindex="-1">
+  <p><strong>Before you join</strong> · Hosts who share rankings can make your full SHiFT name and visit count public through MSBT, even if you never send a request. <a href="/privacy/#lobbies">How visits work</a></p>
+  <details>
+    <summary>Request a correction or removal · Notice for hosts</summary>
+    <p>You can ask Martin Wenn to check, correct or remove your information, even without the app or your original browser. Email <a href="mailto:m0dmacks@gmail.com">m0dmacks@gmail.com</a>.</p>
+    <p>Include the game, approximate visit date, display name and what you want changed. Leave out passwords, browser tokens and save files. We may need to verify the request. Other people may still have copies.</p>
+    <p><strong>Hosting? Share this notice before inviting guests.</strong></p>
+    <blockquote id="guest-notice">When you join my BL4 lobby, I can see your SHiFT name. If I share rankings, MSBT can make your full SHiFT name and visit count public even without a website request. https://www.funkyoushift.com/afk-lobbies/#guest-privacy</blockquote>
+    <button type="button" id="copy-guest-notice" hidden>Copy guest notice</button>
+    <span id="guest-notice-status" role="status"></span>
+  <p><a href="/privacy/">Privacy and service terms · Français · Deutsch · English</a></p></details>
+</div>
 <div class="tools">
   <strong id="count" aria-live="polite"></strong>
   <label>Loot <select id="filter">
@@ -853,12 +867,13 @@ async function requestLevel(row, shiftName, level) {
 <section class="leaderboard" aria-labelledby="leaderTitle" id="leaderboard">
   <div class="leader-head"><div><small>AFK community</small><h2 id="leaderTitle">Global Leaderboard</h2></div><button type="button" id="leaderRefresh">Refresh rankings</button></div>
   <p>Hosts appear here once their ranking is linked to a public SHiFT name. Hidden or unlinked names are omitted, so rank numbers may skip. Hosts can still see their standings in MSBT.</p>
+  <p>Visitor rankings can show a nickname here even when your full SHiFT name appears in MSBT’s public ranking data. <a class="guest-privacy-link" href="#guest-privacy">Request a correction or removal</a></p>
   <label for="leaderMetric">Ranking <select id="leaderMetric"><option value="joins">Hosts by joins</option><option value="runs">Hosts by saved runs</option><option value="items">Hosts by items submitted</option><option value="visitors">Visitors by hosts visited</option></select></label>
   <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
   <ol id="rankList" class="rank-list" hidden></ol>
   <p>Hosting? On the PC, open AFK Lobby, set your public SHiFT name if it differs from your platform name, then open Global Leaderboard and choose Show until hidden. Listing a public lobby can also link your name. An explicit hide choice stays in effect.</p>
   <details class="privacy"><summary>Manage visitor name</summary>
-    <p>Visitors can use this same browser to check or withdraw their public name. Sharing activates after a matching join and lasts 30 days. A matching visit does not verify account ownership.</p>
+    <p>Use the browser where you chose to share. A matching join allows this site to show your name for up to 30 days. Withdrawing hides it here. Host reports and earlier visits remain. A match does not verify account ownership.</p>
     <form id="privacyForm" autocomplete="off">
       <label for="publicName">Exact SHiFT display name<input id="publicName" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
       <button type="submit" id="checkName">Check status</button><button type="button" id="withdrawName">Withdraw public name</button>
@@ -867,6 +882,7 @@ async function requestLevel(row, shiftName, level) {
   </details>
 </section>
 <footer>
+  <p><a href="/privacy/">Privacy</a> · Public lobbies show host names and offers. This page counts visits. Item previews can connect to GZO, Tacklebox or Lootlemon.</p>
   <p>Hosts report their own offers. Item legitimacy and open slots are unverified. Ended sessions may remain visible briefly.</p>
   <a href="/borderlands-resources.html#featured-tools">Borderlands 4 tools ↗</a>
 </footer>
@@ -881,17 +897,18 @@ async function requestLevel(row, shiftName, level) {
     <fieldset id="pickFields">
       <p id="pickInfo">Send your request <strong>before joining</strong>. Wait for confirmation, then join within five minutes with the same SHiFT name. If your request expires or doesn’t match, the host’s defaults apply.</p>
       <label>Your exact SHiFT display name
-        <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp">
+        <input required id="guestName" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp guestSharingHelp">
       </label>
-      <p class="note" id="nameHelp">Match capitalization exactly. Names are unverified. This page sends a lobby-specific hash with your choices. Your name stays in this browser unless you opt into public rankings below.</p>
+      <p class="note" id="nameHelp">Match capitalization exactly. This request sends a lobby-specific hash of your name and your choices. The host sees your in-game name when you join.</p>
+      <p class="note" id="guestSharingHelp">“Stay anonymous” skips website name sharing for this request. Earlier permissions still apply. Hosts can separately share your full SHiFT name and visit count through MSBT’s public rankings. <a class="guest-privacy-link" href="mailto:m0dmacks@gmail.com">Email for correction or removal</a> · <a href="/privacy/#lobbies">How visits work</a></p>
       <input id="websiteConsent" type="checkbox" hidden>
-      <div class="share-prompt" id="sharePrompt" hidden role="group" aria-labelledby="shareQuestion">
+      <div class="share-prompt" id="sharePrompt" hidden role="group" aria-labelledby="shareQuestion" aria-describedby="guestSharingHelp nameSharingYes">
         <h3 id="shareQuestion">Show <bdi id="shareTypedName"></bdi> on the Global Leaderboard?</h3>
         <div class="quick">
           <button type="button" id="shareYes" aria-pressed="false">Yes, share my name</button>
           <button type="button" id="shareNo" aria-pressed="true">Stay anonymous</button>
         </div>
-        <p class="note">Choose Yes to show your name wherever you rank for 30 days. Sharing starts when the host matches your visit. You can close this page after sending your request and withdraw later in this browser under Manage public name.</p>
+        <p class="note" id="nameSharingYes">Yes sends your name and a browser token. After a matching join, this site can show your name for up to 30 days. Withdraw in this browser under Manage visitor name.</p>
       </div>
       <div id="buildFields">
         <label>Vault Hunter<select id="hunter"></select></label>
@@ -1015,11 +1032,11 @@ async function requestLevel(row, shiftName, level) {
 #hostLootPage{align-self:center;font-size:13px}
 #hostLootGallery .actions{margin-top:12px}
 </style>
-<script src="./leaderboard.js?v=public-host-names-2" defer></script>
+<script src="./leaderboard.js?v=public-host-names-3" defer></script>
 <script src="./afk-legacy-builds.js"></script>
 <script src="./save-loadouts.js"></script>
 <script src="./guest-builds.js?v=save-loadouts-1"></script>
-<script src="./page-preferences.js?v=guest-skills-3" defer></script>
+<script src="./page-preferences.js?v=guest-privacy-1" defer></script>
 <script>
 'use strict';
 const endpoint='https://msbt-community-library.screename53.workers.dev/afk/lobbies';
@@ -1905,7 +1922,7 @@ form.onsubmit=async event=>{
     const selection=selected ? ' for '+hunter.value+' · '+choice.selectedOptions[0].textContent : '';
     message('Request received'+selection+'. Join this lobby before '+time+' with the matching name'+
       (selected?' and class':'')+'. Otherwise the host’s defaults apply.'+
-      (payload.website?' Your name will appear automatically after a matching join. Use Manage public name to check or withdraw it.':''));
+      (payload.website?' Your name will appear automatically after a matching join. Use Manage visitor name to check or withdraw it.':''));
     byId('dismiss').focus();
   } catch (error) {
     if (pending!==task) return;

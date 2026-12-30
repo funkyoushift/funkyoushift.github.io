@@ -1,0 +1,174 @@
+# FunkYouSHiFT Terms of Service
+
+*Version 2026-12-30-v4 · December 30, 2026*
+
+Martin Wenn, Flushing, Michigan, United States, operates FunkYouSHiFT, Borderlands 4 Modding Tools (MSBT), BL3 Funk and Wonderlands Boosting Tools. These terms cover the apps and their related online features. Contact m0dmacks@gmail.com. This is a free, independently run personal project.
+
+The terms apply when you accept them. Reading this page alone does not mean you agree.
+
+**Starting public AFK hosting lists your lobby.** Your SHiFT contact name and offers appear in a public directory. Anyone can read and copy them. The app remembers your listing setting. Check it before hosting. Opening the app, private starts and host-only tests do not create listings.
+
+**Reporting choices are separate.** Accepting the terms gives no permission to collect optional diagnostics, read crash records or track visits. If you choose automatic summaries, the selected category runs without a prompt for every event. You can use the app without agreeing to either category and change choices later. MSBT also offers separate detailed reports and memory dumps.
+
+## 1. Agreement and eligibility
+
+The tools are free. Donations are voluntary. Read these terms, the Privacy Policy and relevant software licenses. The service agreement governs the services you use. Declining it does not take away independent rights under the software licenses. You may keep a copy of these terms.
+
+Use the tools only if you meet the minimum age of 13, any higher local minimum and the relevant game and platform requirements. If you lack legal capacity, involve a parent or guardian where permitted. Separate parental authorization may be required for data processing. Never submit another person’s private information without authority.
+
+## 2. Using the game tools
+
+Use only games, accounts and files you may lawfully access. FunkYouSHiFT is independent of the game publisher, storefronts and platform operators. These terms give you no rights to their software, accounts or content.
+
+**Back up saves before making changes.** The tools can install mods, read local game files, edit saves and change items, progression and skills. Changes can persist. Updates, interruptions or online use can cause crashes, lost progress or account restrictions. Check results before retrying a failed action.
+
+In MSBT, if local conversion fails, the tools can send item codes or a full save or profile conversion request to an external service. Read the Privacy Policy before using these features.
+
+## 3. Hosting and remote control
+
+Explain boosts to guests and get their agreement before changing characters or inventories. Review unattended actions, including automatic friend acceptance, item delivery and player removal. Never disrupt another player’s game.
+
+The directory can show your name, offerings, slots and links. In MSBT, publishing exact item previews is a separate choice. Stop hosting to end the live listing. Expiry varies by service. Rankings and public copies can persist. Joining rankings in BL3 or MSBT can make guest names and visit counts available through a public interface. Guests may never have opened the app. Notify them before collecting or sharing their information. A host cannot accept these terms on a guest’s behalf.
+
+Pair only trusted devices. Protect pairing codes, links and removal keys. Remote users may run commands, change settings or access backups. Revoke lost devices and turn off unused access.
+
+## 4. Community content and conduct
+
+Share only material you have permission to use. Credit creators accurately. Do not publish private data, impersonate others, harass players, distribute malicious files, manipulate rankings or bypass access controls. Never exploit or endanger a child.
+
+You retain your rights in submissions. You grant us a nonexclusive, worldwide, royalty-free license to host, review, format and display them and distribute what you share publicly. We may use providers for these tasks. This permission lasts while we provide the feature and as needed for removal, disputes and legal obligations. Others may retain copies they downloaded.
+
+Report abuse or copyright concerns to m0dmacks@gmail.com with the location and reason. We may remove content or restrict hosted access for violations, safety or legal reasons. You can request review by email.
+
+## 5. Software and attribution
+
+Each release or component license governs copying, modification and distribution. These terms preserve MIT and other license rights. Keep required notices. Do not pass off a modified version as official or claim endorsement without permission.
+
+## 6. Service limits and changes
+
+Compatibility, availability and game outcomes depend on your system and other services. We remain responsible as required by law. Nothing here limits mandatory warranties, conformity and update rights, remedies, liability for fraud, intentional or grossly negligent conduct, death or personal injury, or other liability that cannot lawfully be excluded.
+
+You can stop at any time. Uninstalling does not reverse game changes or erase online records. See the Privacy Policy for removal options. We may update features for security, compatibility, legal requirements or changes to supported games. We will give required advance notice of material changes, obtain any necessary new agreement, and respect applicable cancellation and withdrawal rights.
+
+You retain mandatory protections and access to courts and regulators where you live. Nothing in these terms requires a Michigan forum or waives a right to a local remedy.
+
+## 7. Language and local protections
+
+For Québec users covered by French-language rules, we will provide the French agreement and related documents first. A different contract language requires your express choice after you have received the French version. Privacy choices remain separate. In Germany, the United Kingdom, Canada and the United States, local mandatory rights take priority over conflicting terms.
+
+
+# FunkYouSHiFT Privacy Policy
+
+*Version 2026-12-30-v4 · December 30, 2026*
+
+Martin Wenn, Flushing, Michigan, United States, is the operator and privacy contact responsible for FunkYouSHiFT, Borderlands 4 Modding Tools (MSBT), BL3 Funk and Wonderlands Boosting Tools. Email m0dmacks@gmail.com. This policy covers the apps, paired clients, website and services. It also covers information about guests who have never installed an app. Detailed references to MSBT apply to the Borderlands 4 tools. This is a free, independently run personal project.
+
+For questions, requests and complaints, email Martin Wenn at the address above. Include the feature and approximate date. Guests can write without an account. Leave out passwords and save files. Settings and availability vary by version. You keep your mandatory local rights.
+
+## Our privacy commitments
+
+**Our commitment.** We do not sell, rent, trade or otherwise monetize personal information or supply it to data brokers. The Google Analytics property allows ad personalization. We found no linked Google Ads account during this review. The website uses third-party measurement. Its advertising and sharing settings are explained in section 7.
+
+**Private reports stay confidential.** We do not publicly distribute private diagnostics, credentials, saves or other confidential information. We use diagnostics only for troubleshooting, compatibility, security and improving the tools. Some features transfer information for processing, including save conversion.
+
+**Public features have visible results.** Starting public AFK hosting lists your SHiFT contact name and offers. The app remembers the listing setting. Private starts and host-only tests stay unlisted. Rankings, public previews and community contributions can also be visible to others as explained below.
+
+**Limited disclosures.** Providers process data to operate and protect services. We may disclose information as required by law. Public features and transfers to other services are described below.
+
+## 1. Files and game information on your device
+
+The apps can check installation paths, game versions, executable and archive information to locate compatible files, install tools and build item previews. When you use save features, it can read selected saves, account identifiers, item codes and character data. It may infer an account identifier from a file path. Editing tools can write files and create local backups.
+
+The app can store preferences, bookmarks, pairing records, logs, crash information, backups and AFK reports on your device. Reports can include player names, visit details, selected items and results. Local files can remain until you remove them, including after uninstalling. Back up your saves and keep recovery records until you have checked the results of interrupted actions.
+
+## 2. What happens when an error occurs
+
+**Optional automatic summaries.** In supported releases, choose separately whether to send technical summaries of app errors and failed commands and whether to let the app check new local game crash records and send crash summaries. Neither choice is preselected. Accepting the terms alone enables neither. The selected category then runs automatically without repeated prompts.
+
+MSBT can inspect a new crash context file locally for a failure category. BL3 can check Windows crash file metadata. Wonderlands can inspect a local crash context for a matching game process. Only the summary leaves through this reporting path. Each summary contains a format version, product, random event reference, time, app version, operating system family, event type, feature category and fixed reason code.
+
+Change either choice through Terms and privacy in MSBT’s Report tab, BL3’s About area or Wonderlands’ Privacy control. Withdrawal stops future collection for that summary category. It does not change existing MSBT detailed reports, pending retries or dump settings. It does not undo earlier lawful processing. Choices are stored locally with the reviewed version or a reference to it. Refusing summaries does not restrict hosting, gameplay or support.
+
+Summaries exclude free text, logs, dumps, raw crash files, saves, commands, item codes, names, paths, pairing secrets and persistent device IDs. They have no disk queue or historical backfill. The service processes network addresses for delivery and rate limiting. Timing and network records can still identify someone.
+
+**Optional detailed reporting remains separate.** If enabled, MSBT can send command names, status, error messages, stack traces, redacted log excerpts and crash context. A separate setting adds memory dumps. These files can contain private information despite filtering. The desktop can keep up to 20 queued reports for retry. Turning detailed reporting off requests removal of those pending files. Turning off dumps removes pending dump attachments.
+
+Our private Cloudflare inbox schedules reports for deletion seven days after receipt. That schedule does not cover local files, provider logs, backups or separate support correspondence. Access to private reports is limited to authorized personnel and providers supporting the service.
+
+**Manual support.** Review a report before copying it to Discord. Remove private information. Other people may see what you post. Do not send credentials, saves or memory dumps with an initial request.
+
+## 3. Public lobbies and guest requests
+
+Lobby hosts can list their services publicly. The games offer different actions. BL3 can publish gear and boost options. Wonderlands can send selected services, a lobby-specific guest identifier and an arrival reference to match requests. Listing and guest choices can persist across host changes. If configured, a custom directory receives listing information, guest matching details, a publisher credential and any shared totals. Its own privacy practices apply.
+
+Each active listing can include your SHiFT contact name, boosts, quantities, loot type, available builds, request limits and links you supply. If you enable item previews, selected codes, including custom codes, may be public. Websites, bots and other people can read and copy listings without an account. We use a session key to manage the listing and store a derived identifier on the server.
+
+Stop AFK to withdraw the live listing. In MSBT, if contact is lost, it disappears within 150 seconds of the last successful check-in. **A separate history keeps previously listed SHiFT names for matching to host rankings.** That history has no automatic expiry. Hiding a leaderboard name changes what appears on the website. It does not erase the history or copies made by others.
+
+In MSBT, when you request a build, the service uses a code derived from your name and the lobby to match you to an arriving player. The host’s app checks arrivals for matches automatically. Requests may include your character class, build choice, boost preferences and custom item codes. The host receives the matched request. It is removed from the pending queue when claimed or becomes unavailable after five minutes. Expired rows may remain until cleanup. The host can retain a local run report.
+
+## 4. Guest names and rankings
+
+**Guest notice.** Participating MSBT and BL3 installations can send historical and future guest names and visit counts. Their rankings can be read without signing in. BL3 separate public run contributions can remain after leaving automatic sharing. Wonderlands submits host activity totals for selected runs. Its ranking submission does not include visitor names. Counts describe host reports and cannot prove what a guest saved.
+
+**A host who joins the MSBT leaderboard can share information about you even if you have never used our website.** The host’s installation can upload full guest display names and run counts from past and future local reports. It also sends the host’s display name, join, run and item totals, agreement version and visibility choices. Changes can sync while the leaderboard panel is closed.
+
+The app’s visitor rankings and the interface used to retrieve them can expose full guest names, distinct host counts and total visits without a signed-in account. The public website may use a pseudonym instead. A website display choice does not hide names in the app or its data interface. Public results may be copied or used in community posts.
+
+MSBT guests can choose to show their name on the website. We use the name and a browser token to match that choice and store derived identifiers. A matched display permission can last up to 30 days. Use the same browser to hide the name. Hosts can hide their website name separately. Published host names can appear with host scores until hidden.
+
+In MSBT we store a hash of the host removal key, the agreement version and update times. Inactive host entries stop appearing after 30 days. Stored rows may remain until cleanup. Use Leave on the original device before reinstalling to remove your host entry with its removal key. Leaving does not remove another host’s reports, previous posts or the separate public name history. Guests and hosts can contact us directly to request removal or correction without installing MSBT.
+
+## 5. Community uploads and accounts
+
+If you submit a community folder, we receive the title, creator credit, description, items, codes, folders and images you include. Moderators use this information and review notes to evaluate submissions. Approved content is available for public download. Your device keeps a submission key and the service stores a hash of it so you can check or withdraw the submission.
+
+Withdrawal changes publication status. Stored submissions, review records and moderation history may remain. We keep submissions while they are under review or available, and keep records as needed to address disputes, enforce the rules and prevent repeat abuse. Contact us for a deletion review if you lose the key or want stored material removed.
+
+Team portal accounts use an email address, account name, authentication records, role and session cookies. We use session information, which can include IP address and browser details, to manage access and investigate abuse. Sessions are configured for 30 days and can renew. We retain account records while access is needed and audit records as needed for security and dispute resolution.
+
+## 6. Paired phones, browsers and internet access
+
+Pairing stores device labels, permissions, keys and connection information. A paired device may see player names, status and bookmarks or run commands. Broader permissions can give it access to settings, saves, backup paths and account identifiers. A selected save can travel between your phone and computer. Use older direct local-network connections only on trusted networks. Some use unencrypted HTTP.
+
+Internet remote access uses a Cloudflare relay to route encrypted messages. The relay processes connection information, a room identifier, authentication data, device hashes and invitation expiry times. Registration schedules cleanup after seven days and re-registration can refresh that period. This is separate from the trusted devices saved on your PC. Revoke a lost device directly. Changing a password alone may leave it paired.
+
+The browser remote uses session storage and browser key storage. Choosing Remember lets it retain pairing data across sessions. Clearing the browser’s data removes the local copy. The PC can keep running remote features in the background if configured to do so.
+
+## 7. Network services and other recipients
+
+The apps check for updates, compatibility fixes, catalogs and downloads. Requests may disclose your network address, timing, software or browser details and requested resource. Providers include Cloudflare, GitHub and external catalog, media and donation services. Embedded content can contact providers before a click. Cookies and browser storage can remember sessions, preferences, local click counts and visibility choices.
+
+The website uses Google Analytics 4 and Cloudflare Web Analytics. Google measurement includes page views, scrolls, outbound clicks, searches, downloads, video and form interactions. Email redaction is on. Query parameters are not generally removed. Avoid private details in URLs. Google’s property permits ad personalization and granular device and location data in all regions. Google signals is off. The account allows modeling contributions, technical support and recommendations. Google event data is set to two months and user data to fourteen months, refreshed on activity. These periods do not cover all aggregate reports.
+
+**Website choices.** Optional Google and Cloudflare measurement waits for your permission. You can choose ad measurement and personalization separately. Global Privacy Control keeps both advertising options off on our site. Use Privacy to change your choices at any time. The browser remembers them for 180 days if storage is available. Otherwise they apply only on the current page. Requested features and security may still need storage. Withdrawal applies going forward and does not erase information already sent.
+
+**Browser signals.** Our site scripts do not change measurement in response to Do Not Track. Third parties may collect information about your activities over time and across sites. Do Not Track differs from a legally recognized opt-out signal such as Global Privacy Control. We have not verified that all services act on those signals.
+
+Legacy BL3 item-code submissions can appear in a public repository before review, including submitter information and notes. Public history and copies may persist. Do not put private contact details in public forms.
+
+**Save and profile conversion can send files off your device.** The bundled editor tries local conversion first. If that fails, it can send the full conversion request to save-editor.be. This can include save or profile contents and identifiers you entered. The editor also requests a third-party visitor counter, images and a donation widget.
+
+**Item conversion can also use an external service.** If local conversion fails, the SDK can send a human-readable item code to save-editor.be or a configured provider even with public previews off. This fallback is on by default and can be configured separately.
+
+Submitting an item to GZO can send your creator details, item description, notes, codes and screenshot with its filename to save-editor.be.
+
+Independent services, including storefronts, SHiFT, linked sites, catalog providers and donation platforms, have their own policies. We use vendors for hosting and support. When you contact us, we use your email address, message and attachments to respond. We keep correspondence as needed to resolve the issue, address disputes or comply with the law. We may disclose the minimum required by law. Providers may process connection information under their own policies.
+
+## 8. Reasons for processing and your choices
+
+We process information necessary to provide requested functions such as publishing your chosen listing and routing paired commands. We rely on consent for optional diagnostic summaries, crash-file access and other activities that require it. Security, abuse prevention and proportionate maintenance may rely on legitimate interests after weighing effects on individuals. We comply with legal obligations. A host’s agreement does not authorize processing on behalf of every guest. The basis for guest rankings and third-party measurement must be established independently.
+
+Information may be processed in the United States and other places where providers operate. Foreign authorities may obtain lawful access. Contact Martin Wenn for our foreign processing practices and a copy or description of applicable safeguards. Where required, transfers need a valid adequacy basis, contractual safeguards or another permitted mechanism. The seven-day report rule does not govern external conversion, website statistics, host history or public records.
+
+Depending on your location, you may request access, correction, deletion, a portable copy or limits on use. You may object to processing based on legitimate interests, withdraw consent for future processing, appeal a refusal or complain to your local data protection authority. You may exercise applicable rights without retaliation.
+
+Email m0dmacks@gmail.com with the feature, approximate date and name or event reference needed to find the record. We may ask for enough information to verify the request. Do not send passwords or pairing keys. We will explain any limits, such as records we must retain by law or copies held independently by other people.
+
+**Regional rights.** UK users can complain directly to us and to the Information Commissioner’s Office. We will acknowledge UK data protection complaints within 30 days. In Germany you may contact your state data protection authority. In Canada, contact the Office of the Privacy Commissioner or your provincial regulator, including Québec’s Commission d’accès à l’information. In the United States, applicable state rights may include opting out of sale, sharing, targeted advertising or certain profiling, using recognized preference signals and appealing a refusal. We honor applicable rights without discrimination. Where appropriate we explain refusals and how to challenge them.
+
+## 9. Children and policy updates
+
+The tools are intended for ages 13 and up, subject to higher local limits. When relying on a child’s own consent for online services offered directly to them, the applicable threshold may be 16 in Germany or 13 in the UK. Québec generally requires parental or tutor consent for collection from children under 14, subject to limited exceptions. Where applicable, US law requires verifiable parental consent for children under 13. These thresholds do not establish capacity to agree to a contract. Contact us about any child’s information, including guest records.
+
+We will notify users before material changes take effect. New automatic reporting and listing rules apply to new events and hosting sessions under the updated version. The new summary service does not upload earlier crash history. These rules do not publish prior private sessions.

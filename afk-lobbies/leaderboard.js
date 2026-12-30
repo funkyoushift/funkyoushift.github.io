@@ -104,7 +104,7 @@
     let entry;
     try { entry=tokens().find(item=>item.name===name); } catch {}
     if (!entry) {
-      privacyStatus.textContent='No visitor permission found in this browser for that exact name. Visitors must choose Yes to sharing when requesting a visit. Hosts manage their name on the PC in MSBT.';
+      privacyStatus.textContent='This browser has no permission record for that exact name. Try the original browser or email m0dmacks@gmail.com for help. Hosts manage their name in MSBT.';
       return;
     }
     privacyStatus.textContent='Checking permission…';
@@ -115,8 +115,8 @@
       const until=Number.isFinite(data.expiresAt) ? ' Until '+new Date(data.expiresAt).toLocaleString()+'.' : '';
       const messages={
         pending:'Waiting for a matching visit. Check again after joining.',
-        visible:'Your name is public.',
-        hidden:'Your name is hidden.'
+        visible:'This website can show your visitor name.',
+        hidden:'This website permission is off. Host reports and visits remain.'
       };
       privacyStatus.textContent=(messages[data.state] || 'Permission status unavailable.')+until;
       if (action==='hide' || data.state==='visible') rankings();

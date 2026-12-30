@@ -1,0 +1,35 @@
+.guest-privacy {
+  margin: 14px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--aqua);
+  background: #102132;
+  border-radius: 0 9px 9px 0;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 18px;
+}
+.guest-privacy p { margin: 0; }
+.guest-privacy strong { color: var(--ink); }
+.guest-privacy summary {
+  color: var(--aqua);
+  cursor: pointer;
+  font-weight: 700;
+  width: fit-content;
+  padding: 8px 0 3px;
+}
+.guest-privacy details[open] p { margin: 8px 0; max-width: 82ch; }
+.guest-privacy blockquote {
+  max-width: 78ch;
+  margin: 6px 0 10px;
+  padding: 10px 12px;
+  background: #091722;
+  border-radius: 6px;
+  color: var(--ink);
+  user-select: all;
+}
+.guest-privacy button { min-height: 44px; margin: 0 8px 3px 0; color: var(--ink); }
+.guest-privacy button[hidden] { display: none; }
+.guest-privacy [role=status] { color: var(--aqua); }
+.guest-privacy-link { overflow-wrap: anywhere; }

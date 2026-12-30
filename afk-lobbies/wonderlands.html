@@ -33,6 +33,8 @@
 }</script>
 
 <link rel="stylesheet" href="./game-switch.css">
+<link rel="stylesheet" href="./guest-privacy.css?v=1">
+<script defer src="./guest-privacy.js?v=1"></script>
 <link rel="stylesheet" href="./directory.css?v=bl3-activity-1">
 <link rel="stylesheet" href="./visit.css?v=ttw-myth-2">
 <link rel="stylesheet" href="./guest-gear.css?v=bl3-gear-1">
@@ -70,6 +72,18 @@
     </section>
     <div id="game-content">
       <p class="intro">Choose boosts and gear before joining, then find the host by SHiFT name in Wonderlands. Guests don’t need the desktop app. Already in the lobby? Ask the host for a one-off run.</p>
+      <div class="guest-privacy" id="guest-privacy" tabindex="-1">
+        <p><strong>Before you join</strong> · The host sees your SHiFT name. Wonderlands rankings show host totals without guest names. <a href="/privacy/#lobbies">How visits work</a></p>
+        <details>
+          <summary>Request a correction or removal · Notice for hosts</summary>
+          <p>You can ask Martin Wenn to check, correct or remove your information, even without the app or your original browser. Email <a href="mailto:m0dmacks@gmail.com">m0dmacks@gmail.com</a>.</p>
+          <p>Include the game, approximate visit date, display name and what you want changed. Leave out passwords, browser tokens and save files. We may need to verify the request. Other people may still have copies.</p>
+          <p><strong>Hosting? Share this notice before inviting guests.</strong></p>
+          <blockquote id="guest-notice">When you join my Wonderlands lobby, I can see your SHiFT name. Shared rankings count visits without listing guest names. https://www.funkyoushift.com/afk-lobbies/wonderlands.html#guest-privacy</blockquote>
+          <button type="button" id="copy-guest-notice" hidden>Copy guest notice</button>
+          <span id="guest-notice-status" role="status"></span>
+        <p><a href="/privacy/">Privacy and service terms · Français · Deutsch · English</a></p></details>
+      </div>
       <div class="tools">
         <button type="button" id="browse-gear" class="choose">Item catalog</button>
         <strong id="count" aria-live="polite"></strong>
@@ -126,6 +140,7 @@
           </div>
         </div>
         <p>Ranks hosts who opt in when listing a run. Rejoins count as visits. Item totals come from deliveries reported by the host.</p>
+        <p>Shared Wonderlands runs count guest visits without sending guest names to these rankings. <a class="guest-privacy-link" href="#guest-privacy">Request a correction or removal</a></p>
         <p id="game-rankings-status" class="leader-status" role="status">Loading rankings…</p>
         <table id="game-rankings-table" class="game-rankings-table" aria-labelledby="game-rankings-heading" hidden>
           <thead><tr><th scope="col">Rank</th><th scope="col">SHiFT host</th><th scope="col">Visits</th><th scope="col">Verified items</th><th scope="col">Runs</th></tr></thead>
@@ -161,8 +176,9 @@
       <h2 id="visit-title" tabindex="-1">Customize my visit</h2>
       <form id="visit-form" autocomplete="off">
         <p id="visit-description">Choose your boosts. Uncheck Max to enter a number up to the host limit. Turn off a boost to skip it.</p>
+        <p id="visit-name-help">Your browser sends a lobby-specific hash of your name with your choices. The host sees your in-game name and can match this request when you join. Wonderlands rankings include host totals without guest names. <a class="guest-privacy-link" href="mailto:m0dmacks@gmail.com">Email for correction or removal</a> · <a href="/privacy/#lobbies">How visits work</a></p>
         <label class="visit-name-label" for="visit-name">Your exact SHiFT display name</label>
-        <input id="visit-name" name="shift" required maxlength="128" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Enter your in-game name">
+        <input id="visit-name" aria-describedby="visit-name-help" name="shift" required maxlength="128" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Enter your in-game name">
         <div class="visit-toolbar">
           <strong id="visit-count" aria-live="polite"></strong>
           <div class="visit-controls">
@@ -191,6 +207,7 @@
       </div>
     </div>
   </section>
+  <p><a href="/privacy/">Privacy</a> · Host names and offers are public. This page counts visits. The item catalog connects to save-editor.be.</p>
 </main>
 </body>
 </html>

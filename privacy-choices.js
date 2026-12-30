@@ -167,7 +167,7 @@
       </header>
       <article tabindex="0"><p id="brief"></p><p id="intro"></p><div id="options"></div><p id="notice"></p>
         <details><summary id="details"></summary><p id="detail"></p>
-          <a id="contact" href="mailto:m0dmacks@gmail.com"></a> ·
+          <a id="policies" href="/privacy/">Privacy · Datenschutz · Confidentialité</a> · <a id="contact" href="mailto:m0dmacks@gmail.com"></a> ·
           <a id="google" target="_blank" rel="noopener noreferrer" href="https://policies.google.com/technologies/partner-sites"></a> ·
           <a id="cf" target="_blank" rel="noopener noreferrer" href="https://www.cloudflare.com/privacypolicy/"></a>
         </details>
