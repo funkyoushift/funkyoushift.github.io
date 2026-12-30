@@ -1,3 +1,9 @@
+Mise à jour du 30 décembre 2026 · Annonces AFK
+
+Dans les applications de bureau et la télécommande Web qui affichent « Listing options », chaque nouveau salon est public par défaut. Quand vous sélectionnez « Start AFK », vérifiez votre nom SHiFT dans la fenêtre avant de démarrer. Votre nom et vos offres seront visibles dans le répertoire public. Pour garder ce salon privé, ouvrez « Listing options » avant de commencer et cochez « Don’t publish this lobby on FunkYouSHiFT ». Ce choix vaut pour ce salon seulement. Il remplace le réglage de publication mémorisé décrit dans la version 4. Vous pouvez arrêter la session AFK pour retirer l’annonce. Les classements et les rapports restent des choix distincts.
+
+---
+
 # Conditions d’utilisation de FunkYouSHiFT
 
 *Version 2026-12-30-v4 · Le 30 décembre 2026*

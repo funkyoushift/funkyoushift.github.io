@@ -1,3 +1,9 @@
+Hinweis vom 30. Dezember 2026 · AFK-Lobbys
+
+In Desktop-Apps und der Web-Fernsteuerung mit „Listing options“ ist jede neue Lobby standardmäßig öffentlich. Prüfe nach einem Klick auf „Start AFK“ deinen SHiFT-Namen im Dialog. Wenn du den Start bestätigst, erscheinen dein Name und deine Angebote im öffentlichen Verzeichnis. Für eine private Lobby öffne vor dem Start „Listing options“ und aktiviere „Don’t publish this lobby on FunkYouSHiFT“. Das gilt nur für diese Lobby und ersetzt die in Version 4 beschriebene gespeicherte Einstellung. Zum Entfernen des Eintrags beende den AFK-Modus. Ranglisten und Fehlerberichte werden getrennt eingestellt.
+
+---
+
 # Nutzungsbedingungen für FunkYouSHiFT
 
 *Fassung 2026-12-30-v4 · 30. Dezember 2026*

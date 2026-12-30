@@ -1,3 +1,9 @@
+December 30, 2026 · AFK listing update
+
+In desktop apps and Web Remote with “Listing options”, each new lobby defaults to public. Select “Start AFK” and check your SHiFT name in the popup. Confirming the start publishes that name and your offers in the public directory. To keep one lobby private, open “Listing options” before starting and check “Don’t publish this lobby on FunkYouSHiFT”. This one-lobby choice replaces the saved listing preference described in v4. Stop AFK to withdraw the listing. Leaderboards and reporting remain separate choices.
+
+---
+
 # FunkYouSHiFT Terms of Service
 
 *Version 2026-12-30-v4 · December 30, 2026*
