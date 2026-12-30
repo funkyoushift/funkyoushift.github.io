@@ -10,6 +10,8 @@
   const keyEl = document.getElementById("reviewKey");
   const downloadBtn = document.getElementById("downloadStore");
 
+  const secureRequest = { cache: "no-store", redirect: "error", credentials: "omit", referrerPolicy: "no-referrer" };
+  let privateQueue = false;
   let mode = "remote";
   let store = { items: [] };
   let dirty = false;
@@ -123,7 +125,15 @@
     boxEl.innerHTML = `<table><thead><tr><th>Item</th><th>Serial</th><th>From</th><th></th></tr></thead><tbody>${
       pending.map((row) => `<tr>
         <td><strong>${esc(row.name)}</strong><br><span class="meta">${esc(row.type || "—")} · ${esc(row.rarity || "—")}</span></td>
-        <td class="serial">${esc(row.serial)}</td>
+        <td class="serial">${esc(row.serial)}
+          <details><summary>Check public details</summary>
+            Manufacturer · ${esc(row.manufacturer)}<br>
+            Credit · ${esc(row.submitter)}<br>
+            Notes · ${esc(row.notes)}<br>
+            Image link · ${esc(row.imageUrl)}
+          </details>
+          ${row.approvalPending ? "Approval awaiting confirmation. Retry approval to reconcile." : ""}
+        </td>
         <td>${esc(row.submitter || "anon")}<br><span class="meta">${esc(row.discord || "")}</span></td>
         <td>
           <button type="button" class="primary" data-act="approve" data-id="${esc(row.id)}">Approve</button>
@@ -134,8 +144,10 @@
   }
 
   function useLocal(data, label, notice) {
+    const next = parseStore(data);
+    privateQueue = false;
     mode = "local";
-    store = parseStore(data);
+    store = next;
     dirty = false;
     sourceLabel = label;
     showNotice(notice || "Reviewing a local JSON copy. Approve/reject stay on this page until you download the file. The live collector is not writing yet.");
@@ -146,8 +158,12 @@
     mode = "remote";
     store = { items: Array.isArray(data.items) ? data.items : [] };
     dirty = false;
-    sourceLabel = "live collector";
-    showNotice("");
+    privateQueue = data.privateQueue === true;
+    sourceLabel = privateQueue ? "live private queue and historical records" : "live collector";
+    const message = privateQueue
+      ? "New pending rows are private. Discord contact stays out of the public catalog."
+      : "This collector may publish pending submissions. Never include private details.";
+    showNotice(message + (data.legacyUnavailable ? " Historical rows are temporarily unavailable." : ""), data.legacyUnavailable);
     render();
   }
 
@@ -155,13 +171,13 @@
     const res = await fetch(siteJsonUrl(), { cache: "no-store" });
     const parsed = await readResponse(res);
     if (!res.ok || !parsed.data) throw new Error("Could not read data/submissions.json.");
-    useLocal(parsed.data, "data/submissions.json", "Collector API is not attached. Loaded the public site JSON instead. Open a downloaded submission if this file is empty.");
+    useLocal(parsed.data, "data/submissions.json", "Viewing historical public records. This file omits private submissions and may show outdated decisions.");
   }
 
   async function loadLive() {
     boxEl.textContent = "Loading live queue…";
     const parsed = await readResponse(await fetch(listUrl(), {
-      cache: "no-store",
+      ...secureRequest,
       headers: headers(),
     }));
     if (collectorMissing(parsed)) {
@@ -201,7 +217,7 @@
     item.reviewedAt = new Date().toISOString();
     dirty = true;
     sourceLabel = (sourceLabel || "local JSON") + (sourceLabel.includes("edited") ? "" : " · edited");
-    showNotice("Reviewed locally. Download the JSON and drop it on web/data, then run node review.js, or deploy the Worker so live approve can write.");
+    showNotice("Reviewed locally. Keep the downloaded JSON private. Publish only approved catalog fields, never the review file.");
     render();
   }
 
@@ -211,11 +227,16 @@
       return;
     }
     const parsed = await readResponse(await fetch(reviewUrl(), {
+      ...secureRequest,
       method: "POST",
       headers: { ...headers(), "Content-Type": "application/json" },
       body: JSON.stringify({ id, action }),
     }));
     if (collectorMissing(parsed)) {
+      if (privateQueue) {
+        showNotice("Could not confirm the decision. Reload the live queue before retrying. Private rows remain separate from local files.", true);
+        return;
+      }
       showNotice("Live review POST is not available (Pages " + parsed.res.status + "). Applied the decision locally so you can download JSON.", true);
       applyLocal(id, action);
       return;
@@ -278,6 +299,38 @@
       showNotice(err.message || "That file is not valid JSON.", true);
     }
     event.target.value = "";
+  });
+
+  document.getElementById("withdrawPending")?.addEventListener("click", async () => {
+    const id = document.getElementById("withdrawId").value.trim();
+    const secret = document.getElementById("withdrawKey");
+    const withdrawalKey = secret.value.trim();
+    const status = document.getElementById("withdrawResult");
+    if (!id || !withdrawalKey) {
+      status.textContent = "Enter the submission ID and withdrawal key from your receipt.";
+      return;
+    }
+    secret.value = "";
+    status.textContent = "Checking receipt…";
+    try {
+      const response = await fetch(localHost ? "/api/withdraw" : apiBase.replace(/\/+$/, "") + "/withdraw", {
+        ...secureRequest,
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, withdrawalKey }),
+      });
+      const data = await response.json();
+      if (response.ok && data?.withdrawn === true) {
+        status.textContent = "Pending submission withdrawn.";
+        if (privateQueue) await loadLive().catch(() => {});
+        return;
+      }
+      status.textContent = response.status === 409
+        ? "Publication may be in progress. Contact support without sending the key."
+        : "Could not confirm withdrawal. Check the receipt or contact support without sending the key.";
+    } catch {
+      status.textContent = "Withdrawal could not be confirmed. Contact support without sending the key.";
+    }
   });
 
   downloadBtn.addEventListener("click", downloadStore);

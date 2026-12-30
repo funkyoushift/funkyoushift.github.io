@@ -119,11 +119,11 @@
       const blocked = /cdn\.discordapp\.com|media\.discordapp\.net/i.test(rawImg) || /^https?:\/\/cdn\.prod\.website-files\.com/i.test(rawImg);
       const img = (!rawImg || blocked) ? placeholder(item) : rawImg;
       const source = item.source === "lootlemon" ? "Lootlemon" : item.submitter || "Community";
-      const more = item.url ? `<a class="more" href="${esc(item.url)}" target="_blank" rel="noopener">Lootlemon page</a>` : "";
+      const more = item.url ? `<a class="more" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Lootlemon page</a>` : "";
       return `<article class="card${picked.has(item.id) ? " picked" : ""}" data-id="${esc(item.id)}">
         <div class="thumb">
           <span class="badge ${esc(item.rarity || "")}">${esc(item.rarity || "Unknown")}</span>
-          <img alt="" src="${esc(img)}" onerror="this.onerror=null;this.src='${placeholder({ type: item.type })}';" />
+          <img alt="" referrerpolicy="no-referrer" src="${esc(img)}" onerror="this.onerror=null;this.src='${placeholder({ type: item.type })}';" />
         </div>
         <div class="card-body">
           <h3>${esc(item.name)}</h3>
@@ -250,6 +250,9 @@
     return { ok: false, error: "Submit failed (" + res.status + ")." };
   }
 
+  const disclosure = document.createElement("p");
+  disclosure.textContent = "Approval publishes item details, notes, credit and image link. Older collectors may publish the entire submission before review. Never include sensitive information. Save any withdrawal receipt privately.";
+  $("submitForm").prepend(disclosure);
   $("submitForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const payload = formPayload();
@@ -264,6 +267,7 @@
     try {
       if (localHost) payload.imageData = await readImage();
       const res = await fetch(apiUrl("/api/submit"), {
+        cache: "no-store", redirect: "error", credentials: "omit", referrerPolicy: "no-referrer",
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -276,9 +280,21 @@
       showErrors([]);
       $("submitForm").reset();
       $("formStatus").textContent = `Queued as ${data.id}. ${data.pending} pending for FunkYouSHiFT.`;
+      if (data.privateQueue === true && typeof data.withdrawalKey === "string") {
+        const receipt = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Save your private withdrawal receipt now";
+        const key = document.createElement("code");
+        key.textContent = data.withdrawalKey;
+        const link = document.createElement("a");
+        link.href = "review.html#withdraw";
+        link.textContent = "Withdraw a pending submission";
+        receipt.append(summary, "Keep the ID above and this key private. The key is shown only once. ", key, " ", link);
+        $("formStatus").append(receipt);
+      }
       toast("Submitted to the review queue");
     } catch (err) {
-      $("formStatus").textContent = `${err.message} You can still download JSON and send that.`;
+      $("formStatus").textContent = `${err.message} You can still download a private JSON copy. Share it only with a trusted reviewer.`;
       toast(err.message, false);
     } finally {
       $("submitBtn").disabled = false;

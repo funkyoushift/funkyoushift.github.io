@@ -6,6 +6,8 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="https://www.funkyoushift.com/codes/review.html" rel="canonical"/>
 
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
 <title>Review queue · FunkYouBoostingTools</title>
 <link href="favicon.ico" rel="icon" sizes="any"/>
 <link href="styles.css" rel="stylesheet"/>
@@ -66,6 +68,7 @@
 <main id="main-content">
 <section class="panel">
 <h1>Pending submissions</h1>
+<p class="meta">Older BL3 submissions may remain in public files and their history. Check the live queue for current decisions. Approval publishes the item, serial, credit, notes and image link. Keep personal information out of these fields. <a href="/privacy/#community">How review works</a></p>
 <p class="meta" id="meta">Checking the collector…</p>
 <div class="notice" hidden="" id="notice"></div>
 <div class="toolbar">
@@ -80,9 +83,19 @@
 <button hidden="" id="downloadStore" type="button">Download reviewed JSON</button>
 </div>
 <div class="hint" id="box">Loading…</div>
+<section id="withdraw">
+<h2>Withdraw a pending code</h2>
+<p>If the collector issued a private receipt, enter it here before approval. You do not need a review key. For older submissions or published items, contact <a href="mailto:m0dmacks@gmail.com">m0dmacks@gmail.com</a> without sending your key.</p>
+<div class="toolbar">
+<label>Submission ID <input id="withdrawId" autocomplete="off" spellcheck="false"/></label>
+<label>Private withdrawal key <input id="withdrawKey" type="password" autocomplete="off"/></label>
+<button id="withdrawPending" type="button">Withdraw submission</button>
+</div>
+<p id="withdrawResult" role="status"></p>
+</section>
 </section>
 </main>
 <script src="config.js?v=3"></script>
-<script src="review-page.js?v=3"></script>
-<footer class="trial-footer"><div class="trial-footer-grid"><div><strong>FUNKYOUSHIFT</strong><p>Tools, shared gear and people<br/>who know Borderlands.</p></div><div><strong>Play &amp; build</strong><a href="/borderlands-resources.html">Tools &amp; downloads</a><a href="/borderlands-modding.html">Modding guide</a><a href="/community/">BL4 community library</a><a href="https://save-editor.be/GZO/Borderlands3/Codes.html">BL3 item codes</a></div><div><strong>The community</strong><a href="/borderlands-discord.html">Join Discord</a><a href="/video.html">Watch</a><a href="/merch.html">Merch</a><a href="/giveaway.html">Giveaways</a></div><div><strong>Keep it going</strong><a href="/donate.html">Support development</a><a href="/community/api.html">Developers / API</a><p>External tools belong to their creators.<br/>Back up your saves before making changes.</p></div></div></footer><script defer="" src="/professional.js?v=20261226"></script></body>
+<script src="review-page.js?v=4"></script>
+<footer class="trial-footer"><div class="trial-footer-grid"><div><strong>FUNKYOUSHIFT</strong><p>Tools, shared gear and people<br/>who know Borderlands.</p></div><div><strong>Play &amp; build</strong><a href="/borderlands-resources.html">Tools &amp; downloads</a><a href="/borderlands-modding.html">Modding guide</a><a href="/community/">BL4 community library</a><a href="https://save-editor.be/GZO/Borderlands3/Codes.html">BL3 item codes</a></div><div><strong>The community</strong><a href="/borderlands-discord.html">Join Discord</a><a href="/video.html">Watch</a><a href="/merch.html">Merch</a><a href="/giveaway.html">Giveaways</a></div><div><strong>Keep it going</strong><a href="/privacy/">Privacy</a><a href="/donate.html">Support development</a><a href="/community/api.html">Developers / API</a><p>External tools belong to their creators.<br/>Back up your saves before making changes.</p></div></div></footer><script defer="" src="/professional.js?v=20261226"></script></body>
 </html>

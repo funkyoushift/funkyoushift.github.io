@@ -1,117 +1,26 @@
 # FunkYouBoostingTools · BL3 codes
 
-Community serial browser + submit form for **Borderlands 3**.
+This is the legacy Borderlands 3 community code collector. The current [codes landing page](https://www.funkyoushift.com/codes/) redirects to the external GZO catalog. Its submission workflow is separate. The legacy browser script in `app.js` still supports the original form when embedded. The [review page](https://www.funkyoushift.com/codes/review.html) and API have their own routes.
 
-| Home | URL |
-| --- | --- |
-| Live codes + submissions | https://www.funkyoushift.com/codes/ |
-| Form POST | `POST https://www.funkyoushift.com/codes/api/submit` |
-| App download / updates | https://github.com/funkyoushift/FunkYouBoostingTools (Releases when they exist) |
-| Support | https://github.com/funkyoushift/FunkYouBoostingTools/issues |
-| Discord | https://discord.com/servers/funk-s-borderlands-trading-hub-997021744764289084 |
-| Hub | https://www.funkyoushift.com/ |
+[App releases](https://github.com/funkyoushift/FunkYouBoostingTools/releases) · [Support](https://github.com/funkyoushift/FunkYouBoostingTools/issues) · [Community](https://discord.com/servers/funk-s-borderlands-trading-hub-997021744764289084) · [Privacy](https://www.funkyoushift.com/privacy/#community)
 
-This folder is **not** the download host. The Electron app stays on GitHub.
+Author FunkYouSHiFT · License PolyForm Noncommercial
 
-Author: FunkYouSHiFT · License: PolyForm Noncommercial
+## Candidate behavior
 
-## What already exists on funkyoushift.com
+These changes apply only when the matching Worker, SQLite binding and static assets are released together. Older collectors can publish every submitted field before review. Never submit sensitive information. The public historical file, Git history, prior copies and third-party catalogs are unaffected.
 
-- Apex `funkyoushift.com` → 301 → `https://www.funkyoushift.com/`
-- DNS is **Cloudflare** in front of **GitHub Pages**
-- Source repo: [funkyoushift/funkyoushift.github.io](https://github.com/funkyoushift/funkyoushift.github.io)
-- `/codes` was a 404 until this collector was added under `codes/`
-- GitHub Pages is static. It can serve the browser and `data/codes.json`. It cannot run `server.js`.
-- Submissions therefore POST to a **Cloudflare Worker** on the same host: `/codes/api/*`
+- The version 1 submission schema in `schema/submission.fields.json` and `shared/fields.js` remains available. Send JSON to `POST /codes/api/submit`. The Worker accepts a BL3 serial, name, type, rarity, manufacturer, notes, submitter credit, Discord contact and image URL. It stores the validated record privately. It does not send the submission to GitHub.
+- The response includes `id`, the pending count for the private queue, `privateQueue: true` and a one-time `withdrawalKey`. A client must display the private receipt directly to the submitter. Keep it out of URLs, logs, telemetry and public bug reports. Only a digest is stored. The ID by itself does not authorize withdrawal.
+- To remove a pending record, enter the receipt at [Withdraw a pending code](https://www.funkyoushift.com/codes/review.html#withdraw) or send `id` and `withdrawalKey` as JSON to `POST /codes/api/withdraw`. Withdrawal removes the pending application record. It cannot retract a publication already in progress or erase backups. For historical and published entries or a lost receipt, email m0dmacks@gmail.com with the ID or public link. Never send a key.
+- Authorized reviewers supply `X-Review-Key` for `GET /codes/api/submissions` and `POST /codes/api/review`. The review page merges private rows and decisions with historical public records. Missing historical data is flagged. Local JSON review and export remain available independently. Keep local exports private, including attachments and contact fields. Never publish a review file. The static historical file is no longer authoritative for review status.
+- Use `id` and `action` of `approve` or `reject` to review. Rejection stays private. Approval writes only the public catalog at `codes/data/community.json`. Check the name, serial, classification, manufacturer, credit, notes and image URL for personal information first. Approved details become public, including the Git history. Discord contact, receipt and decision metadata stay out of the publication. A person can still put a contact or private URL in a public field. Opening external images and links may disclose network information to their hosts.
+- A conditional catalog write helps preserve simultaneous edits. If publication cannot be confirmed, refresh and retry approval to reconcile the same item. During uncertainty withdrawal is reserved to avoid incorrectly claiming success. The live review page will flag the row. The seed catalog, historical queue and other URLs remain independent.
 
-## Form field schema (Electron reuse)
+## Operations and recovery
 
-`schema/submission.fields.json` and `shared/fields.js` — keep these names:
+GitHub Pages serves the static assets. The separate Worker configured in `cloudflare/wrangler.toml` handles `www.funkyoushift.com/codes/api/*`. Check the existing deployment and migration history before considering the `bl3-private-queue-v1` migration. It binds the SQLite-backed `CodeReviewQueue` as `CODE_QUEUE`. Keep its identity and catalog path stable across updates. A missing binding yields an explicit error. There is no public queue write fallback.
 
-`name`, `serial`, `type`, `rarity`, `manufacturer`, `notes`, `submitter`, `discord`, `imageUrl`
+Use the existing private Worker secrets `REVIEW_KEY` and `GITHUB_TOKEN` with narrowly scoped repository contents access. Never place them in static files or the repository. Keep telemetry, request body capture and third-party scripts off the review surface. Confirm service limits, access controls, backup recovery, retention, erasure requests and abuse controls before release. When a decision is saved, the private contact field and withdrawal receipt are removed from new submissions. A daily alarm removes completed private queue copies after 30 days. Pending rows stay available until a decision or withdrawal. Review overdue entries and lost-receipt requests with the operator. The public catalog, read-only historical file and historical decision markers are independent. Cloudflare SQLite point-in-time recovery can keep snapshots for up to 30 days. Reapply withdrawals and expired decisions before reactivating a restored queue. Reverting to the original writer would expose new pending submissions and omit private decisions. Preserve the binding and use a private-queue-compatible Worker during any rollback.
 
-`serial` must match `BL3(` + base64 + `)`.
-
-Later, FunkYouBoostingTools Items/Spawn should POST the same JSON to:
-
-`https://www.funkyoushift.com/codes/api/submit`
-
-CORS is open (`*`) so the Electron panel can call it.
-
-## How submissions land on funkyoushift.com
-
-1. Browser (or Electron) POSTs JSON to `/codes/api/submit`.
-2. The Cloudflare Worker validates the serial and **commits** the row to
-   `codes/data/submissions.json` in `funkyoushift.github.io` (pending).
-3. FunkYouSHiFT opens https://www.funkyoushift.com/codes/review.html with
-   `REVIEW_KEY`, or runs `node review.js pending` against a local copy.
-4. Approve writes the item into `codes/data/community.json` (live community
-   catalog). The Lootlemon seed in `data/codes.json` is not rewritten.
-5. The public browser merges `data/codes.json` + `data/community.json`.
-
-Images: live collector accepts `imageUrl`. Big data-URL uploads are for the
-local Node server only (GitHub file size).
-
-## Run locally
-
-```bat
-cd /d "C:\src\BL3 Funk\web"
-node seed.js
-node server.js
-```
-
-Open http://127.0.0.1:8787/ — on localhost the form posts to the Node server.
-Same field names as production.
-
-## Deploy the static site (GitHub Pages)
-
-From this repo, copy `web/` public files into `funkyoushift.github.io/codes/`:
-
-- `index.html`, `styles.css`, `app.js`, `config.js`, `review.html`
-- `logo.webp`, `favicon.ico`
-- `shared/`, `schema/`, `data/codes.json`, `data/community.json`
-- empty `data/submissions.json`
-- `.nojekyll`
-
-Push to `main`. Wait for Pages, then purge Cloudflare cache for `/codes/*`.
-
-Hub homepage should link **BL3 Codes** → `/codes/`.
-
-DNS is already correct (Cloudflare → GitHub Pages). No new DNS records.
-
-## Attach the collector Worker (required for the live form)
-
-GitHub Pages cannot accept POST. One-time Cloudflare step:
-
-```bat
-cd /d "C:\src\BL3 Funk\web\cloudflare"
-npx wrangler login
-npx wrangler secret put GITHUB_TOKEN
-npx wrangler secret put REVIEW_KEY
-npx wrangler deploy
-```
-
-`GITHUB_TOKEN` needs `contents:write` on `funkyoushift.github.io` only.
-`REVIEW_KEY` is a password you invent for review.html.
-
-Then in Cloudflare → Workers → this worker → **Triggers / Custom domains**:
-
-`www.funkyoushift.com/codes/api/*`
-
-Their existing Cloudflare API token cannot edit Rules (error 10000). This
-Worker route is the path that does not need those Rules permissions.
-
-Until the Worker is attached, the browse page is live from Pages, but Submit
-returns 404. Use **Download JSON instead** only as a backup.
-
-## What’s left for FunkYouSHiFT
-
-1. If Submit still 405s, attach the Worker route in Cloudflare → Workers →
-   `funkyoushift-bl3-codes` → Triggers: `www.funkyoushift.com/codes/api/*`
-2. Secrets (if not already set):
-   `npx wrangler secret put GITHUB_TOKEN`
-   `npx wrangler secret put REVIEW_KEY`
-   `GITHUB_TOKEN` needs `contents:write` on `funkyoushift.github.io` only.
-3. Optional later: FunkYouBoostingTools Items/Spawn can POST the same JSON.
-
-Do not put Discord tokens on this site. Do not host the `.exe` here.
+[Cloudflare SQLite storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) · [Durable Object migrations](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/)

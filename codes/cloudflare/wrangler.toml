@@ -16,3 +16,12 @@ COMMUNITY_PATH = "codes/data/community.json"
 # Set secrets (not in this file):
 #   wrangler secret put GITHUB_TOKEN
 #   wrangler secret put REVIEW_KEY
+
+# A private SQLite-backed queue. No GitHub queue write fallback.
+[[durable_objects.bindings]]
+name = "CODE_QUEUE"
+class_name = "CodeReviewQueue"
+
+[[migrations]]
+tag = "bl3-private-queue-v1"
+new_sqlite_classes = ["CodeReviewQueue"]
