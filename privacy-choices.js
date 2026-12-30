@@ -83,8 +83,11 @@
     if (!next?.analytics && (explicit || previous.analytics)) {
       try { localStorage.removeItem('funk_cta_counts_v1'); } catch {}
     }
-    if (safePage && (explicit || previous.analytics || previous.ads || gpc()) && (!allowed.analytics || !allowed.ads))
-      forgetCookies(!allowed.analytics, !allowed.ads);
+    // A visitor can withdraw from a private link too. Skip measurement there,
+    // but clear cookies based on the actual choice, independent of this page.
+    const clearAnalytics = !next?.analytics && (explicit || previous.analytics);
+    const clearAds = (!next?.ads || !next?.analytics || gpc()) && (explicit || previous.ads || gpc());
+    if (clearAnalytics || clearAds) forgetCookies(clearAnalytics, clearAds);
     clearTimeout(expiry);
     if (saved) expiry=setTimeout(sync, Math.max(20,Math.min(2000000000, saved.at + duration - Date.now() + 5)));
     for (const fn of callbacks) fn({...allowed});
