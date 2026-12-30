@@ -528,7 +528,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
   </details>
 </div>
 </div>
-<p class="intro">Search for the host’s SHiFT name in Borderlands 4. Guests need no extra tools. Build skills may trigger a respec. For gear only, skip skills before joining.</p>
+<p class="intro">Search for the host’s SHiFT name in Borderlands 4. Guests need no extra tools. Build skills may trigger a respec. For gear only, turn off build skills before joining.</p>
 <div class="tools">
   <strong id="count" aria-live="polite"></strong>
   <label>Loot <select id="filter">
@@ -1085,8 +1085,8 @@ function hostSkills(row) {
 function lobbyText(en,de) {
   return byId('pageLanguage')?.value==='de' && de ? de : en;
 }
-function skipSkillsLabel() {
-  return lobbyText('Skip the host’s build skills','Build-Skills des Hosts überspringen');
+function applySkillsLabel() {
+  return lobbyText('Apply build skills (may respec)','Build-Skills anwenden (Zurücksetzen möglich)');
 }
 const progression=['level','spec','sdu','mayhem','uvhm','vault_levels'];
 const settingsKeys=[...progression,'cash','eridium','keys','cosmetics','loot','item_level','serials'];
@@ -1166,8 +1166,8 @@ function card(row,expanded) {
     if (hasId) warning.id='respec-'+row.lobbyId;
     warning.append(element('strong',lobbyText('Host defaults can reset your skills','Der Standard-Build kann Skills zurücksetzen')),
       element('p',lobbyText(
-        'The host may refund and reassign skill points to fit the build. Specializations stay. For gear only, send “'+skipSkillsLabel()+'” before joining.',
-        'Der Host kann Skillpunkte zurücksetzen und neu verteilen. Spezialisierungen bleiben erhalten. Für reine Ausrüstung vor dem Beitritt „'+skipSkillsLabel()+'“ senden.')));
+        'The host may refund and reassign skill points to fit the build. Specializations stay. For gear only, turn off “'+applySkillsLabel()+'” and send your request before joining.',
+        'Der Host kann Skillpunkte zurücksetzen und neu verteilen. Spezialisierungen bleiben erhalten. Für reine Ausrüstung „'+applySkillsLabel()+'“ deaktivieren und die Anfrage vor dem Beitritt senden.')));
     box.append(warning);
   }
   if (hasId && (customizable || builds)) {
@@ -1355,7 +1355,7 @@ function updateBuildSkills() {
     }
   }
   const key=mode && JSON.stringify([mode,current.lobbyId,hunter.value,choice.value]);
-  if (toggle.selectionKey!==key || !mode) toggle.checked=false;
+  if (toggle.selectionKey!==key || !mode) toggle.checked=mode==='host';
   toggle.selectionKey=key;
   byId('skillRequest').hidden=toggle.disabled=!mode;
   byId('skillTitle').textContent=lobbyText('Build skills may trigger an automatic respec','Build-Skills können deine Skillpunkte automatisch zurücksetzen');
@@ -1363,14 +1363,12 @@ function updateBuildSkills() {
     'Beim normalen Beitritt erhältst du die verfügbaren Build-Skills. ') : '')+lobbyText(
     'If your current skills block the build, the host may refund and reassign your character skill points. Your specialization choices stay the same. Older hosts may need unspent points.',
     'Falls deine Skills den Build blockieren, kann der Host deine Charakter-Skillpunkte zurücksetzen und neu verteilen. Deine Spezialisierungen bleiben erhalten. Ältere Host-Versionen benötigen eventuell freie Punkte.');
-  byId('skillLabel').textContent=mode==='save' ? lobbyText(
-    'Apply saved skills using unspent points or a respec (leave off for gear only)',
-    'Gespeicherte Skills mit freien oder zurückgesetzten Punkten anwenden (für reine Ausrüstung deaktiviert lassen)')
-    : skipSkillsLabel()+lobbyText(' (gear only)',' (nur Ausrüstung)');
+  byId('skillLabel').textContent=applySkillsLabel()+lobbyText(' (turn off for gear only)',' (für reine Ausrüstung deaktivieren)');
   return mode;
 }
 function skipBuildSkills() {
-  byId('buildSkills').checked=updateBuildSkills()==='host';
+  updateBuildSkills();
+  byId('buildSkills').checked=false;
 }
 const codeBudget=131072, bodyBudget=135168;
 const serialChars=()=>msbtGuestBuilds.charLimit(current);
@@ -1533,7 +1531,7 @@ function previewVisit() {
   else if (count && !hunter.value) summary.push(count+' selected items only');
   const mode=updateBuildSkills();
   if (mode==='save') summary.push(byId('buildSkills').checked ? lobbyText('Saved skills requested (may respec)','Gespeicherte Skills angefordert (Zurücksetzen möglich)') : lobbyText('Gear only','Nur Ausrüstung'));
-  if (mode==='host') summary.push(byId('buildSkills').checked ? lobbyText('Build skills skipped','Build-Skills übersprungen') : lobbyText('Host build skills if available (may respec)','Verfügbare Build-Skills des Hosts (Zurücksetzen möglich)'));
+  if (mode==='host') summary.push(byId('buildSkills').checked ? lobbyText('Host build skills if available (may respec)','Verfügbare Build-Skills des Hosts (Zurücksetzen möglich)') : lobbyText('Gear only','Nur Ausrüstung'));
   byId('visitPreview').textContent=summary.join(' · ');
 }
 byId('pickFields').addEventListener('input',previewVisit);
@@ -1544,7 +1542,7 @@ function preset(skip) {
   hunter.value='';
   showChoices();
   updateLoot();
-  byId('buildSkills').checked=skip && updateBuildSkills()==='host';
+  byId('buildSkills').checked=!skip && updateBuildSkills()==='host';
   previewVisit();
   byId('shortcutInfo').textContent=skip ? 'Optional boosts are off. Set just the ones you want. Locked settings still apply.' :
     'Using host defaults. You can close this window and join normally.';
@@ -1595,10 +1593,8 @@ function preferences(buildCodes=null) {
       values.loot=values.serials.length;
   }
   const mode=updateBuildSkills();
-  if (byId('buildSkills').checked) {
-    if (mode==='save' && buildCodes) values.build_skills=true;
-    if (mode==='host') values.build_skills=false;
-  }
+  if (mode==='save' && byId('buildSkills').checked && buildCodes) values.build_skills=true;
+  if (mode==='host' && !byId('buildSkills').checked) values.build_skills=false;
   if (!hunter.value && !Object.keys(values).length) throw Error('Choose a build or change at least one setting. For all defaults, just join the lobby.');
   return values;
 }
@@ -1789,6 +1785,7 @@ async function loadChoices() {
 function openPicker(row) {
   current=row;
   byId('buildSkills').checked=false;
+  byId('buildSkills').selectionKey=null;
   updateSharePrompt();
   completed=false;
   catalog=null;

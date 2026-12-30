@@ -81,9 +81,13 @@ function updateReadiness(choices, target) {
     ? context + ' Keep these choices if you are already level 40. The host skips them below level 40.'
     : 'Your plan includes leveling. The game checks your level when each step runs.';
   const heading = 'Level 40 required · ' + dependent.map(c=>level40Labels[c.preset?.selected() ?? c.offer.id]).join(' · ');
+  const baseHero = selected.find(c => c.offer.id === 'hero_max');
+  const caution = baseHero ? ' Direct base Hero edits can leave negative Hero Points after rejoining. Players have reported crashes.' +
+    (baseHero.optional ? ' Uncheck Max Hero stats to skip this edit.' : '') +
+    (choices.some(c => c.offer.id === 'myth_hero') ? ' Hero via Myth uses bonus nodes and leaves base stats alone.' : '') : '';
   if (note.hidden) note.replaceChildren();
-  else if (note.textContent !== heading + reason)
-    note.replaceChildren(element('strong',heading),document.createTextNode(reason));
+  else if (note.textContent !== heading + reason + caution)
+    note.replaceChildren(element('strong',heading),document.createTextNode(reason + caution));
   if (target === 'ttw-readiness') {
     for (const c of choices.filter(c=>level40Labels[c.offer.id])) {
       const label = c.line.querySelector('.ttw-note');

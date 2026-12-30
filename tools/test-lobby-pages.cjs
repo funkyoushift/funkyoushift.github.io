@@ -87,7 +87,7 @@ test('Wonderlands visits show Myth preset scope and save a lower Hero via Myth m
     const id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const offers = [
       {id:'myth', value:260}, {id:'myth_gzo_legit', value:true}, {id:'myth_gzo_modded', value:true},
-      {id:'myth_gzo_crazy', value:true}, {id:'myth_hero', value:4_947_015}
+      {id:'myth_gzo_crazy', value:true}, {id:'myth_hero', value:4_947_015}, {id:'hero_max',value:true}
     ];
     const submissions = [];
     await page.route('**/*', route => {
@@ -121,6 +121,12 @@ test('Wonderlands visits show Myth preset scope and save a lower Hero via Myth m
     assert.match(details, /may affect game stability/);
     const form = page.locator('#visit-form');
     await form.getByRole('checkbox', {name:'Myth floor per node (all 28)', exact:true}).waitFor();
+    const baseHero = form.getByRole('checkbox', {name:/Max Hero stats/});
+    const readiness = page.locator('#ttw-readiness');
+    assert.match(await readiness.textContent(), /negative Hero Points.*Uncheck Max Hero stats.*Hero via Myth/);
+    await baseHero.uncheck();
+    assert.doesNotMatch(await readiness.textContent(), /negative Hero Points/);
+    await baseHero.check();
     for (const points of ['2,400','5,910','21,100,089']) {
       const option = form.getByRole('checkbox', {name:new RegExp(`${points}-point preset`)});
       await option.uncheck();
@@ -134,6 +140,7 @@ test('Wonderlands visits show Myth preset scope and save a lower Hero via Myth m
     await page.getByRole('heading', {name:'Review your visit'}).waitFor();
     assert.match(await page.locator('#visit-summary').textContent(), /321 · At level 40/);
     assert.match(await page.locator('#ttw-review-readiness').textContent(), /Hero via Myth/);
+    assert.match(await page.locator('#ttw-review-readiness').textContent(), /negative Hero Points/);
     await page.getByRole('button', {name:'Save preferences'}).click();
     await page.getByRole('heading', {name:'Preferences saved'}).waitFor();
     assert.equal(submissions.length,1);
