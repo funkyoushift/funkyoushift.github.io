@@ -1,13 +1,15 @@
 (function(){
-  // Optional: set to your GA4 ID (G-XXXXXXXX) to send CTA events sitewide.
+  // Basic consent mode. The original pages opt in to this module, never visitors by default.
   var FUNK_GA_ID = 'G-10K2S7TC8E';
   var CTA_KEY = 'funk_cta_counts_v1';
 
   function loadCounts(){
+    if (!window.FunkPrivacy?.allows('analytics')) return {};
     try { return JSON.parse(localStorage.getItem(CTA_KEY) || '{}') || {}; }
     catch (e) { return {}; }
   }
   function saveCounts(counts){
+    if (!window.FunkPrivacy?.allows('analytics')) return;
     try { localStorage.setItem(CTA_KEY, JSON.stringify(counts)); } catch (e) {}
   }
   function inferCta(el){
@@ -24,7 +26,7 @@
     return '';
   }
   function trackCta(name, meta){
-    if (!name) return;
+    if (!name || !window.FunkPrivacy?.allows('analytics')) return;
     var counts = loadCounts();
     counts[name] = (counts[name] || 0) + 1;
     saveCounts(counts);
@@ -58,15 +60,40 @@
     reset: function(){ saveCounts({}); }
   };
 
-  if (FUNK_GA_ID) {
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(FUNK_GA_ID);
-    document.head.appendChild(s);
+  if (FUNK_GA_ID && window.FunkPrivacy) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', FUNK_GA_ID, { anonymize_ip: true });
+    const value = granted => granted ? 'granted' : 'denied';
+    const signals = choice => ({
+      analytics_storage:value(choice.analytics),
+      ad_storage:value(choice.ads),
+      ad_user_data:value(choice.ads),
+      ad_personalization:value(choice.personalization)
+    });
+    window.gtag('consent', 'default', signals({}));
+    window.gtag('set','ads_data_redaction',true);
+    let started=false, previous='';
+    window.FunkPrivacy.subscribe(function (choice) {
+      const current=signals(choice);
+      if (previous===JSON.stringify(current)) return;
+      previous=JSON.stringify(current);
+      window['ga-disable-'+FUNK_GA_ID] = !choice.analytics;
+      window.gtag('consent', 'update', current);
+      if (!choice.analytics || started) return;
+      started=true;
+      window.gtag('js',new Date());
+      let referrer='';
+      try { referrer=new URL(document.referrer).origin+'/'; } catch {}
+      window.gtag('config',FUNK_GA_ID,{
+        anonymize_ip:true, page_location:location.origin+location.pathname,
+        page_referrer:referrer
+      });
+      const s=document.createElement('script');
+      s.async=true;
+      s.referrerPolicy='no-referrer';
+      s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(FUNK_GA_ID);
+      document.head.appendChild(s);
+    });
   }
 
   document.querySelectorAll('.navbar-toggle').forEach(function(button){

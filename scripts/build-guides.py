@@ -38,7 +38,7 @@ def page(path, title, description, body, metadata):
 <link rel="stylesheet" href="/community/library.css">
 <link rel="stylesheet" href="{BASE}guides.css">\n<link rel="stylesheet" href="{BASE}gear.css">
 <script type="application/ld+json">{data}</script>
-</head>
+<script defer src="/privacy-choices.js?v=20261230a"></script></head>
 <body>
 <header><a href="/">FunkYouSHiFT</a><nav aria-label="Main"><a href="/borderlands-builds.html">Build planner</a> · <a href="/community/">Community Library</a></nav></header>
 <main>
