@@ -4,6 +4,10 @@ In Desktop-Apps und der Web-Fernsteuerung mit „Listing options“ ist jede neu
 
 ---
 
+**Update für die Rangliste öffentlicher AFK-Runden**
+
+Mit dem Ranglisten-Update werden dein SHiFT-Name und die Gesamtzahlen einer neuen öffentlichen AFK-Runde automatisch für die Host-Rangliste freigegeben, sobald du den Namen beim Start bestätigst. Damit die Lobby öffentlich bleibt, aber ohne Ranglistenwertung, deaktiviere die Ranglistenfreigabe vor dem Start für diese Runde. Private Runden werden nicht gewertet. Eine bereits laufende Lobby wird durch dieses Update nicht in die Rangliste aufgenommen. Die automatische Freigabe umfasst nur die Host-Gesamtzahlen dieser neuen Runde. Gastnamen und frühere Besuchsdaten bleiben außen vor. Separate Freigabe- und Berichtseinstellungen gelten weiterhin. In BL3 und MSBT können separate Ranglistenfunktionen Gastnamen und Besuchszahlen wie unten beschrieben weitergeben. Für Apps mit dem Ranglisten-Update ergänzt dieser Hinweis die Informationen vom 30. Dezember.
+
 # Nutzungsbedingungen für FunkYouSHiFT
 
 *Fassung 2026-12-30-v4 · 30. Dezember 2026*

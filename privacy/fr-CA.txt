@@ -4,6 +4,10 @@ Dans les applications de bureau et la télécommande Web qui affichent « Listin
 
 ---
 
+**Mise à jour du classement des sessions AFK publiques**
+
+Avec la mise à jour du classement, la confirmation de votre nom SHiFT au lancement d’une nouvelle session AFK publique transmet automatiquement votre nom d’hôte et les totaux de cette session au classement des hôtes. Pour garder le salon public sans participer au classement, désactivez le partage au classement pour cette session avant le démarrage. Les sessions privées ne sont pas classées. Cette mise à jour n’inscrit pas au classement une session déjà en cours. Le partage automatique se limite aux totaux de l’hôte pour la nouvelle session et exclut les noms des invités et les données des visites antérieures. Les réglages de partage et de rapports distincts continuent de s’appliquer. Dans BL3 et MSBT, des fonctions de classement distinctes peuvent communiquer les noms des invités et le nombre de visites, comme décrit ci-dessous. Pour les applications qui ont reçu cette mise à jour, cet avis complète celui du 30 décembre.
+
 # Conditions d’utilisation de FunkYouSHiFT
 
 *Version 2026-12-30-v4 · Le 30 décembre 2026*

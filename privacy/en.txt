@@ -4,6 +4,10 @@ In desktop apps and Web Remote with “Listing options”, each new lobby defaul
 
 ---
 
+**Public AFK leaderboard update**
+
+With the public-run leaderboard update, confirming your SHiFT name for a new public AFK run shares your host name and that run’s totals automatically. To keep the listing public and skip ranking, turn off leaderboard sharing for this run before starting. Private runs stay unranked. Switching to this update does not put a lobby already in progress on the leaderboard. Automatic sharing uses host totals from the new run only and leaves guest names and earlier visit records out. Separate sharing and reporting choices still apply. In BL3 and MSBT, separate ranking features can share guest names and visit counts as described below. This updates the December 30 listing notice for apps with the leaderboard update.
+
 # FunkYouSHiFT Terms of Service
 
 *Version 2026-12-30-v4 · December 30, 2026*

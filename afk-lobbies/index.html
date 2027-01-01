@@ -538,7 +538,7 @@ body.winter.snowfall-enabled .winter-snow{display:block}
     <p>You can ask Martin Wenn to check, correct or remove your information, even without the app or your original browser. Email <a href="mailto:m0dmacks@gmail.com">m0dmacks@gmail.com</a>.</p>
     <p>Include the game, approximate visit date, display name and what you want changed. Leave out passwords, browser tokens and save files. We may need to verify the request. Other people may still have copies.</p>
     <p><strong>Hosting? Share this notice before inviting guests.</strong></p>
-    <blockquote id="guest-notice">When you join my BL4 lobby, I can see your SHiFT name. If I share rankings, MSBT can make your full SHiFT name and visit count public even without a website request. https://www.funkyoushift.com/afk-lobbies/#guest-privacy</blockquote>
+    <blockquote id="guest-notice">When you join my BL4 lobby, I can see your SHiFT name. If I enable separate guest ranking sharing, MSBT can make your full SHiFT name and visit count public even without a website request. Automatic public-run sharing uses host totals. https://www.funkyoushift.com/afk-lobbies/#guest-privacy</blockquote>
     <button type="button" id="copy-guest-notice" hidden>Copy guest notice</button>
     <span id="guest-notice-status" role="status"></span>
   <p><a href="/privacy/">Privacy and service terms · Français · Deutsch · English</a></p></details>
@@ -871,7 +871,7 @@ async function requestLevel(row, shiftName, level) {
   <label for="leaderMetric">Ranking <select id="leaderMetric"><option value="joins">Hosts by joins</option><option value="runs">Hosts by saved runs</option><option value="items">Hosts by items submitted</option><option value="visitors">Visitors by hosts visited</option></select></label>
   <p id="leaderStatus" class="leader-empty" role="status">Loading rankings…</p>
   <ol id="rankList" class="rank-list" hidden></ol>
-  <p>Hosting? On the PC, open AFK Lobby, set your public SHiFT name if it differs from your platform name, then open Global Leaderboard and choose Show until hidden. Listing a public lobby can also link your name. An explicit hide choice stays in effect.</p>
+  <p>With the public-run leaderboard update, confirming your SHiFT name for a new public AFK run shares your host name and that run’s totals automatically. To keep the listing public and skip ranking, turn off leaderboard sharing for this run before starting. Private runs stay unranked. A public lobby can still take guest requests when the host skips ranking. Automatic sharing uses host totals from the new run only and leaves guest names and earlier visit records out. Separate sharing and reporting choices still apply. Existing website visibility choices stay in effect.</p>
   <details class="privacy"><summary>Manage visitor name</summary>
     <p>Use the browser where you chose to share. A matching join allows this site to show your name for up to 30 days. Withdrawing hides it here. Host reports and earlier visits remain. A match does not verify account ownership.</p>
     <form id="privacyForm" autocomplete="off">
